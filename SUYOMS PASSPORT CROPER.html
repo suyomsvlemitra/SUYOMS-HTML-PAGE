@@ -1,4 +1,4 @@
-<html lang="en" data-theme="dark"><head>
+<html lang="en" data-theme="light"><head>
 <link rel="canonical" href="https://www.smartcroper.com/passport-size-photo-maker.html">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -4633,174 +4633,75 @@ return _0x24ee4f===undefined?(_0xaf68e5=c_0xaf68['raMvmn'](_0xaf68e5),c_0xaf68['
 
 
 
-<style id="purple-white-theme-override">
-    :root,
-    [data-theme="dark"],
-    [data-theme="light"] {
+    <!-- Visual theme override: purple accents and white page background; functionality unchanged -->
+    <style id="purple-white-theme-override">
+      :root {
+        color-scheme: light !important;
         --primary: #7c3aed !important;
         --primary-hover: #6d28d9 !important;
-        --dark: #1e1b4b !important;
+        --dark: #7c3aed !important;
         --bg: #ffffff !important;
         --bg-main: #ffffff !important;
         --bg-secondary: #ffffff !important;
-        --text-primary: #1f2937 !important;
-        --text-secondary: #4b5563 !important;
-        --border-color: #e5e7eb !important;
+        --text-primary: #6d28d9 !important;
+        --text-secondary: #7c3aed !important;
+        --border-color: #ddd6fe !important;
         --panel-bg: #ffffff !important;
-        --glass-shadow: 0 8px 24px rgba(76, 29, 149, 0.08) !important;
         --gradient-start: #ffffff !important;
         --gradient-end: #ffffff !important;
-        color-scheme: light !important;
-    }
-
-    html,
-    body {
-        background: #ffffff !important;
+      }
+      html, body, body[data-theme], body[data-theme="dark"], body[data-theme="light"],
+      .container, .workspace, .col-main, .col-tools, .panel, .upload-zone,
+      .upload-left, .upload-right, .preview-box-wrapper, .paint-wrapper,
+      .color-palette-container, .modal-box, #canvas-preview-container {
         background-color: #ffffff !important;
-        color: #1f2937 !important;
-    }
-
-    body {
         background-image: none !important;
-        color: #1f2937 !important;
-    }
-
-    .container,
-    .workspace,
-    .upload-zone,
-    .upload-left,
-    .upload-right,
-    .col-main,
-    .col-tools,
-    .panel,
-    .preview-box-wrapper,
-    .img-box,
-    .paint-wrapper,
-    .color-palette-container,
-    .workspace-header {
-        background-color: #ffffff !important;
-        color: #1f2937 !important;
-    }
-
-    .upload-zone,
-    .panel,
-    .col-main,
-    .preview-box-wrapper,
-    .color-palette-container {
-        border-color: #e5e7eb !important;
-        box-shadow: 0 8px 24px rgba(76, 29, 149, 0.08) !important;
-    }
-
-    h1,
-    h2,
-    h3,
-    h4,
-    .workspace-header h2,
-    .upload-right h3,
-    a,
-    .upload-icon,
-    .step-icon,
-    .upload-hint,
-    .cropper-line,
-    .cropper-point {
-        color: #7c3aed !important;
-    }
-
-    h1,
-    .upload-right h3,
-    .workspace-header h2 {
-        background: none !important;
-        -webkit-background-clip: initial !important;
-        background-clip: initial !important;
-        -webkit-text-fill-color: #7c3aed !important;
-        text-shadow: none !important;
-    }
-
-    button,
-    .btn,
-    .btn-primary,
-    .btn-success,
-    .btn-warn,
-    .btn-action,
-    .count-btn,
-    .upload-hint,
-    input[type="range"]::-webkit-slider-thumb {
-        background: #7c3aed !important;
-        background-color: #7c3aed !important;
-        border-color: #7c3aed !important;
-        color: #ffffff !important;
-    }
-
-    button:hover,
-    .btn:hover,
-    .btn-primary:hover,
-    .btn-success:hover,
-    .btn-warn:hover,
-    .btn-action:hover,
-    .count-btn:hover {
-        background: #6d28d9 !important;
-        background-color: #6d28d9 !important;
-        border-color: #6d28d9 !important;
-        color: #ffffff !important;
-    }
-
-    .upload-zone::before {
-        background: radial-gradient(circle, rgba(124, 58, 237, 0.10) 0%, transparent 60%) !important;
-    }
-
-    .upload-zone:hover,
-    .upload-zone.drag-over {
+        color: #6d28d9 !important;
+      }
+      body {
         background: #ffffff !important;
-        border-color: #7c3aed !important;
-    }
-
-    .upload-icon-pulse {
+        color: #6d28d9 !important;
+      }
+      body *, body *::before, body *::after {
+        color: #6d28d9 !important;
+        text-shadow: none !important;
+      }
+      h1, h2, h3, h4, .upload-right h3, .workspace-header h2 {
+        color: #6d28d9 !important;
+        background: none !important;
+        -webkit-text-fill-color: #6d28d9 !important;
+      }
+      button, .btn, .btn-primary, .btn-success, .btn-warn, .btn-action,
+      .count-btn, .modal-close-btn, input[type="button"], input[type="submit"] {
         background: #7c3aed !important;
-    }
-
-    .step-icon,
-    .upload-hint {
-        background-color: rgba(124, 58, 237, 0.08) !important;
-        border-color: rgba(124, 58, 237, 0.25) !important;
-        color: #7c3aed !important;
-    }
-
-    input,
-    select,
-    textarea {
-        background-color: #ffffff !important;
-        color: #1f2937 !important;
-        border-color: #d1d5db;
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus {
+        background-image: none !important;
         border-color: #7c3aed !important;
-        outline-color: #7c3aed !important;
-    }
-
-    .modal-box,
-    #canvas-preview-container {
-        background-color: #ffffff !important;
-        color: #1f2937 !important;
-    }
-
-    ::-webkit-scrollbar-thumb {
-        background: rgba(124, 58, 237, 0.45) !important;
-    }
-
-    ::-webkit-scrollbar-thumb:hover {
-        background: rgba(124, 58, 237, 0.75) !important;
-    }
-
-    .cropper-view-box {
-        outline-color: rgba(124, 58, 237, 0.9) !important;
-    }
-
-    .loading-overlay {
-        /* Preserve the original loading overlay for clear progress feedback. */
-    }
-</style>
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+      }
+      button *, .btn *, .btn-action *, .count-btn *, .modal-close-btn * {
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+      }
+      a, a:visited, .step-icon, .upload-icon, .upload-hint,
+      input:focus, select:focus, textarea:focus {
+        color: #7c3aed !important;
+        border-color: #7c3aed !important;
+      }
+      .upload-zone, .panel, .col-main, .preview-box-wrapper,
+      .color-palette-container, .modal-box, input, select, textarea {
+        border-color: #ddd6fe !important;
+        box-shadow: 0 4px 18px rgba(124, 58, 237, 0.10) !important;
+      }
+      .upload-zone::before, .btn::before { background-image: none !important; }
+      .modal-overlay { background: rgba(255,255,255,0.94) !important; }
+      .loading-overlay { background: rgba(255,255,255,0.96) !important; }
+      .progress-text, .sub-text { color: #6d28d9 !important; }
+      .spinner { border-color: #ddd6fe !important; border-top-color: #7c3aed !important; }
+      ::-webkit-scrollbar-thumb { background: #a78bfa !important; }
+      ::-webkit-scrollbar-thumb:hover { background: #7c3aed !important; }
+      /* Preserve user-selectable photo colors and image/canvas rendering. */
+      .palette-grid .color-btn, canvas, img, video { color: inherit !important; }
+    </style>
 
 </body></html>
