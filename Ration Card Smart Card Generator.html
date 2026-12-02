@@ -168,12 +168,12 @@ body, button, input, select, textarea {
   <div class="grid grid-cols-2 gap-3 text-xs">
     <div>
       <label class="text-purple-950 font-semibold">Ration Card Number*</label>
-      <input type="text" id="in-rc-no" value="272020449134" class="w-full p-2 bg-white border border-purple-200 rounded-lg text-slate-800 mt-1 focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none transition-all shadow-sm font-semibold" oninput="renderCards()">
+      <input type="text" id="in-rc-no" value="272020000000" class="w-full p-2 bg-white border border-purple-200 rounded-lg text-slate-800 mt-1 focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none transition-all shadow-sm font-semibold" oninput="renderCards()">
     </div>
 
     <div>
       <label class="text-purple-950 font-semibold">Fare Price Shop No*</label>
-      <input type="text" id="in-fps-no" value="149913000055" class="w-full p-2 bg-white border border-purple-200 rounded-lg text-slate-800 mt-1 focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none transition-all shadow-sm" oninput="renderCards()">
+      <input type="text" id="in-fps-no" value="149913000000" class="w-full p-2 bg-white border border-purple-200 rounded-lg text-slate-800 mt-1 focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none transition-all shadow-sm" oninput="renderCards()">
     </div>
 
     <div>
@@ -188,7 +188,7 @@ body, button, input, select, textarea {
 
     <div class="col-span-2">
       <label class="text-purple-950 font-semibold">Head of Family (कुटुंबप्रमुख नाव)*</label>
-      <input type="text" id="in-head-name" value="Kamalbaikishorchavhan" class="w-full p-2 bg-white border border-purple-200 rounded-lg text-slate-800 mt-1 focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none transition-all shadow-sm font-semibold" oninput="renderCards()">
+      <input type="text" id="in-head-name" value="1Name 2Name 3Name" class="w-full p-2 bg-white border border-purple-200 rounded-lg text-slate-800 mt-1 focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none transition-all shadow-sm font-semibold" oninput="renderCards()">
     </div>
 
     <div class="col-span-2">
@@ -317,15 +317,15 @@ const base64Assets = {
 };
 
 let membersData = [
-  { sr: '1', name: 'Kamalbaikishorchavhan', ageGender: '56 / F', relation: 'SELF', aadhar: 'XXXX-XXXX-6228' },
-  { sr: '2', name: 'Kishor', ageGender: '60 / M', relation: 'HUSBAND', aadhar: 'XXXX-XXXX-4972' },
-  { sr: '3', name: 'Pradip', ageGender: '38 / M', relation: 'SON', aadhar: 'XXXX-XXXX-3470' },
-  { sr: '4', name: 'Prashant', ageGender: '30 / M', relation: 'SON', aadhar: 'XXXX-XXXX-0526' },
-  { sr: '5', name: 'Khushi Pradip Chavan', ageGender: '8 / F', relation: 'GRAND DAUGHTER', aadhar: 'XXXX-XXXX-8099' },
-  { sr: '6', name: 'Soham Prashant Chavan', ageGender: '6 / M', relation: 'GRAND SON', aadhar: 'XXXX-XXXX-9130' },
-  { sr: '7', name: 'Darshan Pradip Chavhan', ageGender: '10 / M', relation: 'GRAND SON', aadhar: 'XXXX-XXXX-6411' },
-  { sr: '8', name: 'Manisha', ageGender: '35 / F', relation: 'DAUGHTER IN LAW', aadhar: 'XXXX-XXXX-2204' },
-  { sr: '9', name: 'Surekha Pradip Chavhan', ageGender: '32 / F', relation: 'DAUGHTER IN LAW', aadhar: 'XXXX-XXXX-5933' }
+  { sr: '1', name: '1Name 2Name 3Name', ageGender: '56 / F', relation: 'SELF', aadhar: 'XXXX-XXXX-1234' },
+  { sr: '2', name: '1Name 2Name 3Name', ageGender: '60 / M', relation: 'HUSBAND', aadhar: 'XXXX-XXXX-1234' },
+  { sr: '3', name: '1Name 2Name 3Name', ageGender: '38 / M', relation: 'SON', aadhar: 'XXXX-XXXX-1234' },
+  { sr: '4', name: '1Name 2Name 3Name', ageGender: '30 / M', relation: 'SON', aadhar: 'XXXX-XXXX-1234' },
+  { sr: '5', name: '1Name 2Name 3Name', ageGender: '8 / F', relation: 'GRAND DAUGHTER', aadhar: 'XXXX-XXXX-1234' },
+  { sr: '6', name: '1Name 2Name 3Name', ageGender: '6 / M', relation: 'GRAND SON', aadhar: 'XXXX-XXXX-1234' },
+  { sr: '7', name: '1Name 2Name 3Name', ageGender: '10 / M', relation: 'GRAND SON', aadhar: 'XXXX-XXXX-1234' },
+  { sr: '8', name: '1Name 2Name 3Name', ageGender: '35 / F', relation: 'DAUGHTER IN LAW', aadhar: 'XXXX-XXXX-1234' },
+  { sr: '9', name: '1Name 2Name 3Name', ageGender: '32 / F', relation: 'DAUGHTER IN LAW', aadhar: 'XXXX-XXXX-1234' }
 ];
 
 function setPDFStatus(msg, progressPercent, isError = false) {
@@ -812,24 +812,24 @@ function renderBackCard() {
 }
 
 function loadSampleData() {
-  document.getElementById('in-rc-no').value = '272020449134';
-  document.getElementById('in-fps-no').value = '149913000055';
+  document.getElementById('in-rc-no').value = '272020000000';
+  document.getElementById('in-fps-no').value = '149913000000';
   document.getElementById('in-scheme').value = 'PHH';
   document.getElementById('in-issue-date').value = '17/03/2017';
-  document.getElementById('in-head-name').value = 'Kamalbaikishorchavhan';
+  document.getElementById('in-head-name').value = '1Name 2Name 3Name';
   document.getElementById('in-address').value = '';
   document.getElementById('in-mobile').value = 'NA';
   document.getElementById('in-helpline').value = '1800224950 || 1967';
   membersData = [
-    { sr: '1', name: 'Kamalbaikishorchavhan', ageGender: '56 / F', relation: 'SELF', aadhar: 'XXXX-XXXX-6228' },
-    { sr: '2', name: 'Kishor', ageGender: '60 / M', relation: 'HUSBAND', aadhar: 'XXXX-XXXX-4972' },
-    { sr: '3', name: 'Pradip', ageGender: '38 / M', relation: 'SON', aadhar: 'XXXX-XXXX-3470' },
-    { sr: '4', name: 'Prashant', ageGender: '30 / M', relation: 'SON', aadhar: 'XXXX-XXXX-0526' },
-    { sr: '5', name: 'Khushi Pradip Chavan', ageGender: '8 / F', relation: 'GRAND DAUGHTER', aadhar: 'XXXX-XXXX-8099' },
-    { sr: '6', name: 'Soham Prashant Chavan', ageGender: '6 / M', relation: 'GRAND SON', aadhar: 'XXXX-XXXX-9130' },
-    { sr: '7', name: 'Darshan Pradip Chavhan', ageGender: '10 / M', relation: 'GRAND SON', aadhar: 'XXXX-XXXX-6411' },
-    { sr: '8', name: 'Manisha', ageGender: '35 / F', relation: 'DAUGHTER IN LAW', aadhar: 'XXXX-XXXX-2204' },
-    { sr: '9', name: 'Surekha Pradip Chavhan', ageGender: '32 / F', relation: 'DAUGHTER IN LAW', aadhar: 'XXXX-XXXX-5933' }
+    { sr: '1', name: '1Name 2Name 3Name', ageGender: '56 / F', relation: 'SELF', aadhar: 'XXXX-XXXX-1234' },
+    { sr: '2', name: '1Name 2Name 3Name', ageGender: '60 / M', relation: 'HUSBAND', aadhar: 'XXXX-XXXX-1234' },
+    { sr: '3', name: '1Name 2Name 3Name', ageGender: '38 / M', relation: 'SON', aadhar: 'XXXX-XXXX-1234' },
+    { sr: '4', name: '1Name 2Name 3Name', ageGender: '30 / M', relation: 'SON', aadhar: 'XXXX-XXXX-1234' },
+    { sr: '5', name: '1Name 2Name 3Name', ageGender: '8 / F', relation: 'GRAND DAUGHTER', aadhar: 'XXXX-XXXX-1234' },
+    { sr: '6', name: '1Name 2Name 3Name', ageGender: '6 / M', relation: 'GRAND SON', aadhar: 'XXXX-XXXX-1234' },
+    { sr: '7', name: '1Name 2Name 3Name', ageGender: '10 / M', relation: 'GRAND SON', aadhar: 'XXXX-XXXX-1234' },
+    { sr: '8', name: '1Name 2Name 3Name', ageGender: '35 / F', relation: 'DAUGHTER IN LAW', aadhar: 'XXXX-XXXX-1234' },
+    { sr: '9', name: '1Name 2Name 3Name', ageGender: '32 / F', relation: 'DAUGHTER IN LAW', aadhar: 'XXXX-XXXX-1234' }
   ];
   renderMemberInputs();
   renderCards();
