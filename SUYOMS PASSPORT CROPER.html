@@ -1,4 +1,4 @@
-<html lang="en" data-theme="light"><head>
+<html lang="en" data-theme="dark"><head>
 <link rel="canonical" href="https://www.smartcroper.com/passport-size-photo-maker.html">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -4633,75 +4633,122 @@ return _0x24ee4f===undefined?(_0xaf68e5=c_0xaf68['raMvmn'](_0xaf68e5),c_0xaf68['
 
 
 
-    <!-- Visual theme override: purple accents and white page background; functionality unchanged -->
-    <style id="purple-white-theme-override">
-      :root {
-        color-scheme: light !important;
-        --primary: #7c3aed !important;
-        --primary-hover: #6d28d9 !important;
-        --dark: #7c3aed !important;
-        --bg: #ffffff !important;
-        --bg-main: #ffffff !important;
-        --bg-secondary: #ffffff !important;
-        --text-primary: #6d28d9 !important;
-        --text-secondary: #7c3aed !important;
-        --border-color: #ddd6fe !important;
-        --panel-bg: #ffffff !important;
-        --gradient-start: #ffffff !important;
-        --gradient-end: #ffffff !important;
-      }
-      html, body, body[data-theme], body[data-theme="dark"], body[data-theme="light"],
-      .container, .workspace, .col-main, .col-tools, .panel, .upload-zone,
-      .upload-left, .upload-right, .preview-box-wrapper, .paint-wrapper,
-      .color-palette-container, .modal-box, #canvas-preview-container {
-        background-color: #ffffff !important;
-        background-image: none !important;
-        color: #6d28d9 !important;
-      }
-      body {
-        background: #ffffff !important;
-        color: #6d28d9 !important;
-      }
-      body *, body *::before, body *::after {
-        color: #6d28d9 !important;
-        text-shadow: none !important;
-      }
-      h1, h2, h3, h4, .upload-right h3, .workspace-header h2 {
-        color: #6d28d9 !important;
-        background: none !important;
-        -webkit-text-fill-color: #6d28d9 !important;
-      }
-      button, .btn, .btn-primary, .btn-success, .btn-warn, .btn-action,
-      .count-btn, .modal-close-btn, input[type="button"], input[type="submit"] {
-        background: #7c3aed !important;
-        background-image: none !important;
-        border-color: #7c3aed !important;
-        color: #ffffff !important;
-        -webkit-text-fill-color: #ffffff !important;
-      }
-      button *, .btn *, .btn-action *, .count-btn *, .modal-close-btn * {
-        color: #ffffff !important;
-        -webkit-text-fill-color: #ffffff !important;
-      }
-      a, a:visited, .step-icon, .upload-icon, .upload-hint,
-      input:focus, select:focus, textarea:focus {
-        color: #7c3aed !important;
-        border-color: #7c3aed !important;
-      }
-      .upload-zone, .panel, .col-main, .preview-box-wrapper,
-      .color-palette-container, .modal-box, input, select, textarea {
-        border-color: #ddd6fe !important;
-        box-shadow: 0 4px 18px rgba(124, 58, 237, 0.10) !important;
-      }
-      .upload-zone::before, .btn::before { background-image: none !important; }
-      .modal-overlay { background: rgba(255,255,255,0.94) !important; }
-      .loading-overlay { background: rgba(255,255,255,0.96) !important; }
-      .progress-text, .sub-text { color: #6d28d9 !important; }
-      .spinner { border-color: #ddd6fe !important; border-top-color: #7c3aed !important; }
-      ::-webkit-scrollbar-thumb { background: #a78bfa !important; }
-      ::-webkit-scrollbar-thumb:hover { background: #7c3aed !important; }
-      /* Preserve user-selectable photo colors and image/canvas rendering. */
-      .palette-grid .color-btn, canvas, img, video { color: inherit !important; }
-    </style>
+<!-- Final Purple & White visual override. Only CSS is added; application logic is unchanged. -->
+<style id="final-purple-white-override">
+:root, html, body, [data-theme="dark"], [data-theme="light"] {
+  color-scheme: light !important;
+  --primary: #7c3aed !important;
+  --primary-hover: #6d28d9 !important;
+  --primary-dark: #5b21b6 !important;
+  --accent: #8b5cf6 !important;
+  --dark: #6d28d9 !important;
+  --bg: #ffffff !important;
+  --bg-main: #ffffff !important;
+  --bg-secondary: #ffffff !important;
+  --text-primary: #6d28d9 !important;
+  --text-secondary: #7c3aed !important;
+  --border-color: #c4b5fd !important;
+  --panel-bg: #ffffff !important;
+  --gradient-start: #ffffff !important;
+  --gradient-end: #ffffff !important;
+}
+html, body {
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #6d28d9 !important;
+}
+body *:not(img):not(canvas):not(video):not(svg):not(path):not(.color-btn) {
+  text-shadow: none !important;
+}
+/* Main page and upload area */
+.container, .workspace, .workspace-header, .col-main, .col-tools, .col-print,
+.panel, .upload-zone, .upload-left, .upload-right, .upload-samples-container,
+.preview-box-wrapper, .paint-wrapper, .color-palette-container,
+.modal-box, .tutorial-window, .tutorial-header, .seo-knowledge-section,
+.seo-feat-card, .seo-links-bar, .showcase-card, .step-item,
+.setting-group-dress, .dress-item, .upload-hint {
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #6d28d9 !important;
+  border-color: #c4b5fd !important;
+  box-shadow: 0 5px 20px rgba(109,40,217,.09) !important;
+}
+.upload-zone {
+  border: 2px dashed #8b5cf6 !important;
+}
+.upload-left {
+  border-right: 1px solid #ddd6fe !important;
+}
+.upload-icon-wrapper {
+  background: #f5f3ff !important;
+  border: 1.5px solid #c4b5fd !important;
+}
+.upload-icon-pulse, .upload-icon, .step-icon,
+.showcase-arrow .arrow-circle, .seo-header-icon {
+  background: #7c3aed !important;
+  color: #ffffff !important;
+  border-color: #7c3aed !important;
+  box-shadow: 0 4px 14px rgba(124,58,237,.22) !important;
+}
+.upload-hint:first-child, .btn-primary, .btn-success, .btn-warn,
+.btn-action, .btn-try-sample, #previewModeBtn1, #add-photos-btn,
+button, input[type="button"], input[type="submit"] {
+  background: #7c3aed !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border-color: #7c3aed !important;
+  box-shadow: 0 4px 16px rgba(124,58,237,.22) !important;
+}
+button *, .btn *, .btn-action *, .upload-hint:first-child *, .step-icon * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+.btn-secondary, .back-home-button, .home-icon-btn,
+.crop-tab-btn, .btn-preset, .size-preset-btn, .tool-tab-btn {
+  background: #ede9fe !important;
+  background-image: none !important;
+  color: #6d28d9 !important;
+  border-color: #a78bfa !important;
+  box-shadow: none !important;
+}
+.btn-secondary:hover, .back-home-button:hover, .home-icon-btn:hover,
+.crop-tab-btn.active, .btn-preset.active, .size-preset-btn.active, .tool-tab-btn.active {
+  background: #7c3aed !important;
+  color: #ffffff !important;
+  border-color: #7c3aed !important;
+}
+/* All visible text, headings, icons and links */
+body, body p, body span, body label, body small, body li, body h1, body h2,
+body h3, body h4, body h5, body h6, body a, body i, body strong,
+.info-desc, .step-text, .step-text h4, .step-text p, .upload-subtitle,
+.samples-title, .samples-title i, .tutorial-title, .seo-feat-title,
+.seo-faq-btn i, .seo-link-pill {
+  color: #6d28d9 !important;
+  -webkit-text-fill-color: #6d28d9 !important;
+}
+h1, h2, h3, h4, .workspace-header h2, .upload-right h3,
+.seo-header-wrap h2 {
+  background: none !important;
+  color: #6d28d9 !important;
+  -webkit-text-fill-color: #6d28d9 !important;
+}
+/* Inputs and controls */
+input:not([type="color"]), select, textarea {
+  background: #ffffff !important;
+  color: #6d28d9 !important;
+  border-color: #c4b5fd !important;
+}
+input[type="range"]::-webkit-slider-thumb { background: #7c3aed !important; }
+::-webkit-scrollbar-thumb { background: #a78bfa !important; }
+::-webkit-scrollbar-thumb:hover { background: #7c3aed !important; }
+.modal-overlay, .loading-overlay { background: rgba(255,255,255,.96) !important; }
+.spinner { border-color: #ddd6fe !important; border-top-color: #7c3aed !important; }
+/* Keep user-selected photo colors and image/canvas content intact. */
+.palette-grid .color-btn, input[type="color"], canvas, img, video,
+svg, svg *, .photo-thumbnail, .dress-item img, .grid-item img {
+  color: inherit;
+}
+</style>
 
 </body></html>
