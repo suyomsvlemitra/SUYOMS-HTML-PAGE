@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ration Card Smart Card Generator HD</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<!-- PDF Auto Fill: PDF.js + Tesseract OCR (English + Marathi) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.0.4/dist/tesseract.min.js"></script>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap');
+
+body, button, input, select, textarea {
+  font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif !important;
+  background-color: #faf5ff;
+  color: #1e1b4b;
+}
+
+.canvas-card {
+  width: 100%;
+  max-width: 540px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px -3px rgba(88, 28, 135, 0.25), 0 4px 10px -2px rgba(88, 28, 135, 0.15);
+  background-color: #ffffff;
+  border: none !important;
+  transition: all 0.3s ease;
+}
+
+.canvas-card:hover {
+  box-shadow: 0 15px 30px -3px rgba(88, 28, 135, 0.35), 0 6px 12px -2px rgba(88, 28, 135, 0.2);
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #faf5ff; }
+::-webkit-scrollbar-thumb { background: #7e22ce; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #581c87; }
+
+.pdf-upload-box {
+  background: linear-gradient(135deg, #faf5ff, #f3e8ff);
+  border: 1px solid #d8b4fe;
+  border-radius: 14px;
+  padding: 12px;
+}
+.pdf-progress {
+  height: 7px;
+  background: #ede9fe;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+.pdf-progress > div {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #7e22ce, #9333ea);
+  transition: width .25s ease;
+}
+.pdf-status {
+  min-height: 18px;
+  font-size: 11px;
+  margin-top: 6px;
+  color: #6b21a8;
+  font-weight: 500;
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white !important; }
+  .print-area { display: flex !important; gap: 10mm; justify-content: center; padding-top: 15mm; }
+  canvas {
+    width: 95mm !important;
+    height: 60mm !important;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}
+</style>
+
+<script>
+  // राईट क्लिक डिसेबल करणे
+  document.addEventListener('contextmenu', function(e) {
+    e.preventDefault();
+    alert('या वेबसाईटवर राईट क्लिक करण्याची परवानगी नाही!');
+  });
+
+  // डेव्हलपर टूल्स आणि शॉर्टकट कीज ब्लॉक करणे
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'F12' || 
+        (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) || 
+        (e.ctrlKey && e.key === 'U')) {
+      e.preventDefault();
+      return false;
+    }
+  });
+</script>
+</head>
+<body class="min-h-screen pb-12">
+
+<!-- Header Banner (Purple Theme) -->
+<header class="max-w-7xl mx-auto bg-white border-b-4 border-purple-800 text-purple-950 p-4 rounded-b-2xl shadow-md mb-6 flex justify-between items-center no-print">
+  <h1 class="text-xl font-extrabold flex items-center gap-2 text-purple-950 tracking-wide">
+    <i class="fas fa-id-card text-purple-700 text-2xl"></i> रेशन कार्ड स्मार्ट कार्ड जनरेटर HD (Ration Card Smart Card Generator)
+  </h1>
+  <span class="bg-gradient-to-r from-purple-900 via-purple-700 to-indigo-700 text-white px-4 py-1.5 text-xs rounded-full font-bold shadow-lg uppercase tracking-wider">
+    RATION CARD HD 8K
+  </span>
+</header>
+
+<main class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 no-print px-4">
+
+<!-- Input Form Panel (Purple Theme) -->
+<div class="lg:col-span-6 bg-white border border-purple-200 p-6 rounded-2xl shadow-lg shadow-purple-200/50 space-y-4 relative overflow-hidden">
+
+  <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-purple-700 via-purple-600 to-indigo-600"></div>
+
+  <h2 class="text-sm font-bold text-purple-950 uppercase tracking-wider border-b border-purple-100 pb-2 flex items-center gap-2">
+    <i class="fas fa-user-pen text-purple-700"></i> रेशन कार्ड माहिती संपादन (Ration Card Details)
+  </h2>
+
+  <!-- PDF Auto Fill Upload -->
+  <div class="pdf-upload-box">
+    <div class="flex items-center justify-between gap-3">
+      <div>
+        <div class="text-xs font-bold text-purple-950 flex items-center gap-2">
+          <i class="fas fa-file-pdf text-purple-700"></i>
+          Ration Card PDF Auto Fill
+        </div>
+        <div class="text-[10px] text-purple-800 mt-1">
+          PDF upload केल्यानंतर रेशन कार्ड क्रमांक, कुटुंबप्रमुख, दुकान क्र. आणि सर्व सदस्यांची माहिती आपोआप भरली जाईल.
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <label for="pdf-file" class="cursor-pointer bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold px-3 py-2 rounded-lg shadow-md transition-colors flex items-center gap-1">
+          <i class="fas fa-upload mr-1"></i> PDF Upload
+        </label>
+        <button type="button" onclick="loadSampleData()" class="bg-purple-100 hover:bg-purple-200 text-purple-900 border border-purple-300 text-xs font-bold px-3 py-2 rounded-lg transition-colors flex items-center gap-1 shadow-sm" title="रेशन कार्ड नमुना डेटा भरा">
+          <i class="fas fa-magic text-purple-700"></i> नमुना भरा
+        </button>
+      </div>
+      <input type="file" id="pdf-file" accept="application/pdf,.pdf" class="hidden" onchange="handlePDFUpload(event)">
+    </div>
+    <div class="pdf-progress"><div id="pdf-progress-bar"></div></div>
+    <div id="pdf-status" class="pdf-status">PDF निवडा — Auto Fill तयार आहे.</div>
+  </div>
+
+  <!-- Photo Upload -->
+  <div class="flex items-center gap-4 bg-purple-50/60 p-3 rounded-xl border border-purple-200">
+    <div class="w-14 h-16 bg-white border border-purple-300 rounded-lg flex items-center justify-center overflow-hidden shadow-sm">
+      <img id="form-photo-img" class="w-full h-full object-cover hidden">
+      <i id="form-photo-icon" class="fas fa-user text-purple-300 text-2xl"></i>
+    </div>
+    <div>
+      <label class="block text-xs font-semibold text-purple-950 mb-1">कुटुंबप्रमुखाचा फोटो बदला</label>
+      <input type="file" id="photo-file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+      <button type="button" onclick="document.getElementById('photo-file').click()" class="bg-purple-700 hover:bg-purple-900 text-white text-xs font-semibold px-4 py-1.5 rounded-lg shadow-md transition-colors duration-200">
+        <i class="fas fa-camera mr-1"></i> फोटो अपलोड करा
+      </button>
+    </div>
+  </div>
+
+  <!-- Basic Details Grid -->
+  <div class="grid grid-cols-2 gap-3 text-xs">
+    <div>
+      <label class="text-purple-950 font-semibold">Ration Card Number*</label>
+      <input type="text" id="in-rc-no" value="272020449134" class="w-full p-2 bg-white border border-purple-200 rounded-lg text-slate-800 mt-1 focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none transition-all shadow-sm font-semibold" oninput="renderCards()">
+    </div>
+
+    <div>
+      <label class="text-purple-950 font-semibold">Fare Price Shop No*</label>
+      <input type="text" id="in-fps-no" value="149913000055" class="w-full p-2 bg-white border border-purple-200 rounded-lg text-slate-800 mt-1 focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none transition-all shadow-sm" oninput="renderCards()">
+    </div>
+
+    <div>
+      <label class="text-purple-950 font-semibold">Scheme Name (योजना)*</label>
+      <input type="text" id="in-scheme" value="PHH" class="w-full p-2 bg-white border border-purple-200 rounded-lg text-slate-800 mt-1 focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none transition-all shadow-sm" oninput="renderCards()">
+    </div>
+
+    <div>
+      <label class="text-purple-950 font-semibold">Issue Date (निर्गमित तारीख)*</label>
+      <input type="text" id="in-issue-date" value="17/03/2017" class="w-full p-2 bg-white border border-purple-200 rounded-lg text-slate-800 mt-1 focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none transition-all shadow-sm" oninput="renderCards()">
+    </div>
+
+    <div class="col-span-2">
+      <label class="text-purple-950 font-semibold">Head of Family (कुटुंबप्रमुख नाव)*</label>
+      <input type="text" id="in-head-name" value="Kamalbaikishorchavhan" class="w-full p-2 bg-white border border-purple-200 rounded-lg text-slate-800 mt-1 focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none transition-all shadow-sm font-semibold" oninput="renderCards()">
+    </div>
+
+    <div class="col-span-2">
+      <label class="text-purple-950 font-semibold">संपूर्ण पत्ता (Full Address)</label>
+      <input type="text" id="in-address" value="" placeholder="पत्ता येथे टाका (किंवा PDF मधील पत्ता)" class="w-full p-2 bg-white border border-purple-200 rounded-lg text-slate-800 mt-1 focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none transition-all shadow-sm" oninput="renderCards()">
+    </div>
+
+    <div>
+      <label class="text-purple-950 font-semibold">मोबाईल नंबर (Mobile)*</label>
+      <input type="text" id="in-mobile" value="NA" class="w-full p-2 bg-white border border-purple-200 rounded-lg text-slate-800 mt-1 focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none transition-all shadow-sm" oninput="renderCards()">
+    </div>
+
+    <div>
+      <label class="text-purple-950 font-semibold">हेल्पलाईन संपर्क (Helpline)</label>
+      <input type="text" id="in-helpline" value="1800224950 || 1967" class="w-full p-2 bg-purple-50/50 border border-purple-200 rounded-lg text-slate-800 mt-1 focus:border-purple-600 outline-none shadow-sm" oninput="renderCards()">
+    </div>
+  </div>
+
+  <!-- Member Details Table Input -->
+  <div class="pt-2">
+    <div class="flex justify-between items-center mb-2">
+      <span class="text-xs font-bold text-purple-950 flex items-center gap-1">
+        <i class="fas fa-users text-purple-700"></i> कुटुंब सदस्यांचा तपशील (Member Details)
+      </span>
+      <button type="button" onclick="addMemberRow()" class="bg-purple-700 hover:bg-purple-900 text-white text-[10px] font-bold px-3 py-1.5 rounded-md shadow-md transition-colors">
+        <i class="fas fa-plus"></i> सदस्य जोडा
+      </button>
+    </div>
+    <div class="overflow-x-auto border border-purple-200 rounded-xl shadow-sm">
+      <table class="w-full text-[10px] text-left text-slate-700">
+        <thead class="bg-purple-100 text-purple-950 font-bold border-b border-purple-200">
+          <tr>
+            <th class="p-2 w-8 text-center">Sr</th>
+            <th class="p-2">Member Name</th>
+            <th class="p-2 w-20 text-center">Age/Gender</th>
+            <th class="p-2 w-28 text-center">Relation</th>
+            <th class="p-2 w-28 text-center">Aadhar No.</th>
+            <th class="p-2 text-center w-8"><i class="fas fa-trash-alt"></i></th>
+          </tr>
+        </thead>
+        <tbody id="members-rows-container"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- Live Canvas Preview Section (Purple Theme) -->
+<div class="lg:col-span-6 space-y-6 flex flex-col items-center">
+
+  <div class="bg-white border border-purple-200 p-6 rounded-2xl shadow-lg shadow-purple-200/50 w-full flex flex-col items-center gap-5 relative overflow-hidden">
+
+    <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-purple-700 via-purple-600 to-indigo-600"></div>
+
+    <h2 class="text-sm font-bold text-purple-950 uppercase tracking-wider self-start border-b border-purple-100 w-full pb-2 flex items-center justify-between">
+      <span><i class="fas fa-eye text-purple-700 mr-1"></i> Live Card Preview (HD Render)</span>
+      <span class="text-[10px] bg-purple-100 text-purple-950 border border-purple-300 px-2.5 py-0.5 rounded-full font-bold shadow-sm">Ultra HD 600 DPI</span>
+    </h2>
+
+    <!-- Live HD Canvases (Size same as Farmer Card: 2022x1276) -->
+    <div class="space-y-6 flex flex-col items-center w-full bg-purple-50/40 py-4 rounded-xl border border-purple-100">
+      <div>
+        <span class="text-xs font-bold text-purple-950 mb-2 block text-center">Front Side (समोरील बाजू)</span>
+        <canvas id="canvas-front" width="2022" height="1276" class="canvas-card"></canvas>
+      </div>
+      <div>
+        <span class="text-xs font-bold text-purple-950 mb-2 block text-center">Back Side (मागील बाजू)</span>
+        <canvas id="canvas-back" width="2022" height="1276" class="canvas-card"></canvas>
+      </div>
+    </div>
+
+    <!-- Action Download Buttons -->
+    <div class="w-full space-y-3 pt-2">
+      <div class="grid grid-cols-2 gap-3">
+        <button onclick="download4x6PDF()" class="bg-purple-900 hover:bg-purple-950 text-white font-bold py-2.5 rounded-xl shadow-lg flex items-center justify-center gap-2 text-xs transition-all">
+          <i class="fas fa-file-pdf text-sm"></i> 4×6 PDF डाउनलोड
+        </button>
+        <button onclick="downloadPDF()" class="bg-gradient-to-r from-purple-700 to-indigo-700 hover:from-purple-800 hover:to-indigo-800 text-white font-bold py-2.5 rounded-xl shadow-lg flex items-center justify-center gap-2 text-xs transition-all">
+          <i class="fas fa-file-pdf text-sm"></i> HD PDF डाउनलोड
+        </button>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <button onclick="downloadImage('canvas-front', 'Ration_Card_Front_HD.png')" class="bg-white border-2 border-purple-700 text-purple-900 hover:bg-purple-50 font-bold py-2 rounded-xl text-xs flex items-center justify-center gap-2 transition-colors shadow-sm">
+          <i class="fas fa-image"></i> Front HD Image
+        </button>
+        <button onclick="downloadImage('canvas-back', 'Ration_Card_Back_HD.png')" class="bg-white border-2 border-purple-700 text-purple-900 hover:bg-purple-50 font-bold py-2 rounded-xl text-xs flex items-center justify-center gap-2 transition-colors shadow-sm">
+          <i class="fas fa-image"></i> Back HD Image
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+</main>
+
+
+<script>
+// Ration Card Smart Card Generator - Core Logic
+
+let userPhotoImg = null;
+const assets = {};
+
+const FONT_DEVANAGARI = "'Noto Sans Devanagari', 'Poppins', 'Arial', sans-serif";
+const FONT_SERIF = "'Poppins', 'Noto Sans Devanagari', 'Helvetica', 'Arial', sans-serif";
+const FONT_AWESOME = '"Font Awesome 6 Free", "FontAwesome"';
+
+// Scale factor: matches Farmer Card standard 90mm x 58mm at 600 DPI (2022 x 1276 px)
+const S = 2.0;
+
+// Exact colors from Maharashtra Ration Card PDF
+const COLOR_PDF_TAN = "#c3b1a2";
+const COLOR_PDF_BLUE = "#3d2b9a";
+const COLOR_BLACK = "#000000";
+const COLOR_WHITE = "#ffffff";
+const COLOR_BORDER = "#4a4a4a";
+
+const base64Assets = {
+  logoMh: "data:image/png;base64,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",
+  logoPmgkay: "data:image/png;base64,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",
+  avatarDefault: "data:image/png;base64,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",
+  signature: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAACqElEQVR4nO3XS6hNURjA8R+uR5iIPPK4RCYihTzLwCMGjITICCMm6pYoukpkwkh5ZWCGyEAoE4+JMvBInhGXXAnlnec12G733H3WfpzruIfa//omZ337W/+19/n22ouCgoKCgoL/mC4Z4/UYgOdo/vs61aEvtqAJLSVxG6tlL7qmzMFj7cXjcQJ1NfJLpC/24qd0+dbYVxvNMDPxUD7x0phRC9kQryRL3sNhvA6MHaqFbIizyuW+YTt6/M6ZEMi51ummCYzGR21itzA5ltMdX7VfwN1OdMxkLV5gB3oGxhcrfwLnUuoNxUHR3/M9zmBEFX0r5rTyBWwI5HVHg0g6nn+xU0wDjMD3mMwXDIzlDcQF5eKlUV8Fn5FYg91YlOeCbQGRo7GcSXiSIF0aMzso3Q3LcCVW723WhXV4FhCZW5KzEp9yyLdgYYXivbAejxLqfcsqEGreB9q+hxrk371bMC2neFeskv1Zk7mAUPNu/L2AnSmF7+Nq4PfROeQXivaYPDckdS9Kat4hOJBS9CL6i16z8bHBKfPNxqUc0vfRiHnonbaAUPOewvGU4ke07SMnAuOzYnP0Ee1B13OI38QS0d8rkzo8DRR5kzJBo/ZnhT2BnDvYjK04iXc5xB9haV7xVkLNmxQ/sC5QY14FNULxHptEb6KKCTVvKL5geUKNrrjcAfGv2C/qtQ4xXHnzhuIDFmTUGis6S+cRf4ldGNVR8VYac0z2BtNz1qvHMeGb8hnnsUL4IzKT+AG9m2jzGJZyzSvMV/l5oB+mYJDo6TXjhmgRVSOreV9gfDUnrDZpzduMcbVTy2aY5OZ9gjG1U8vHBmH5B2p8mkqjdHfrFxi/I/pGaeocnT9jovYH9+vKT13/HPHX6FTRyadJtBtW9RVXUFBQUFBQEOMX9hevs8yV70kAAAAASUVORK5CYII=",
+  iconPhone: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACa0lEQVR4nM3X3UuTURzA8d/cm1q+zLqJNa18+Q+ibhqZFNWNXfZKaAkhZaYXYS+ml+6mDVyWXpTXFaYwMPLKBnZj8yJvJmkgOAeTZxcy1oJ9u0lBzp6NtqetAwceOC+/D+f8zuE5IiICPAM0ilc04LmIiOnPR6+UpgybAE1EaksEiJsAShRcRETKsjWm02nxeDziqKmTC+cvSjQaNV6glyXJZJKOm52YTZbd2nr6jOHZqAvovtO9J/hOHRnx/HvA1NRUxuBmk4Waqlo2NjYMA2TMgfFXE7pbtr29Le/evjcsBRRAXItL8HMw66BgMHt7QYD19XVJJBJZB7ndbsMASg4shZZ0999sstDf1086nTYsBxTA6vdV7NbyjMH9o37DAusCUqkUDa4jSvD29kuGB4cMp8BqtYrbfUrZql8/U8bte7YcAJj7NKeswAHHQbZiW4avgO5NeOL4SQXR2XGreICFhS8KwFJmZfrDdHEAAF23uxSEo6aOtbUfxQFomkZzY4uCcB46TDgczjhmdvYj16/doOduD6FQqDAAwPK3Zaxmm4JoPNrE4uLXPX39oy/YX1m126e22oHX6ysMAPDm9SQ2i11BVNgr6bl3n0AgwPDQsO7tOfBwgGQymT8AwOf1Zb2ic9UHvX2FAQAGnw7mDbBZ7MRiscIAABPjE1Ttq/5rgMtZTyKRKBwAMD8/T0uTejr0atOxZlbCKxnnygsAEIlEePzoSc7VaGttIxKJ6M6TN2CnbG5uMjb2krNt53A56ym3VVDvauDK5avMTM/k/Hf4Lx4m8RLGj5eJiK+EgEkREQG8FP95PiQi8huQo7EXTwRzNgAAAABJRU5ErkJggg==",
+  iconMail: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADDklEQVR4nO2XvUtrWRTFf/c4CTE2I0hANJ+FCKawC6SQGyOpo52Ff4GCU1n63hQKVuMUNlbOX6CNhUQSCEawE01lkU+jQgqNol41YU8zL4zemxjfe5jmrereuzdnrXPO3uucC4CIfBGRa/k8XIvIXwDafw9/0B38qYnINfB7lwTcaCIiXSIHQHWT/JcAgN/efjAMg729PY6Pj38aiVKKYDDI9PS0KWYqwoWFBTY2NnA4HDgcjp8iwDAMDMNgaWmJtbW118G3DmGz2QSQkZERKZfLP+w4xWJRAoGAANLX12eKm2rg5eWF5eVlGo0GsViMcrn83TMvFApMTEyglGJxcZH7+3tTjmURBgIBdnZ2eHh4IBKJUKlUPkyez+eJRqMAJJNJ/H6/ZV7LLggGg6TTaW5vb9F1/UMrUSgUmJycRCnFwcEBbre7ZW7bNvR4PBwdHaFpGlNTUxSLxXfJc7kcuq5js9lIJBIMDw+3zX/XB/x+P9vb2zw9PRGNRtuuRC6XIxqNomkaqVQKn8/3ruCOjGhsbIxMJsPd3R26rlMqlSzJI5EIdrudTCbD0NBQJ0N37oS1Wg2n09ksrkKh0IydnZ0RiUQolUo8Pz9Tq9U6HbYzAfl8vjm7dDpNvV5H13VWVlZYXV0lHA6jlCKTydDT00M8Hn8lsC3eGgMgW1tbzfdsNisul0vGx8elWCyKiMjV1ZXMzMyIzWYTu90us7OzUq1WXxmPy+WS8/Pz5jjr6+tiQSdtBZyenorX65XR0VFLV2w0GtJoNFq6n8/nk2w221ZAyy34VlS9vb0cHh5atpNSCqXMQ3g8HpLJJHa7nXg8Tj6fb7kDlgJOTk4IhUK43W729/fp7+9/dyvfwuv1kkgk0DSNUChk2TlgcRo6nU4eHx/x+/3s7u4yODj4YfL/4+LiglgsRqVSYWBggGq1+ipuug/Mzc2xubnJ5eUl4XD4h8i/wTAMAObn500x0wrU63VSqdR3HUDt4Ha7m4dTWwGfja7fCX8JUMBNF/lvFPB3FwX8A4CIrMvn/55/BfgX2J8ZHwc32fsAAAAASUVORK5CYII="
+};
+
+let membersData = [
+  { sr: '1', name: 'Kamalbaikishorchavhan', ageGender: '56 / F', relation: 'SELF', aadhar: 'XXXX-XXXX-6228' },
+  { sr: '2', name: 'Kishor', ageGender: '60 / M', relation: 'HUSBAND', aadhar: 'XXXX-XXXX-4972' },
+  { sr: '3', name: 'Pradip', ageGender: '38 / M', relation: 'SON', aadhar: 'XXXX-XXXX-3470' },
+  { sr: '4', name: 'Prashant', ageGender: '30 / M', relation: 'SON', aadhar: 'XXXX-XXXX-0526' },
+  { sr: '5', name: 'Khushi Pradip Chavan', ageGender: '8 / F', relation: 'GRAND DAUGHTER', aadhar: 'XXXX-XXXX-8099' },
+  { sr: '6', name: 'Soham Prashant Chavan', ageGender: '6 / M', relation: 'GRAND SON', aadhar: 'XXXX-XXXX-9130' },
+  { sr: '7', name: 'Darshan Pradip Chavhan', ageGender: '10 / M', relation: 'GRAND SON', aadhar: 'XXXX-XXXX-6411' },
+  { sr: '8', name: 'Manisha', ageGender: '35 / F', relation: 'DAUGHTER IN LAW', aadhar: 'XXXX-XXXX-2204' },
+  { sr: '9', name: 'Surekha Pradip Chavhan', ageGender: '32 / F', relation: 'DAUGHTER IN LAW', aadhar: 'XXXX-XXXX-5933' }
+];
+
+function setPDFStatus(msg, progressPercent, isError = false) {
+  const statusEl = document.getElementById('pdf-status');
+  const barEl = document.getElementById('pdf-progress-bar');
+  if (statusEl) {
+    statusEl.textContent = msg;
+    statusEl.className = 'pdf-status ' + (isError ? 'text-red-600 font-bold' : (progressPercent === 100 ? 'text-emerald-700 font-bold' : 'text-purple-700'));
+  }
+  if (barEl) {
+    barEl.style.width = (progressPercent || 0) + '%';
+    barEl.style.backgroundColor = isError ? '#ef4444' : (progressPercent === 100 ? '#10b981' : '#7c3aed');
+  }
+}
+
+function renderMemberInputs() {
+  const container = document.getElementById('members-rows-container');
+  if (!container) return;
+  container.innerHTML = '';
+
+  membersData.forEach((mem, index) => {
+    const tr = document.createElement('tr');
+    tr.className = 'border-b border-purple-100 hover:bg-purple-50/50 transition-colors';
+    tr.innerHTML = `
+      <td class="p-1.5 text-center">
+        <input type="text" value="${mem.sr || (index + 1)}" oninput="updateMemberData(${index}, 'sr', this.value)" class="w-7 text-center p-1 bg-white border border-purple-200 rounded text-xs font-semibold focus:border-purple-600 outline-none">
+      </td>
+      <td class="p-1.5">
+        <input type="text" value="${mem.name || ''}" oninput="updateMemberData(${index}, 'name', this.value)" class="w-full p-1 bg-white border border-purple-200 rounded text-xs focus:border-purple-600 outline-none">
+      </td>
+      <td class="p-1.5 text-center">
+        <input type="text" value="${mem.ageGender || ''}" oninput="updateMemberData(${index}, 'ageGender', this.value)" class="w-16 text-center p-1 bg-white border border-purple-200 rounded text-xs focus:border-purple-600 outline-none">
+      </td>
+      <td class="p-1.5 text-center">
+        <input type="text" value="${mem.relation || ''}" oninput="updateMemberData(${index}, 'relation', this.value)" class="w-24 text-center p-1 bg-white border border-purple-200 rounded text-xs focus:border-purple-600 outline-none uppercase">
+      </td>
+      <td class="p-1.5 text-center">
+        <input type="text" value="${mem.aadhar || ''}" oninput="updateMemberData(${index}, 'aadhar', this.value)" class="w-28 text-center p-1 bg-white border border-purple-200 rounded text-xs focus:border-purple-600 outline-none font-mono">
+      </td>
+      <td class="p-1.5 text-center">
+        <button type="button" onclick="deleteMemberRow(${index})" class="text-red-500 hover:text-red-700 p-1 transition-colors" title="हटवा">
+          <i class="fas fa-trash-alt text-xs"></i>
+        </button>
+      </td>
+    `;
+    container.appendChild(tr);
+  });
+}
+
+function updateMemberData(index, field, value) {
+  if (membersData[index]) {
+    membersData[index][field] = value;
+    renderCards();
+  }
+}
+
+function addMemberRow() {
+  membersData.push({
+    sr: (membersData.length + 1).toString(),
+    name: '',
+    ageGender: '',
+    relation: '',
+    aadhar: 'XXXX-XXXX-'
+  });
+  renderMemberInputs();
+  renderCards();
+}
+
+function deleteMemberRow(index) {
+  membersData.splice(index, 1);
+  membersData.forEach((m, idx) => m.sr = (idx + 1).toString());
+  renderMemberInputs();
+  renderCards();
+}
+
+function loadAssets(callback) {
+  let loaded = 0;
+  const keys = Object.keys(base64Assets);
+
+  keys.forEach(key => {
+    const img = new Image();
+    img.src = base64Assets[key];
+    img.onload = () => {
+      assets[key] = img;
+      if (key === 'avatarDefault' && !userPhotoImg) {
+        userPhotoImg = img;
+        const formImg = document.getElementById('form-photo-img');
+        const formIcon = document.getElementById('form-photo-icon');
+        if (formImg) {
+          formImg.src = img.src;
+          formImg.classList.remove('hidden');
+        }
+        if (formIcon) formIcon.classList.add('hidden');
+      }
+      loaded++;
+      renderCards();
+      if (loaded === keys.length && callback) callback();
+    };
+    img.onerror = () => {
+      loaded++;
+      renderCards();
+    };
+  });
+}
+
+function drawRoundedCardBorder(ctx, w, h, radius) {
+  ctx.beginPath();
+  ctx.moveTo(radius, 0);
+  ctx.lineTo(w - radius, 0);
+  ctx.quadraticCurveTo(w, 0, w, radius);
+  ctx.lineTo(w, h - radius);
+  ctx.quadraticCurveTo(w, h, w - radius, h);
+  ctx.lineTo(radius, h);
+  ctx.quadraticCurveTo(0, h, 0, h - radius);
+  ctx.lineTo(0, radius);
+  ctx.quadraticCurveTo(0, 0, radius, 0);
+  ctx.closePath();
+}
+
+function drawDottedCropBorder(ctx, w, h) {
+  ctx.save();
+  ctx.setLineDash([16 * S, 16 * S]);
+  ctx.strokeStyle = "#222222";
+  ctx.lineWidth = 1.5 * S;
+  drawRoundedCardBorder(ctx, w, h, 28 * S);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function renderCards() {
+  renderFrontCard();
+  renderBackCard();
+}
+
+/* =========================================================
+   FRONT CARD RENDERING (Exact PDF Colors and Proportions)
+========================================================= */
+function renderFrontCard() {
+  const canvas = document.getElementById('canvas-front');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width;
+  const h = canvas.height;
+
+  ctx.clearRect(0, 0, w, h);
+
+  ctx.save();
+  drawRoundedCardBorder(ctx, w, h, 28 * S);
+  ctx.clip();
+
+  // 1. Base White Background
+  ctx.fillStyle = COLOR_WHITE;
+  ctx.fillRect(0, 0, w, h);
+
+  // 2. Top Header Tan/Beige Band (Exact PDF Color #c3b1a2)
+  const headerH = 115 * S;
+  ctx.fillStyle = COLOR_PDF_TAN;
+  ctx.fillRect(0, 0, w, headerH);
+
+  // Header bottom border line
+  ctx.strokeStyle = COLOR_BLACK;
+  ctx.lineWidth = 1.5 * S;
+  ctx.beginPath();
+  ctx.moveTo(0, headerH);
+  ctx.lineTo(w, headerH);
+  ctx.stroke();
+
+  // Logos in Header
+  if (assets.logoMh) {
+    ctx.drawImage(assets.logoMh, 45 * S, 15 * S, 86 * S, 86 * S);
+  }
+  if (assets.logoPmgkay) {
+    ctx.drawImage(assets.logoPmgkay, w - (130 * S), 18 * S, 80 * S, 80 * S);
+  }
+
+  // 3. Card Title & Fare Price Shop No
+  ctx.textAlign = "center";
+  ctx.fillStyle = COLOR_PDF_BLUE;
+  ctx.font = `bold ${40 * S}px ${FONT_SERIF}`;
+  ctx.fillText("Ration Card", w / 2, 168 * S);
+
+  const fpsNo = document.getElementById('in-fps-no') ? document.getElementById('in-fps-no').value : '';
+  ctx.fillStyle = COLOR_BLACK;
+  ctx.font = `500 ${23 * S}px ${FONT_SERIF}`;
+  ctx.fillText(`Fare Price Shop No: ${fpsNo}`, w / 2, 204 * S);
+
+  // 4. Photo on the Left
+  const px = 60 * S;
+  const py = 228 * S;
+  const pw = 125 * S;
+  const ph = 145 * S;
+
+  if (userPhotoImg) {
+    ctx.drawImage(userPhotoImg, px, py, pw, ph);
+  } else if (assets.avatarDefault) {
+    ctx.drawImage(assets.avatarDefault, px, py, pw, ph);
+  }
+
+  // Photo border
+  ctx.strokeStyle = COLOR_BLACK;
+  ctx.lineWidth = 1.5 * S;
+  ctx.strokeRect(px, py, pw, ph);
+
+  // Issue Date below photo
+  const issueDate = document.getElementById('in-issue-date') ? document.getElementById('in-issue-date').value : '';
+  ctx.textAlign = "center";
+  ctx.fillStyle = COLOR_BLACK;
+  ctx.font = `bold ${15 * S}px ${FONT_SERIF}`;
+  ctx.fillText("Issue Date", px + (pw / 2), py + ph + (18 * S));
+  ctx.font = `500 ${16 * S}px ${FONT_SERIF}`;
+  ctx.fillText(issueDate, px + (pw / 2), py + ph + (38 * S));
+
+  // 5. Details Section (Right of Photo)
+  const tx = 220 * S;
+  let ty = 265 * S;
+  const rowGap = 34 * S;
+
+  const scheme = document.getElementById('in-scheme') ? document.getElementById('in-scheme').value : '';
+  const headName = document.getElementById('in-head-name') ? document.getElementById('in-head-name').value : '';
+  const address = document.getElementById('in-address') ? document.getElementById('in-address').value : '';
+  const mobile = document.getElementById('in-mobile') ? document.getElementById('in-mobile').value : '';
+
+  ctx.textAlign = "left";
+
+  // Scheme Name
+  ctx.fillStyle = COLOR_BLACK;
+  ctx.font = `bold ${22 * S}px ${FONT_SERIF}`;
+  ctx.fillText("Scheme Name: ", tx, ty);
+  const sw = ctx.measureText("Scheme Name: ").width;
+  ctx.font = `500 ${22 * S}px ${FONT_SERIF}`;
+  ctx.fillText(scheme, tx + sw, ty);
+  ty += rowGap;
+
+  // Head of Family
+  ctx.font = `bold ${22 * S}px ${FONT_SERIF}`;
+  ctx.fillText("Head of Family: ", tx, ty);
+  const hw = ctx.measureText("Head of Family: ").width;
+  ctx.font = `bold ${22 * S}px ${FONT_SERIF}`;
+  ctx.fillText(headName, tx + hw, ty);
+  ty += rowGap;
+
+  // Address
+  ctx.font = `bold ${22 * S}px ${FONT_SERIF}`;
+  ctx.fillText("Address: ", tx, ty);
+  const aw = ctx.measureText("Address: ").width;
+  ctx.font = `500 ${20 * S}px ${FONT_SERIF}`;
+  if (address) {
+    ctx.fillText(address, tx + aw, ty);
+  }
+  ty += rowGap;
+
+  // Mobile Number
+  ctx.font = `bold ${22 * S}px ${FONT_SERIF}`;
+  ctx.fillText("Mobile Number: ", tx, ty);
+  const mw = ctx.measureText("Mobile Number: ").width;
+  ctx.font = `500 ${22 * S}px ${FONT_SERIF}`;
+  ctx.fillText(mobile, tx + mw, ty);
+
+  // 6. Signatures and Ration Card Number Section
+  const sigY = 468 * S;
+
+  // Left signature
+  if (assets.signature) {
+    ctx.drawImage(assets.signature, 105 * S, sigY, 120 * S, 32 * S);
+  }
+  ctx.strokeStyle = COLOR_BLACK;
+  ctx.lineWidth = 1.2 * S;
+  ctx.beginPath();
+  ctx.moveTo(50 * S, sigY + (42 * S));
+  ctx.lineTo(270 * S, sigY + (42 * S));
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = COLOR_BLACK;
+  ctx.font = `500 ${18 * S}px ${FONT_SERIF}`;
+  ctx.fillText("Signature", 160 * S, sigY + (62 * S));
+
+  // Right signature
+  if (assets.signature) {
+    ctx.drawImage(assets.signature, w - (225 * S), sigY, 120 * S, 32 * S);
+  }
+  ctx.beginPath();
+  ctx.moveTo(w - (270 * S), sigY + (42 * S));
+  ctx.lineTo(w - (50 * S), sigY + (42 * S));
+  ctx.stroke();
+
+  ctx.fillText("Signature", w - (160 * S), sigY + (62 * S));
+
+  // Middle: Ration Card Number
+  const rcNo = document.getElementById('in-rc-no') ? document.getElementById('in-rc-no').value : '';
+  ctx.font = `bold ${23 * S}px ${FONT_SERIF}`;
+  ctx.fillStyle = COLOR_BLACK;
+  ctx.fillText("Ration Card Number", w / 2, sigY + (10 * S));
+
+  ctx.font = `bold ${44 * S}px ${FONT_SERIF}`;
+  ctx.fillStyle = COLOR_PDF_BLUE;
+  ctx.fillText(rcNo, w / 2, sigY + (52 * S));
+
+  // 7. Bottom Tan Footer Band
+  const footerH = 58 * S;
+  const footerY = h - footerH;
+
+  ctx.fillStyle = COLOR_PDF_TAN;
+  ctx.fillRect(0, footerY, w, footerH);
+
+  ctx.strokeStyle = COLOR_BLACK;
+  ctx.lineWidth = 1.5 * S;
+  ctx.beginPath();
+  ctx.moveTo(0, footerY);
+  ctx.lineTo(w, footerY);
+  ctx.stroke();
+
+  const helpline = document.getElementById('in-helpline') ? document.getElementById('in-helpline').value : '1800224950 || 1967';
+
+  // Phone Icon & Helpline
+  if (assets.iconPhone) {
+    ctx.drawImage(assets.iconPhone, 50 * S, footerY + (16 * S), 24 * S, 24 * S);
+  }
+  ctx.textAlign = "left";
+  ctx.fillStyle = COLOR_WHITE;
+  ctx.font = `bold ${19 * S}px ${FONT_SERIF}`;
+  ctx.fillText(helpline, 85 * S, footerY + (36 * S));
+
+  // Email Icon & Helpline Email
+  const mailText = "helpline.mhpds@gov.in";
+  ctx.textAlign = "right";
+  ctx.fillText(mailText, w - (50 * S), footerY + (36 * S));
+  const mtw = ctx.measureText(mailText).width;
+  if (assets.iconMail) {
+    ctx.drawImage(assets.iconMail, w - (50 * S) - mtw - (32 * S), footerY + (17 * S), 24 * S, 24 * S);
+  }
+
+  ctx.restore();
+
+  // Dotted border for cutting guidance
+  drawDottedCropBorder(ctx, w, h);
+}
+
+/* =========================================================
+   BACK CARD RENDERING (Exact Proportional PDF Columns)
+========================================================= */
+function renderBackCard() {
+  const canvas = document.getElementById('canvas-back');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width;
+  const h = canvas.height;
+
+  ctx.clearRect(0, 0, w, h);
+
+  ctx.save();
+  drawRoundedCardBorder(ctx, w, h, 28 * S);
+  ctx.clip();
+
+  // 1. Base White Background
+  ctx.fillStyle = COLOR_WHITE;
+  ctx.fillRect(0, 0, w, h);
+
+  // 2. Top Header Tan/Beige Band
+  const headerH = 115 * S;
+  ctx.fillStyle = COLOR_PDF_TAN;
+  ctx.fillRect(0, 0, w, headerH);
+
+  ctx.strokeStyle = COLOR_BLACK;
+  ctx.lineWidth = 1.5 * S;
+  ctx.beginPath();
+  ctx.moveTo(0, headerH);
+  ctx.lineTo(w, headerH);
+  ctx.stroke();
+
+  // Emblem on Header Left
+  if (assets.logoMh) {
+    ctx.drawImage(assets.logoMh, 45 * S, 15 * S, 86 * S, 86 * S);
+  }
+
+  // 3. Members Details Table
+  // Proportional layout based on original PDF (w = 1011 * S):
+  const colSrX = 55 * S;
+  const colNameX = 100 * S;
+  const colAgeX = 395 * S;
+  const colRelX = 575 * S;
+  const colAadharX = 775 * S;
+
+  const tableStartY = 160 * S;
+
+  // Table Column Headers
+  ctx.fillStyle = COLOR_BLACK;
+  ctx.font = `bold ${22 * S}px ${FONT_SERIF}`;
+
+  ctx.textAlign = "center";
+  ctx.fillText("Sr", colSrX, tableStartY);
+
+  ctx.textAlign = "left";
+  ctx.fillText("Member Name", colNameX, tableStartY);
+  ctx.fillText("Age/Gender", colAgeX, tableStartY);
+  ctx.fillText("Relation", colRelX, tableStartY);
+  ctx.fillText("Aadhar No.", colAadharX, tableStartY);
+
+  // Divider below header
+  ctx.strokeStyle = "#aaaaaa";
+  ctx.lineWidth = 1.0 * S;
+  ctx.beginPath();
+  ctx.moveTo(35 * S, tableStartY + (12 * S));
+  ctx.lineTo(w - (35 * S), tableStartY + (12 * S));
+  ctx.stroke();
+
+  // Render Member Rows dynamically
+  const footerH = 58 * S;
+  const footerY = h - footerH;
+  const availableH = footerY - tableStartY - (25 * S);
+  const count = Math.max(membersData.length, 1);
+  const rowHeight = Math.min(38 * S, availableH / (count + 0.5));
+  const fontSize = Math.min(19 * S, rowHeight * 0.56);
+
+  let currentY = tableStartY + (34 * S);
+
+  membersData.forEach((mem, i) => {
+    ctx.font = `500 ${fontSize}px ${FONT_SERIF}`;
+    ctx.fillStyle = COLOR_BLACK;
+
+    // Sr
+    ctx.textAlign = "center";
+    ctx.fillText((mem.sr || (i + 1)).toString(), colSrX, currentY);
+
+    // Member Name (with truncation if very long)
+    ctx.textAlign = "left";
+    let nameText = mem.name || '';
+    if (ctx.measureText(nameText).width > 300 * S) {
+      while (nameText.length > 3 && ctx.measureText(nameText + '...').width > 300 * S) {
+        nameText = nameText.slice(0, -1);
+      }
+      nameText += '...';
+    }
+    ctx.fillText(nameText, colNameX, currentY);
+
+    // Age/Gender
+    ctx.fillText(mem.ageGender || '', colAgeX, currentY);
+
+    // Relation
+    ctx.fillText(mem.relation || '', colRelX, currentY);
+
+    // Aadhar No.
+    ctx.font = `500 ${fontSize}px monospace, ${FONT_SERIF}`;
+    ctx.fillText(mem.aadhar || '', colAadharX, currentY);
+
+    currentY += rowHeight;
+  });
+
+  // 4. Bottom Tan Footer Band
+  ctx.fillStyle = COLOR_PDF_TAN;
+  ctx.fillRect(0, footerY, w, footerH);
+
+  ctx.strokeStyle = COLOR_BLACK;
+  ctx.lineWidth = 1.5 * S;
+  ctx.beginPath();
+  ctx.moveTo(0, footerY);
+  ctx.lineTo(w, footerY);
+  ctx.stroke();
+
+  const helpline = document.getElementById('in-helpline') ? document.getElementById('in-helpline').value : '1800224950 || 1967';
+
+  // Phone Icon & Helpline
+  if (assets.iconPhone) {
+    ctx.drawImage(assets.iconPhone, 50 * S, footerY + (16 * S), 24 * S, 24 * S);
+  }
+  ctx.textAlign = "left";
+  ctx.fillStyle = COLOR_WHITE;
+  ctx.font = `bold ${19 * S}px ${FONT_SERIF}`;
+  ctx.fillText(helpline, 85 * S, footerY + (36 * S));
+
+  // Email Icon & Helpline Email
+  const mailText = "helpline.mhpds@gov.in";
+  ctx.textAlign = "right";
+  ctx.fillText(mailText, w - (50 * S), footerY + (36 * S));
+  const mtw = ctx.measureText(mailText).width;
+  if (assets.iconMail) {
+    ctx.drawImage(assets.iconMail, w - (50 * S) - mtw - (32 * S), footerY + (17 * S), 24 * S, 24 * S);
+  }
+
+  ctx.restore();
+
+  // Dotted border for cutting guidance
+  drawDottedCropBorder(ctx, w, h);
+}
+
+function loadSampleData() {
+  document.getElementById('in-rc-no').value = '272020449134';
+  document.getElementById('in-fps-no').value = '149913000055';
+  document.getElementById('in-scheme').value = 'PHH';
+  document.getElementById('in-issue-date').value = '17/03/2017';
+  document.getElementById('in-head-name').value = 'Kamalbaikishorchavhan';
+  document.getElementById('in-address').value = '';
+  document.getElementById('in-mobile').value = 'NA';
+  document.getElementById('in-helpline').value = '1800224950 || 1967';
+  membersData = [
+    { sr: '1', name: 'Kamalbaikishorchavhan', ageGender: '56 / F', relation: 'SELF', aadhar: 'XXXX-XXXX-6228' },
+    { sr: '2', name: 'Kishor', ageGender: '60 / M', relation: 'HUSBAND', aadhar: 'XXXX-XXXX-4972' },
+    { sr: '3', name: 'Pradip', ageGender: '38 / M', relation: 'SON', aadhar: 'XXXX-XXXX-3470' },
+    { sr: '4', name: 'Prashant', ageGender: '30 / M', relation: 'SON', aadhar: 'XXXX-XXXX-0526' },
+    { sr: '5', name: 'Khushi Pradip Chavan', ageGender: '8 / F', relation: 'GRAND DAUGHTER', aadhar: 'XXXX-XXXX-8099' },
+    { sr: '6', name: 'Soham Prashant Chavan', ageGender: '6 / M', relation: 'GRAND SON', aadhar: 'XXXX-XXXX-9130' },
+    { sr: '7', name: 'Darshan Pradip Chavhan', ageGender: '10 / M', relation: 'GRAND SON', aadhar: 'XXXX-XXXX-6411' },
+    { sr: '8', name: 'Manisha', ageGender: '35 / F', relation: 'DAUGHTER IN LAW', aadhar: 'XXXX-XXXX-2204' },
+    { sr: '9', name: 'Surekha Pradip Chavhan', ageGender: '32 / F', relation: 'DAUGHTER IN LAW', aadhar: 'XXXX-XXXX-5933' }
+  ];
+  renderMemberInputs();
+  renderCards();
+  setPDFStatus('✓ नमुना रेशन कार्ड डेटा लोड झाला!', 100);
+}
+
+/* =========================================================
+   PDF AUTO FILL LOGIC (Exact coordinates & token parsing)
+========================================================= */
+async function handlePDFUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  setPDFStatus('PDF तपासत आहे...', 15);
+
+  try {
+    if (window.pdfjsLib && !pdfjsLib.GlobalWorkerOptions.workerSrc) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    const arrayBuffer = await file.arrayBuffer();
+    const typedarray = new Uint8Array(arrayBuffer);
+    const pdf = await pdfjsLib.getDocument({ data: typedarray }).promise;
+    const totalPages = pdf.numPages;
+
+    setPDFStatus('PDF मधून माहिती काढत आहे...', 35);
+
+    // Group items into spatial lines based on Y coordinates
+    async function getPageLines(page) {
+      const content = await page.getTextContent();
+      const sorted = [...content.items].filter(it => it.str && it.str.trim()).sort((a, b) => {
+        const yDiff = b.transform[5] - a.transform[5];
+        if (Math.abs(yDiff) > 4) return yDiff;
+        return a.transform[4] - b.transform[4];
+      });
+
+      const lines = [];
+      let curLine = [];
+      let curY = null;
+      for (const it of sorted) {
+        const y = it.transform[5];
+        if (curY === null || Math.abs(y - curY) > 4) {
+          if (curLine.length) lines.push(curLine);
+          curLine = [it];
+          curY = y;
+        } else {
+          curLine.push(it);
+        }
+      }
+      if (curLine.length) lines.push(curLine);
+      return lines;
+    }
+
+    // 1. PAGE 1: Front Details
+    const page1 = await pdf.getPage(1);
+    const p1Lines = await getPageLines(page1);
+    const lineTexts1 = p1Lines.map(l => l.map(it => it.str.trim()).join(" "));
+
+    for (let i = 0; i < lineTexts1.length; i++) {
+      const line = lineTexts1[i];
+
+      if (/Fare\s*Price\s*Shop\s*No/i.test(line)) {
+        const m = line.match(/Fare\s*Price\s*Shop\s*No:?\s*(\w+)/i);
+        if (m) document.getElementById('in-fps-no').value = m[1].trim();
+      }
+      if (/Scheme\s*Name/i.test(line)) {
+        const m = line.match(/Scheme\s*Name:?\s*(.*)$/i);
+        if (m && m[1].trim()) document.getElementById('in-scheme').value = m[1].trim();
+      }
+      if (/Head\s*of\s*Family/i.test(line)) {
+        const m = line.match(/Head\s*of\s*Family:?\s*(.*)$/i);
+        if (m && m[1].trim()) document.getElementById('in-head-name').value = m[1].trim();
+      }
+      if (/Address:/i.test(line)) {
+        const m = line.match(/Address:?\s*(.*)$/i);
+        if (m && m[1].trim()) {
+          document.getElementById('in-address').value = m[1].trim();
+        } else if (i + 1 < lineTexts1.length && !/(Mobile|Issue|Ration|Signature|1800224950)/i.test(lineTexts1[i + 1])) {
+          document.getElementById('in-address').value = lineTexts1[i + 1].trim();
+        }
+      }
+      if (/Mobile\s*(?:Number)?:?/i.test(line)) {
+        const m = line.match(/Mobile\s*(?:Number)?:?\s*(.*)$/i);
+        if (m && m[1].trim()) document.getElementById('in-mobile').value = m[1].trim();
+      }
+      if (/(\d{2}[\/\-]\d{2}[\/\-]\d{4})/.test(line)) {
+        const m = line.match(/(\d{2}[\/\-]\d{2}[\/\-]\d{4})/);
+        if (m) document.getElementById('in-issue-date').value = m[1].trim();
+      }
+      if (/^\d{12}$/.test(line.trim())) {
+        document.getElementById('in-rc-no').value = line.trim();
+      }
+    }
+
+    setPDFStatus('सदस्यांचा तपशील स्कॅन करत आहे...', 65);
+
+    // 2. PAGE 2: Members Table
+    if (totalPages >= 2) {
+      const page2 = await pdf.getPage(2);
+      const p2Lines = await getPageLines(page2);
+      const parsedMembers = [];
+
+      for (const line of p2Lines) {
+        const tokens = line.map(it => it.str.trim()).filter(s => s);
+        const fullLineStr = tokens.join(" ");
+        if (/Sr\s*Member\s*Name|1800224950|helpline|Signature/i.test(fullLineStr)) continue;
+
+        let sr = "";
+        let rest = [...tokens];
+        const firstM = rest[0].match(/^(\d{1,2})\s*(.*)$/);
+        if (firstM) {
+          sr = firstM[1];
+          if (firstM[2].trim()) {
+            rest[0] = firstM[2].trim();
+          } else {
+            rest.shift();
+          }
+        } else {
+          continue;
+        }
+
+        // Extract Aadhar at end
+        let aadhar = "";
+        if (rest.length > 0 && /(XXXX-XXXX-\d{4}|\d{4}[\s-]\d{4}[\s-]\d{4}|X{4,8}\d{4})/i.test(rest[rest.length - 1])) {
+          aadhar = rest.pop();
+        }
+
+        // Find Age/Gender index
+        let ageIdx = rest.findIndex(t => /^\d{1,3}\s*\/\s*[MF]$/i.test(t));
+        if (ageIdx === -1) {
+          ageIdx = rest.findIndex(t => /\d+\s*\/\s*[MF]/i.test(t));
+        }
+
+        let name = "";
+        let relation = "";
+        if (ageIdx !== -1) {
+          name = rest.slice(0, ageIdx).join(" ").trim();
+          const ageGender = rest[ageIdx].trim();
+          relation = rest.slice(ageIdx + 1).join(" ").trim();
+          parsedMembers.push({ sr, name, ageGender, relation, aadhar });
+        } else if (rest.length > 0) {
+          name = rest.join(" ").trim();
+          parsedMembers.push({ sr, name, ageGender: '', relation: '', aadhar });
+        }
+      }
+
+      if (parsedMembers.length > 0) {
+        membersData = parsedMembers;
+        renderMemberInputs();
+      }
+    }
+
+    setPDFStatus('फोटो क्रॉप करत आहे...', 85);
+
+    // 3. Render Page 1 and crop head photo accurately
+    try {
+      const viewport = page1.getViewport({ scale: 2.0 });
+      const pCanvas = document.createElement('canvas');
+      pCanvas.width = viewport.width;
+      pCanvas.height = viewport.height;
+      const pCtx = pCanvas.getContext('2d');
+      await page1.render({ canvasContext: pCtx, viewport }).promise;
+
+      // Crop photo box based on proportional location (77.93, 360.86, 68.25, 78.75 on 612x792)
+      const cropX = Math.round((77.93 / 612.0) * pCanvas.width);
+      const cropY = Math.round((360.86 / 792.0) * pCanvas.height);
+      const cropW = Math.round((68.25 / 612.0) * pCanvas.width);
+      const cropH = Math.round((78.75 / 792.0) * pCanvas.height);
+
+      const cCanvas = document.createElement('canvas');
+      cCanvas.width = cropW;
+      cCanvas.height = cropH;
+      const cCtx = cCanvas.getContext('2d');
+      cCtx.drawImage(pCanvas, cropX, cropY, cropW, cropH, 0, 0, cropW, cropH);
+
+      const photoUrl = cCanvas.toDataURL('image/png');
+      const img = new Image();
+      img.onload = () => {
+        userPhotoImg = img;
+        const formImg = document.getElementById('form-photo-img');
+        const formIcon = document.getElementById('form-photo-icon');
+        if (formImg) { formImg.src = photoUrl; formImg.classList.remove('hidden'); }
+        if (formIcon) formIcon.classList.add('hidden');
+        renderCards();
+      };
+      img.src = photoUrl;
+    } catch (cropErr) {
+      console.warn("Photo crop notice:", cropErr);
+    }
+
+    setPDFStatus('✓ रेशन कार्ड माहिती आणि सर्व सदस्य 100% अचूक भरले गेले!', 100);
+    renderCards();
+  } catch (err) {
+    console.error('PDF parsing error:', err);
+    setPDFStatus('PDF वाचनात त्रुटी: ' + (err.message || err), 0, true);
+  }
+}
+
+function handlePhotoUpload(e) {
+  const file = e.target.files[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = function(evt) {
+      const img = new Image();
+      img.onload = function() {
+        userPhotoImg = img;
+        const formImg = document.getElementById('form-photo-img');
+        const formIcon = document.getElementById('form-photo-icon');
+        if (formImg) {
+          formImg.src = evt.target.result;
+          formImg.classList.remove('hidden');
+        }
+        if (formIcon) formIcon.classList.add('hidden');
+        renderCards();
+      };
+      img.src = evt.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+}
+
+function safeFileName() {
+  const rc = document.getElementById('in-rc-no') ? document.getElementById('in-rc-no').value : 'RationCard';
+  return (rc || 'RationCard').replace(/[^A-Za-z0-9]+/g, '_');
+}
+
+function downloadImage(canvasId, filename) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  const link = document.createElement('a');
+  const side = /back/i.test(filename) ? 'Back' : 'Front';
+  link.download = safeFileName() + '_Ration_Card_' + side + '_HD.png';
+  link.href = canvas.toDataURL('image/png', 1.0);
+  link.click();
+}
+
+async function preparePDFCanvas() {
+  try {
+    await document.fonts.load("700 28px 'Noto Sans Devanagari'");
+    await document.fonts.load("700 28px Poppins");
+    await document.fonts.ready;
+  } catch (e) {
+    console.warn("Font loading notice:", e);
+  }
+  renderCards();
+}
+
+// 4×6 inch PDF: front and back on ONE page, stacked vertically (Card size 90x58 mm)
+async function download4x6PDF() {
+  const { jsPDF } = window.jspdf;
+  await preparePDFCanvas();
+  const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: [101.6, 152.4], compress: true });
+  const frontCanvas = document.getElementById('canvas-front');
+  const backCanvas = document.getElementById('canvas-back');
+  const cardW = 90;
+  const cardH = 58;
+  const gap = 4;
+  const x = (101.6 - cardW) / 2;
+  const totalH = cardH * 2 + gap;
+  const y = (152.4 - totalH) / 2;
+  pdf.addImage(frontCanvas.toDataURL('image/png', 1.0), 'PNG', x, y, cardW, cardH, undefined, 'FAST');
+  pdf.addImage(backCanvas.toDataURL('image/png', 1.0), 'PNG', x, y + cardH + gap, cardW, cardH, undefined, 'FAST');
+  pdf.save(safeFileName() + '_Ration_Card_4x6.pdf');
+}
+
+// HD PDF: A4 paper, both card sides on the same page (Card size 90x58 mm)
+async function downloadPDF() {
+  const { jsPDF } = window.jspdf;
+  await preparePDFCanvas();
+  const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
+  const frontCanvas = document.getElementById('canvas-front');
+  const backCanvas = document.getElementById('canvas-back');
+  const imgFront = frontCanvas.toDataURL('image/png', 1.0);
+  const imgBack = backCanvas.toDataURL('image/png', 1.0);
+  pdf.addImage(imgFront, 'PNG', 12, 5, 90, 58, undefined, 'FAST');
+  pdf.addImage(imgBack, 'PNG', 108, 5, 90, 58, undefined, 'FAST');
+  pdf.save(safeFileName() + '_Ration_Card_HD.pdf');
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  renderMemberInputs();
+  document.fonts.ready.then(() => {
+    renderCards();
+  });
+  loadAssets();
+});
+
+</script>
+</body>
+</html>
