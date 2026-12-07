@@ -1,0 +1,769 @@
+<!DOCTYPE html><html lang="mr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RajMudra Passport Photo Studio — पासपोर्ट फोटो टूल</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#5B21B6',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBDDFF',
+        'on-primary-container': '#250059',
+        'secondary': '#68548F',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F7EDFF',
+        'on-secondary-container': '#230E47',
+        'accent': '#D97706',
+        'on-accent': '#1A1B20',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'background': '#FAF8FF',
+        'on-background': '#1A1B20',
+        'surface': '#FAF8FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F3FA',
+        'surface-container': '#EFEDF4',
+        'surface-container-high': '#E9E7EE',
+        'on-surface': '#1A1B20',
+        'on-surface-variant': '#4A4453',
+        'outline': '#7B7485',
+        'outline-variant': '#CCC3D6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'label': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .checkerboard-bg {
+      background-image:
+        linear-gradient(45deg, #E9E7EE 25%, transparent 25%),
+        linear-gradient(-45deg, #E9E7EE 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #E9E7EE 75%),
+        linear-gradient(-45deg, transparent 75%, #E9E7EE 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      background-color: #FFFFFF;
+    }
+    .paper-sheet-shadow {
+      box-shadow: 0 4px 20px rgba(91, 33, 182, 0.08), 0 1px 4px rgba(26, 27, 32, 0.06);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Studio Header & Guided Stepper -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-3 flex flex-wrap items-center justify-between gap-gutter-md">
+
+        <!-- Brand Identity -->
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">photo_camera_front</span>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">राजमुद्रा फोटो स्टुडिओ</span>
+              <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-mono text-mono-sm" data-design-text-token="mono-sm">300 DPI</span>
+            </div>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">ऑटो क्रॉप • बॅकग्राऊंड रिमूव्ह • A4 / 4×6 प्रिंट</span>
+          </div>
+        </div>
+
+        <!-- 4-Step Progress Bar (Desktop) -->
+        <nav aria-label="फोटो प्रक्रिया टप्पे" class="hidden xl:flex items-center gap-gutter-xs bg-surface-container-low px-3 py-1.5 rounded border border-outline-variant">
+          <button type="button" onclick="setActiveStep(1)" id="step-pill-1" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-primary-container text-on-primary-container transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="w-5 h-5 rounded-full bg-primary text-on-primary font-mono text-mono-sm inline-flex items-center justify-center tabular-nums">1</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">फोटो निवडा</span>
+          </button>
+          <span class="material-symbols-outlined text-on-surface-variant" style="font-size: 16px;" aria-hidden="true">chevron_right</span>
+          <button type="button" onclick="setActiveStep(2)" id="step-pill-2" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="w-5 h-5 rounded-full bg-surface-container-high text-on-surface-variant font-mono text-mono-sm inline-flex items-center justify-center tabular-nums">2</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">ऑटो क्रॉप</span>
+          </button>
+          <span class="material-symbols-outlined text-on-surface-variant" style="font-size: 16px;" aria-hidden="true">chevron_right</span>
+          <button type="button" onclick="setActiveStep(3)" id="step-pill-3" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="w-5 h-5 rounded-full bg-surface-container-high text-on-surface-variant font-mono text-mono-sm inline-flex items-center justify-center tabular-nums">3</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">बॅकग्राऊंड</span>
+          </button>
+          <span class="material-symbols-outlined text-on-surface-variant" style="font-size: 16px;" aria-hidden="true">chevron_right</span>
+          <button type="button" onclick="setActiveStep(4)" id="step-pill-4" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="w-5 h-5 rounded-full bg-surface-container-high text-on-surface-variant font-mono text-mono-sm inline-flex items-center justify-center tabular-nums">4</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">प्रिंट व डाउनलोड</span>
+          </button>
+        </nav>
+
+        <!-- Header Primary Upload Action -->
+        <div class="flex items-center gap-gutter-sm">
+          <input type="file" id="photo-upload-input" accept="image/png,image/jpeg,image/webp" class="hidden" onchange="handlePhotoUpload(event)">
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="document.getElementById(&#39;photo-upload-input&#39;).click()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded-sm bg-primary text-on-primary hover:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">upload</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">नवीन फोटो अपलोड करा</span>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- Main Studio Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-gutter-lg py-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- Left / Center: Live Preview Stage (7 cols on desktop) -->
+      <section aria-label="फोटो आणि प्रिंट शीट प्रिव्ह्यू" class="lg:col-span-7 xl:col-span-8 flex flex-col gap-gutter-md">
+
+        <!-- Stage Toolbar: View Mode Tabs + Live Specs -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm bg-surface-container-lowest border border-outline-variant rounded p-2.5">
+          <!-- COMPONENT: tabs-with-icon -->
+          <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+            <div role="tablist" aria-label="प्रिव्ह्यू मोड" class="inline-flex p-1 rounded bg-surface-container border border-outline-variant gap-gutter-xs">
+              <button role="tab" id="tab-single" aria-selected="true" aria-controls="panel-single" tabindex="0" type="button" onclick="switchStageTab(&#39;single&#39;)" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-sm bg-surface-container-lowest text-primary border border-outline-variant cursor-pointer transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">crop</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">फोटो एडिट</span>
+              </button>
+              <button role="tab" id="tab-sheet" aria-selected="false" aria-controls="panel-sheet" tabindex="-1" type="button" onclick="switchStageTab(&#39;sheet&#39;)" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-sm text-on-surface-variant hover:text-on-surface cursor-pointer transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">grid_view</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">प्रिंट शीट</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Dimension Readout & Guide Toggle -->
+          <div class="flex items-center gap-gutter-sm">
+            <span id="stage-spec-badge" class="px-2.5 py-1 rounded-sm bg-secondary-container text-on-secondary-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">
+              35 × 45 mm • 413 × 531 px
+            </span>
+            <button id="btn-toggle-guides" type="button" onclick="toggleFaceGuides()" aria-pressed="true" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-primary-container text-on-primary-container border border-primary font-label text-label-sm cursor-pointer transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">face</span>
+              <span data-design-text-token="label-sm">फेस गाईड</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Stage Canvas Area -->
+        <div class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md lg:p-gutter-xl flex flex-col items-center justify-center min-h-96 gap-gutter-md">
+
+          <!-- PANEL 1: Single Photo Editor -->
+          <div role="tabpanel" id="panel-single" aria-labelledby="tab-single" tabindex="0" class="w-full flex flex-col items-center gap-gutter-md">
+            <!-- Status Pills Row -->
+            <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+              <span id="status-crop-pill" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-on-surface-variant">
+                <span class="material-symbols-outlined text-success" style="font-size: 15px;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-sm">ऑटो क्रॉप: सक्रिय</span>
+              </span>
+              <span id="status-bg-pill" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-on-surface-variant">
+                <span class="material-symbols-outlined text-primary" style="font-size: 15px;" aria-hidden="true">auto_fix_high</span>
+                <span data-design-text-token="label-sm">बॅकग्राऊंड: मूळ फोटो</span>
+              </span>
+            </div>
+
+            <!-- Interactive Passport Photo Frame -->
+            <div class="relative p-gutter-md bg-surface-container-lowest rounded border border-outline-variant paper-sheet-shadow">
+              <div id="photo-crop-viewport" class="relative overflow-hidden rounded-sm border border-outline-variant bg-surface-container-lowest transition-colors duration-state-change ease-state-change" style="width: 260px; height: 334px;">
+                <!-- Background Fill Layer (for BG removed state) -->
+                <div id="photo-bg-layer" class="absolute inset-0 transition-colors duration-state-change ease-state-change" style="background-color: #FFFFFF;"></div>
+
+                <!-- Portrait Image -->
+                <img id="main-portrait-img" src="https://lh3.googleusercontent.com/aida/ALJJyrCFbDoELsFPA6pDEMM_4h3epBMJ_MoioUPRg0WuOaECCiP_BIcWUIVhuzf7xKswKHk8DOo9F8a8mSPUj6pwkbvm7Eq7P2MYrKSYYbVtF0V_e6BGUgMKGt5RGD5bYLYSBG8NAwJlJ8VXQOqaP67NgoDokZuVlO3BtF8G0pO33xFBuGLbUS9JP7Ylw-jFeMBH3xOkthVtn2Cdd4pd2PE4Pg2HnVXtx-sDEkkcm0GxuJDM9MZZ1CFxECnMh5oPcvFUxh8n" alt="पासपोर्ट फोटो प्रिव्ह्यू" class="relative z-10 w-full h-full object-cover transition-transform duration-state-change ease-state-change select-none" style="transform: scale(1.08) translateY(2%);">
+
+                <!-- Canvas for real BG removal on uploaded photos -->
+                <canvas id="processed-canvas" class="hidden relative z-10 w-full h-full object-cover"></canvas>
+
+                <!-- Face Alignment Guide Overlay -->
+                <div id="face-guide-overlay" class="absolute inset-0 z-20 pointer-events-none">
+                  <!-- Top head margin line -->
+                  <div class="absolute left-0 right-0 border-t border-dashed border-primary" style="top: 10%;">
+                    <span class="absolute right-1.5 -top-4 bg-primary text-on-primary px-1.5 py-0.5 rounded-sm font-mono text-mono-sm" style="font-size: 10px;">डोक्याची मर्यादा</span>
+                  </div>
+                  <!-- Oval face guide -->
+                  <div class="absolute left-1/2 -translate-x-1/2 border-2 border-dashed border-primary rounded-full opacity-55" style="top: 13%; width: 58%; height: 60%;"></div>
+                  <!-- Eye level line -->
+                  <div class="absolute left-0 right-0 border-t border-dashed border-accent" style="top: 42%;">
+                    <span class="absolute left-1.5 -top-4 bg-accent text-on-accent px-1.5 py-0.5 rounded-sm font-mono text-mono-sm" style="font-size: 10px;">डोळ्यांची पातळी</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Corner Ruler Labels -->
+              <div class="mt-2 flex items-center justify-between text-on-surface-variant font-mono text-mono-sm tabular-nums">
+                <span id="frame-dim-label" data-design-text-token="mono-sm">35 × 45 mm</span>
+                <span id="frame-zoom-label" data-design-text-token="mono-sm">108% झूम</span>
+              </div>
+            </div>
+
+            <!-- Quick Bottom Stage Bar -->
+            <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+              <button type="button" onclick="runAutoCrop()" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-sm bg-primary-container text-on-primary-container border border-primary hover:bg-secondary-container transition-colors duration-state-change ease-state-change cursor-pointer">
+                <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">center_focus_strong</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">पुन्हा ऑटो क्रॉप करा</span>
+              </button>
+              <button type="button" onclick="switchStageTab(&#39;sheet&#39;)" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container transition-colors duration-state-change ease-state-change cursor-pointer">
+                <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">grid_on</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">A4 / 4×6 शीट पहा</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- PANEL 2: A4 / 4x6 Print Sheet Preview -->
+          <div role="tabpanel" id="panel-sheet" aria-labelledby="tab-sheet" tabindex="0" hidden class="w-full flex flex-col items-center gap-gutter-md">
+            <!-- Sheet Info Strip -->
+            <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+              <span id="sheet-summary-pill" class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+                A4 शीट (210 × 297 mm) • 18 पासपोर्ट फोटो
+              </span>
+              <button type="button" onclick="toggleCutMarks()" id="btn-cut-marks" aria-pressed="true" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-sm cursor-pointer">
+                <span class="material-symbols-outlined" style="font-size: 15px;" aria-hidden="true">content_cut</span>
+                <span data-design-text-token="label-sm">कट मार्क्स: चालू</span>
+              </button>
+            </div>
+
+            <!-- Simulated Physical Print Paper -->
+            <div id="print-paper-container" class="bg-surface-container-lowest border border-outline-variant paper-sheet-shadow p-4 transition-all duration-surface-enter ease-surface-enter" style="width: 100%; max-width: 440px;">
+              <div id="print-sheet-grid" class="grid grid-cols-5 gap-1.5">
+                <!-- Populated dynamically by JS -->
+              </div>
+              <div class="mt-3 pt-2 border-t border-outline-variant flex items-center justify-between text-on-surface-variant font-mono text-mono-sm tabular-nums">
+                <span id="paper-footer-size" data-design-text-token="mono-sm">A4 • 210 × 297 mm</span>
+                <span id="paper-footer-count" data-design-text-token="mono-sm">18 कॉपी • 300 DPI</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Right Inspector Dock (5 cols on desktop) -->
+      <aside aria-label="एडिट आणि डाउनलोड कंट्रोल्स" class="lg:col-span-5 xl:col-span-4 flex flex-col gap-gutter-md">
+
+        <!-- CARD 1: Auto Crop & Size Presets -->
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="rounded bg-surface-container-lowest border border-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-7 h-7 rounded-sm bg-primary-container text-on-primary-container inline-flex items-center justify-center font-mono text-mono-sm tabular-nums">1</span>
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">ऑटो क्रॉप आणि आकार</h2>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm" data-design-text-token="label-sm">AI ऑटो</span>
+          </header>
+
+          <!-- Preset Chips -->
+          <div class="grid grid-cols-2 gap-gutter-xs" role="group" aria-label="पासपोर्ट आकार निवडा">
+            <button type="button" onclick="selectPhotoPreset(&#39;indian&#39;, 35, 45, 260, 334, this)" class="preset-chip px-2.5 py-2 rounded-sm bg-primary-container text-on-primary-container border border-primary text-left cursor-pointer transition-colors duration-state-change ease-state-change">
+              <div class="font-label text-label-sm" data-design-text-token="label-sm">भारत पासपोर्ट</div>
+              <div class="font-mono text-mono-sm opacity-85 tabular-nums" data-design-text-token="mono-sm">35 × 45 mm</div>
+            </button>
+            <button type="button" onclick="selectPhotoPreset(&#39;pan&#39;, 25, 35, 238, 334, this)" class="preset-chip px-2.5 py-2 rounded-sm bg-surface-container-low text-on-surface border border-outline-variant hover:bg-secondary-container text-left cursor-pointer transition-colors duration-state-change ease-state-change">
+              <div class="font-label text-label-sm" data-design-text-token="label-sm">पॅन कार्ड (PAN)</div>
+              <div class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">25 × 35 mm</div>
+            </button>
+            <button type="button" onclick="selectPhotoPreset(&#39;us&#39;, 51, 51, 280, 280, this)" class="preset-chip px-2.5 py-2 rounded-sm bg-surface-container-low text-on-surface border border-outline-variant hover:bg-secondary-container text-left cursor-pointer transition-colors duration-state-change ease-state-change">
+              <div class="font-label text-label-sm" data-design-text-token="label-sm">US व्हिसा (2×2&#34;)</div>
+              <div class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">51 × 51 mm</div>
+            </button>
+            <button type="button" onclick="selectPhotoPreset(&#39;aadhaar&#39;, 30, 40, 250, 334, this)" class="preset-chip px-2.5 py-2 rounded-sm bg-surface-container-low text-on-surface border border-outline-variant hover:bg-secondary-container text-left cursor-pointer transition-colors duration-state-change ease-state-change">
+              <div class="font-label text-label-sm" data-design-text-token="label-sm">आधार / स्टॅम्प</div>
+              <div class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">30 × 40 mm</div>
+            </button>
+          </div>
+
+          <!-- Fine Zoom & Vertical Position -->
+          <div class="flex flex-col gap-gutter-xs pt-1">
+            <div class="flex items-center justify-between">
+              <label for="zoom-slider" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">झूम समायोजन (Zoom)</label>
+              <span id="zoom-value-text" class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">108%</span>
+            </div>
+            <input id="zoom-slider" type="range" min="90" max="160" value="108" oninput="updateZoom(this.value)" class="w-full accent-primary cursor-pointer">
+          </div>
+
+          <button type="button" onclick="runAutoCrop()" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded-sm bg-secondary-container text-on-secondary-container border border-outline-variant hover:bg-primary-container transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">crop_free</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">चेहरा ऑटो क्रॉप करा</span>
+          </button>
+        </article>
+
+        <!-- CARD 2: Auto Background Removal -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="rounded bg-surface-container-lowest border border-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-7 h-7 rounded-sm bg-primary-container text-on-primary-container inline-flex items-center justify-center font-mono text-mono-sm tabular-nums">2</span>
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">ऑटो बॅकग्राऊंड रिमूव्ह</h2>
+            </div>
+            <span id="bg-state-badge" class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">तयार</span>
+          </header>
+
+          <!-- Primary Auto BG Remove CTA -->
+          <button id="btn-auto-bg-remove" type="button" onclick="toggleAutoBgRemove()" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-sm bg-primary text-on-primary hover:bg-secondary transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">auto_fix_high</span>
+            <span id="btn-auto-bg-text" class="font-label text-label-lg" data-design-text-token="label-lg">ऑटो बॅकग्राऊंड काढा</span>
+          </button>
+
+          <!-- Background Color Swatches -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">नवीन बॅकग्राऊंड रंग निवडा:</span>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" onclick="setBgColor(&#39;#FFFFFF&#39;, &#39;पांढरा (White)&#39;, false, this)" title="पांढरा (White)" class="swatch-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm border border-primary bg-primary-container text-on-primary-container cursor-pointer">
+                <span class="w-4 h-4 rounded-full border border-outline-variant bg-surface-container-lowest"></span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">पांढरा</span>
+              </button>
+              <button type="button" onclick="setBgColor(&#39;#DBEAFE&#39;, &#39;आकाशी (Sky Blue)&#39;, false, this)" title="आकाशी (Sky Blue)" class="swatch-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm border border-outline-variant bg-surface-container-low text-on-surface cursor-pointer">
+                <span class="w-4 h-4 rounded-full border border-outline-variant" style="background-color: #DBEAFE;"></span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">निळा</span>
+              </button>
+              <button type="button" onclick="setBgColor(&#39;#EBDDFF&#39;, &#39;लॅव्हेंडर (Violet)&#39;, false, this)" title="लॅव्हेंडर (Violet)" class="swatch-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm border border-outline-variant bg-surface-container-low text-on-surface cursor-pointer">
+                <span class="w-4 h-4 rounded-full border border-outline-variant bg-primary-container"></span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">जांभळा</span>
+              </button>
+              <button type="button" onclick="setBgColor(&#39;transparent&#39;, &#39;पारदर्शक (PNG)&#39;, true, this)" title="पारदर्शक (Transparent PNG)" class="swatch-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm border border-outline-variant bg-surface-container-low text-on-surface cursor-pointer">
+                <span class="w-4 h-4 rounded-full border border-outline-variant checkerboard-bg"></span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">पारदर्शक</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 3: Print Layout (A4 / 4x6) & Download (PDF / PNG / JPG) -->
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded bg-surface-container-lowest border border-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-7 h-7 rounded-sm bg-primary-container text-on-primary-container inline-flex items-center justify-center font-mono text-mono-sm tabular-nums">3</span>
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">प्रिंट आणि डाउनलोड</h2>
+            </div>
+            <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">A4 / 4×6</span>
+          </header>
+
+          <!-- Paper Size Switcher -->
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button id="paper-btn-a4" type="button" onclick="selectPaperSize(&#39;A4&#39;)" class="p-2.5 rounded-sm bg-primary-container text-on-primary-container border border-primary text-left cursor-pointer transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md" data-design-text-token="title-md">A4 शीट</span>
+                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">description</span>
+              </div>
+              <div class="font-mono text-mono-sm opacity-90 tabular-nums" data-design-text-token="mono-sm">210×297mm • 30 कमाल</div>
+            </button>
+
+            <button id="paper-btn-4x6" type="button" onclick="selectPaperSize(&#39;4x6&#39;)" class="p-2.5 rounded-sm bg-surface-container-low text-on-surface border border-outline-variant hover:bg-secondary-container text-left cursor-pointer transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md" data-design-text-token="title-md">4×6 इंच</span>
+                <span class="material-symbols-outlined text-on-surface-variant" style="font-size: 18px;" aria-hidden="true">photo_library</span>
+              </div>
+              <div class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">102×152mm • 8 कमाल</div>
+            </button>
+          </div>
+
+          <!-- Copy Count Stepper -->
+          <div class="flex items-center justify-between bg-surface-container-low border border-outline-variant rounded-sm px-3 py-2">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">शीटवरील फोटो संख्या:</span>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" onclick="adjustCopyCount(-1)" aria-label="फोटो संख्या कमी करा" class="w-7 h-7 rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-primary-container inline-flex items-center justify-center cursor-pointer">
+                <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">remove</span>
+              </button>
+              <span id="copy-count-display" class="w-8 text-center font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">18</span>
+              <button type="button" onclick="adjustCopyCount(1)" aria-label="फोटो संख्या वाढवा" class="w-7 h-7 rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-primary-container inline-flex items-center justify-center cursor-pointer">
+                <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Download & Print Action Grid -->
+          <footer class="flex flex-col gap-gutter-sm pt-gutter-xs border-t border-outline-variant">
+            <button type="button" onclick="triggerExportAction(&#39;PDF&#39;)" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-sm bg-primary text-on-primary hover:bg-secondary transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">picture_as_pdf</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">PDF डाउनलोड करा (प्रिंट रेडी)</span>
+            </button>
+
+            <div class="grid grid-cols-3 gap-gutter-xs">
+              <button type="button" onclick="triggerExportAction(&#39;PNG&#39;)" class="inline-flex items-center justify-center gap-1 px-2 py-2 rounded-sm bg-surface-container-lowest text-primary border border-outline-variant hover:bg-primary-container transition-colors duration-state-change ease-state-change cursor-pointer">
+                <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">image</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">PNG</span>
+              </button>
+              <button type="button" onclick="triggerExportAction(&#39;JPG&#39;)" class="inline-flex items-center justify-center gap-1 px-2 py-2 rounded-sm bg-surface-container-lowest text-primary border border-outline-variant hover:bg-primary-container transition-colors duration-state-change ease-state-change cursor-pointer">
+                <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">photo</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">JPG</span>
+              </button>
+              <button type="button" onclick="triggerExportAction(&#39;PRINT&#39;)" class="inline-flex items-center justify-center gap-1 px-2 py-2 rounded-sm bg-secondary-container text-on-secondary-container border border-outline-variant hover:bg-primary-container transition-colors duration-state-change ease-state-change cursor-pointer">
+                <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">print</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">प्रिंट</span>
+              </button>
+            </div>
+          </footer>
+        </article>
+
+      </aside>
+    </main>
+
+    <!-- Live Feedback Toast -->
+    <div id="studio-toast" role="status" aria-live="polite" class="hidden fixed bottom-5 right-5 z-50 max-w-sm rounded bg-on-surface text-surface-container-lowest px-4 py-3 border border-outline-variant flex items-center gap-gutter-sm paper-sheet-shadow">
+      <span class="material-symbols-outlined text-primary-container" style="font-size: 20px;" aria-hidden="true">check_circle</span>
+      <span id="studio-toast-text" class="font-body text-body-sm" data-design-text-token="body-sm"></span>
+    </div>
+
+  </div>
+
+  <script data-stitch-original-script="aa6162877c1b7685===../../images/sample_passport_portrait.jpg">
+    const state = {
+      activeTab: 'single',
+      presetName: 'भारत पासपोर्ट',
+      widthMm: 35,
+      heightMm: 45,
+      zoom: 108,
+      showGuides: true,
+      bgRemoved: false,
+      bgColor: '#FFFFFF',
+      bgLabel: 'पांढरा (White)',
+      isTransparent: false,
+      paperSize: 'A4',
+      copyCount: 18,
+      cutMarks: true,
+      imgSrc: 'https://lh3.googleusercontent.com/aida/ALJJyrCFbDoELsFPA6pDEMM_4h3epBMJ_MoioUPRg0WuOaECCiP_BIcWUIVhuzf7xKswKHk8DOo9F8a8mSPUj6pwkbvm7Eq7P2MYrKSYYbVtF0V_e6BGUgMKGt5RGD5bYLYSBG8NAwJlJ8VXQOqaP67NgoDokZuVlO3BtF8G0pO33xFBuGLbUS9JP7Ylw-jFeMBH3xOkthVtn2Cdd4pd2PE4Pg2HnVXtx-sDEkkcm0GxuJDM9MZZ1CFxECnMh5oPcvFUxh8n'
+    };
+
+    function showToast(message) {
+      const toast = document.getElementById('studio-toast');
+      const textEl = document.getElementById('studio-toast-text');
+      textEl.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+
+    function setActiveStep(stepNum) {
+      for (let i = 1; i <= 4; i++) {
+        const pill = document.getElementById('step-pill-' + i);
+        if (!pill) continue;
+        const badge = pill.querySelector('span:first-child');
+        if (i === stepNum) {
+          pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-primary-container text-on-primary-container transition-colors duration-state-change ease-state-change cursor-pointer';
+          badge.className = 'w-5 h-5 rounded-full bg-primary text-on-primary font-mono text-mono-sm inline-flex items-center justify-center tabular-nums';
+        } else {
+          pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change cursor-pointer';
+          badge.className = 'w-5 h-5 rounded-full bg-surface-container-high text-on-surface-variant font-mono text-mono-sm inline-flex items-center justify-center tabular-nums';
+        }
+      }
+      if (stepNum === 4) {
+        switchStageTab('sheet');
+      } else {
+        switchStageTab('single');
+      }
+    }
+
+    function switchStageTab(tab) {
+      state.activeTab = tab;
+      const tabSingle = document.getElementById('tab-single');
+      const tabSheet = document.getElementById('tab-sheet');
+      const panelSingle = document.getElementById('panel-single');
+      const panelSheet = document.getElementById('panel-sheet');
+
+      if (tab === 'single') {
+        tabSingle.setAttribute('aria-selected', 'true');
+        tabSingle.setAttribute('tabindex', '0');
+        tabSingle.className = 'inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-sm bg-surface-container-lowest text-primary border border-outline-variant cursor-pointer transition-colors duration-state-change ease-state-change';
+        tabSheet.setAttribute('aria-selected', 'false');
+        tabSheet.setAttribute('tabindex', '-1');
+        tabSheet.className = 'inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-sm text-on-surface-variant hover:text-on-surface cursor-pointer transition-colors duration-state-change ease-state-change';
+        panelSingle.hidden = false;
+        panelSheet.hidden = true;
+      } else {
+        tabSheet.setAttribute('aria-selected', 'true');
+        tabSheet.setAttribute('tabindex', '0');
+        tabSheet.className = 'inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-sm bg-surface-container-lowest text-primary border border-outline-variant cursor-pointer transition-colors duration-state-change ease-state-change';
+        tabSingle.setAttribute('aria-selected', 'false');
+        tabSingle.setAttribute('tabindex', '-1');
+        tabSingle.className = 'inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-sm text-on-surface-variant hover:text-on-surface cursor-pointer transition-colors duration-state-change ease-state-change';
+        panelSheet.hidden = false;
+        panelSingle.hidden = true;
+        renderPrintSheet();
+      }
+    }
+
+    function toggleFaceGuides() {
+      state.showGuides = !state.showGuides;
+      const overlay = document.getElementById('face-guide-overlay');
+      const btn = document.getElementById('btn-toggle-guides');
+      overlay.style.display = state.showGuides ? 'block' : 'none';
+      btn.setAttribute('aria-pressed', state.showGuides ? 'true' : 'false');
+      if (state.showGuides) {
+        btn.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-primary-container text-on-primary-container border border-primary font-label text-label-sm cursor-pointer transition-colors duration-state-change ease-state-change';
+      } else {
+        btn.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-sm cursor-pointer transition-colors duration-state-change ease-state-change';
+      }
+    }
+
+    function selectPhotoPreset(id, wMm, hMm, pxW, pxH, el) {
+      state.widthMm = wMm;
+      state.heightMm = hMm;
+      const chips = document.querySelectorAll('.preset-chip');
+      chips.forEach((chip) => {
+        chip.className = 'preset-chip px-2.5 py-2 rounded-sm bg-surface-container-low text-on-surface border border-outline-variant hover:bg-secondary-container text-left cursor-pointer transition-colors duration-state-change ease-state-change';
+      });
+      el.className = 'preset-chip px-2.5 py-2 rounded-sm bg-primary-container text-on-primary-container border border-primary text-left cursor-pointer transition-colors duration-state-change ease-state-change';
+
+      const viewport = document.getElementById('photo-crop-viewport');
+      viewport.style.width = pxW + 'px';
+      viewport.style.height = pxH + 'px';
+
+      const dpiW = Math.round((wMm / 25.4) * 300);
+      const dpiH = Math.round((hMm / 25.4) * 300);
+      document.getElementById('stage-spec-badge').textContent = `${wMm} × ${hMm} mm • ${dpiW} × ${dpiH} px`;
+      document.getElementById('frame-dim-label').textContent = `${wMm} × ${hMm} mm`;
+
+      if (state.activeTab === 'sheet') {
+        renderPrintSheet();
+      }
+      showToast(`आकार निवडला: ${wMm} × ${hMm} mm`);
+    }
+
+    function updateZoom(val) {
+      state.zoom = Number(val);
+      const scale = (state.zoom / 100).toFixed(2);
+      document.getElementById('main-portrait-img').style.transform = `scale(${scale}) translateY(2%)`;
+      document.getElementById('zoom-value-text').textContent = `${state.zoom}%`;
+      document.getElementById('frame-zoom-label').textContent = `${state.zoom}% झूम`;
+    }
+
+    function runAutoCrop() {
+      setActiveStep(2);
+      document.getElementById('zoom-slider').value = 112;
+      updateZoom(112);
+      showToast('चेहरा अचूक मध्यावर ऑटो क्रॉप केला गेला.');
+    }
+
+    function toggleAutoBgRemove() {
+      setActiveStep(3);
+      state.bgRemoved = !state.bgRemoved;
+      const btnText = document.getElementById('btn-auto-bg-text');
+      const badge = document.getElementById('bg-state-badge');
+      const statusPill = document.getElementById('status-bg-pill');
+      const img = document.getElementById('main-portrait-img');
+      const bgLayer = document.getElementById('photo-bg-layer');
+
+      if (state.bgRemoved) {
+        btnText.textContent = 'मूळ बॅकग्राऊंड परत आणा';
+        badge.textContent = 'रिमूव्ह झाले';
+        badge.className = 'px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm';
+        statusPill.innerHTML = '<span class="material-symbols-outlined text-success" style="font-size: 15px;" aria-hidden="true">check_circle</span><span data-design-text-token="label-sm">बॅकग्राऊंड: ' + state.bgLabel + '</span>';
+        applyBackgroundVisual();
+        showToast('ऑटो बॅकग्राऊंड रिमूव्ह पूर्ण झाले!');
+      } else {
+        btnText.textContent = 'ऑटो बॅकग्राऊंड काढा';
+        badge.textContent = 'तयार';
+        badge.className = 'px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm';
+        statusPill.innerHTML = '<span class="material-symbols-outlined text-primary" style="font-size: 15px;" aria-hidden="true">auto_fix_high</span><span data-design-text-token="label-sm">बॅकग्राऊंड: मूळ फोटो</span>';
+        img.style.mixBlendMode = 'normal';
+        img.style.opacity = '1';
+        bgLayer.className = 'absolute inset-0 transition-colors duration-state-change ease-state-change';
+        bgLayer.style.backgroundColor = '#FFFFFF';
+        showToast('मूळ फोटो बॅकग्राऊंड परत आणले.');
+      }
+
+      if (state.activeTab === 'sheet') {
+        renderPrintSheet();
+      }
+    }
+
+    function applyBackgroundVisual() {
+      const bgLayer = document.getElementById('photo-bg-layer');
+      const img = document.getElementById('main-portrait-img');
+      if (state.isTransparent) {
+        bgLayer.className = 'absolute inset-0 checkerboard-bg';
+        bgLayer.style.backgroundColor = 'transparent';
+        img.style.mixBlendMode = 'multiply';
+      } else {
+        bgLayer.className = 'absolute inset-0 transition-colors duration-state-change ease-state-change';
+        bgLayer.style.backgroundColor = state.bgColor;
+        img.style.mixBlendMode = 'multiply';
+      }
+    }
+
+    function setBgColor(color, label, isTransparent, el) {
+      state.bgColor = color;
+      state.bgLabel = label;
+      state.isTransparent = isTransparent;
+
+      const swatches = document.querySelectorAll('.bg-swatch');
+      swatches.forEach((s) => {
+        s.className = 'bg-swatch inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm border border-outline-variant bg-surface-container-low text-on-surface cursor-pointer';
+      });
+      el.className = 'bg-swatch inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm border border-primary bg-primary-container text-on-primary-container cursor-pointer';
+
+      if (!state.bgRemoved) {
+        toggleAutoBgRemove();
+      } else {
+        applyBackgroundVisual();
+        document.getElementById('status-bg-pill').innerHTML = '<span class="material-symbols-outlined text-success" style="font-size: 15px;" aria-hidden="true">check_circle</span><span data-design-text-token="label-sm">बॅकग्राऊंड: ' + label + '</span>';
+        if (state.activeTab === 'sheet') {
+          renderPrintSheet();
+        }
+      }
+    }
+
+    function selectPaperSize(size) {
+      state.paperSize = size;
+      const btnA4 = document.getElementById('paper-btn-a4');
+      const btn4x6 = document.getElementById('paper-btn-4x6');
+
+      if (size === 'A4') {
+        btnA4.className = 'p-2.5 rounded-sm bg-primary-container text-on-primary-container border border-primary text-left cursor-pointer transition-colors duration-state-change ease-state-change';
+        btn4x6.className = 'p-2.5 rounded-sm bg-surface-container-low text-on-surface border border-outline-variant hover:bg-secondary-container text-left cursor-pointer transition-colors duration-state-change ease-state-change';
+        state.copyCount = Math.min(Math.max(state.copyCount, 12), 30);
+      } else {
+        btn4x6.className = 'p-2.5 rounded-sm bg-primary-container text-on-primary-container border border-primary text-left cursor-pointer transition-colors duration-state-change ease-state-change';
+        btnA4.className = 'p-2.5 rounded-sm bg-surface-container-low text-on-surface border border-outline-variant hover:bg-secondary-container text-left cursor-pointer transition-colors duration-state-change ease-state-change';
+        state.copyCount = Math.min(state.copyCount, 8);
+      }
+      document.getElementById('copy-count-display').textContent = state.copyCount;
+      switchStageTab('sheet');
+    }
+
+    function adjustCopyCount(delta) {
+      const maxCopies = state.paperSize === 'A4' ? 30 : 8;
+      state.copyCount = Math.max(1, Math.min(maxCopies, state.copyCount + delta));
+      document.getElementById('copy-count-display').textContent = state.copyCount;
+      renderPrintSheet();
+    }
+
+    function toggleCutMarks() {
+      state.cutMarks = !state.cutMarks;
+      const btn = document.getElementById('btn-cut-marks');
+      btn.setAttribute('aria-pressed', state.cutMarks ? 'true' : 'false');
+      btn.innerHTML = `<span class="material-symbols-outlined" style="font-size: 15px;" aria-hidden="true">content_cut</span><span data-design-text-token="label-sm">कट मार्क्स: ${state.cutMarks ? 'चालू' : 'बंद'}</span>`;
+      renderPrintSheet();
+    }
+
+    function renderPrintSheet() {
+      const grid = document.getElementById('print-sheet-grid');
+      const paper = document.getElementById('print-paper-container');
+      const summary = document.getElementById('sheet-summary-pill');
+      const footerSize = document.getElementById('paper-footer-size');
+      const footerCount = document.getElementById('paper-footer-count');
+
+      if (state.paperSize === 'A4') {
+        grid.className = 'grid grid-cols-5 gap-1.5';
+        paper.style.maxWidth = '440px';
+        summary.textContent = `A4 शीट (210 × 297 mm) • ${state.copyCount} पासपोर्ट फोटो`;
+        footerSize.textContent = 'A4 • 210 × 297 mm';
+      } else {
+        grid.className = 'grid grid-cols-4 gap-2';
+        paper.style.maxWidth = '380px';
+        summary.textContent = `4×6 इंच शीट (102 × 152 mm) • ${state.copyCount} पासपोर्ट फोटो`;
+        footerSize.textContent = '4×6 in • 102 × 152 mm';
+      }
+      footerCount.textContent = `${state.copyCount} कॉपी • 300 DPI`;
+
+      let html = '';
+      const bgStyle = state.bgRemoved
+        ? (state.isTransparent ? 'background-color: #FFFFFF;' : `background-color: ${state.bgColor};`)
+        : 'background-color: #FFFFFF;';
+      const borderClass = state.cutMarks ? 'border border-dashed border-outline' : 'border border-outline-variant';
+      const blendStyle = state.bgRemoved ? 'mix-blend-mode: multiply;' : '';
+
+      for (let i = 0; i < state.copyCount; i++) {
+        html += `
+          <div class="relative overflow-hidden ${borderClass}" style="aspect-ratio: ${state.widthMm} / ${state.heightMm}; ${bgStyle}">
+            <img src="${state.imgSrc}" alt="कॉपी ${i + 1}" class="w-full h-full object-cover" style="${blendStyle}">
+          </div>
+        `;
+      }
+      grid.innerHTML = html;
+    }
+
+    function handlePhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        state.imgSrc = e.target.result;
+        document.getElementById('main-portrait-img').src = state.imgSrc;
+        runAutoCrop();
+        if (state.activeTab === 'sheet') {
+          renderPrintSheet();
+        }
+        showToast('फोटो यशस्वीरित्या अपलोड व ऑटो-क्रॉप झाला!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function triggerExportAction(format) {
+      setActiveStep(4);
+      if (format === 'PRINT') {
+        showToast(`${state.paperSize} शीट (${state.copyCount} फोटो) प्रिंटसाठी तयार आहे.`);
+      } else {
+        showToast(`${state.paperSize} (${state.copyCount} फोटो) ${format} फाईल 300 DPI मध्ये तयार केली आहे.`);
+      }
+    }
+
+    // Initial sheet render
+    renderPrintSheet();
+  </script>
+
+
+</body></html>
