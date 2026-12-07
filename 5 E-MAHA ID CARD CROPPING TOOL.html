@@ -749,7 +749,13 @@ $('#cardSize').onchange = function () {
 });
 
 /* ---------- file input / drop ---------- */
-function handleFiles(list) { Array.prototype.forEach.call(list, function (f) { if (/pdf$|^image\//i.test(f.type) || /\.(pdf|jpe?g|png|webp)$/i.test(f.name)) addFile(f); }); }
+function handleFiles(list) {
+  Array.prototype.forEach.call(list, function (f) { if (/pdf$|^image\//i.test(f.type) || /\.(pdf|jpe?g|png|webp)$/i.test(f.name)) addFile(f); });
+  if (S.items.length >= 2 && S.o.paper !== 'a4') {
+    var a4Radio = $('input[name=paper][value=a4]');
+    if (a4Radio) { a4Radio.checked = true; a4Radio.onchange(); }
+  }
+}
 $('#file').onchange = function () { handleFiles(this.files); this.value = ''; };
 var drop = $('#drop');
 ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
