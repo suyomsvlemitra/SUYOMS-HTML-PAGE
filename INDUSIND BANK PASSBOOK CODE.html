@@ -14,7 +14,7 @@
     <!-- FontAwesome for UI Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <style data-stitch-css-vh="bfa8568f6e7a1a82===
+    <style data-stitch-css-vh="64bab7a773167358===
         :root {
             --indus-brand: #7d1919;
             --indus-brand-light: #9c2828;
@@ -523,6 +523,10 @@
         }
 
         /* Print Styles */
+        @page {
+            size: A4 portrait;
+            margin: 5mm;
+        }
         @media print {
             body { 
                 margin: 0; 
@@ -556,6 +560,8 @@
                 border-radius: 0;
                 zoom: 1 !important;
                 position: static !important;
+                display: flex !important;
+                flex-direction: column !important;
             }
             .content-area {
                 position: relative !important;
@@ -1085,6 +1091,10 @@
         }
 
         /* Print Styles */
+        @page {
+            size: A4 portrait;
+            margin: 5mm;
+        }
         @media print {
             body { 
                 margin: 0; 
@@ -1118,6 +1128,8 @@
                 border-radius: 0;
                 zoom: 1 !important;
                 position: static !important;
+                display: flex !important;
+                flex-direction: column !important;
             }
             .content-area {
                 position: relative !important;
