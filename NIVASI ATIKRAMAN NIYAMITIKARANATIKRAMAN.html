@@ -1,0 +1,1983 @@
+<!DOCTYPE html><html lang="mr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>निवासी अतिक्रमण नियमितीकरण संपूर्ण अर्ज व नॉन-क्रिमीलेयर स्वयंघोषणापत्र जनरेटर</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#5300B7',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#6D28D9',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#6A509D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EBDDFF',
+        'light-on-secondary-container': '#250356',
+        'light-tertiary': '#6B3000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-surface': '#FEF7FF',
+        'light-surface-dim': '#DFD7E5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F9F1FF',
+        'light-surface-container': '#F3EBF9',
+        'light-surface-container-high': '#EDE5F3',
+        'light-surface-container-highest': '#E8E0EE',
+        'light-on-surface': '#1D1A24',
+        'light-on-surface-variant': '#4A4455',
+        'light-outline': '#7B7486',
+        'light-outline-variant': '#CCC3D7',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'title': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'body': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'label': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+        'document-body': ['14px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'panel-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Noto+Serif+Devanagari:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    .a4-page,
+    .a4-page * {
+      font-family: 'Noto Serif Devanagari', 'Noto Sans Devanagari', serif;
+    }
+
+    .a4-page {
+      transform-origin: top center;
+      transition: transform 0.2s ease;
+      color: #000000;
+      border: 2px solid #000000;
+    }
+
+    .doc-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .doc-table th,
+    .doc-table td {
+      border: 1px solid #000000;
+      padding: 4px 6px;
+      vertical-align: top;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 8mm;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      header,
+      #form-panel,
+      #preview-toolbar,
+      #toast-banner,
+      #print-window-frame {
+        display: none !important;
+      }
+      main,
+      #workspace-grid,
+      #preview-panel,
+      #preview-scroll-stage,
+      #atikraman-preview-pages {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+      }
+      .a4-page {
+        position: relative !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 277mm !important;
+        box-sizing: border-box !important;
+        border: 2px solid #000000 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        padding: 18px 24px !important;
+        margin: 0 auto 0 auto !important;
+        transform: none !important;
+        color: #000000 !important;
+        background: #ffffff !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      .a4-page:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+      .stamp-zone-dynamic.hidden {
+        display: none !important;
+        height: 0 !important;
+      }
+      .stamp-zone-dynamic:not(.hidden) {
+        display: block !important;
+        height: 190px !important;
+        min-height: 190px !important;
+        max-height: 190px !important;
+        background: transparent !important;
+        border: none !important;
+        margin-bottom: 6px !important;
+      }
+      .stamp-visual-inner {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- TOP ROYAL PURPLE HEADER -->
+  <header class="bg-light-primary text-light-on-primary border-b border-light-primary-container shadow-sm">
+    <div class="max-w-[1440px] mx-auto px-gutter-md lg:px-gutter-lg py-gutter-md flex flex-col lg:flex-row lg:items-center lg:justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-12 h-12 rounded-md bg-light-primary-container border border-light-secondary-container/40 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[26px] text-light-on-primary-container" aria-hidden="true">description</span>
+        </div>
+        <div>
+          <h1 id="app-header-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-primary text-balance">
+            निवासी अतिक्रमण नियमितीकरण संपूर्ण अर्ज
+          </h1>
+          <p id="app-header-subtitle" data-design-text-token="body-sm" class="text-body-sm text-light-secondary-container">
+            परिशिष्ट अ ते उ • स्मार्ट मराठी अर्ज जनरेटर • थेट प्रिंट, PDF आणि Word (.docx) सपोर्टसह
+          </p>
+        </div>
+      </div>
+
+      <!-- ACTION TOOLBAR -->
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="triggerPrint()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-secondary-container hover:text-light-on-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary transition-colors duration-state-change ease-state-change shadow-sm cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">print</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">प्रिंट करा</span>
+        </button>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="triggerPDFDownload()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-secondary-container hover:text-light-on-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary transition-colors duration-state-change ease-state-change shadow-sm cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">picture_as_pdf</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">PDF डाउनलोड</span>
+        </button>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="exportToWord()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-secondary-container hover:text-light-on-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary transition-colors duration-state-change ease-state-change shadow-sm cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">article</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Word डाउनलोड</span>
+        </button>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="saveFormData()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-secondary-container hover:text-light-on-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary transition-colors duration-state-change ease-state-change shadow-sm cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">सेव्ह करा</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto p-gutter-md lg:p-gutter-lg pb-24">
+    <div id="workspace-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- LEFT COLUMN: CONTROLS & MARATHI FORM -->
+      <section id="form-panel" class="lg:col-span-5 flex flex-col gap-gutter-md">
+
+        <!-- STAMP & TOP MARGIN CARD -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">verified</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">स्टॅम्प पेपर प्रिव्ह्यू निवडा</h2>
+            </div>
+            <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">प्रिंटमध्ये मोकळी जागा राहील</span>
+          </header>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+            <button type="button" onclick="changeStamp(&#39;10&#39;, this)" class="stamp-btn py-gutter-sm px-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-sm transition-colors duration-state-change ease-state-change cursor-pointer text-center">
+              ₹१० स्टॅम्प
+            </button>
+            <button type="button" onclick="changeStamp(&#39;20&#39;, this)" class="stamp-btn py-gutter-sm px-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-sm transition-colors duration-state-change ease-state-change cursor-pointer text-center">
+              ₹२० स्टॅम्प
+            </button>
+            <button type="button" onclick="changeStamp(&#39;50&#39;, this)" class="stamp-btn py-gutter-sm px-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-sm transition-colors duration-state-change ease-state-change cursor-pointer text-center">
+              ₹५० स्टॅम्प
+            </button>
+            <button type="button" onclick="changeStamp(&#39;100&#39;, this)" class="stamp-btn py-gutter-sm px-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-sm transition-colors duration-state-change ease-state-change cursor-pointer text-center">
+              ₹१०० स्टॅम्प
+            </button>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+            <button type="button" onclick="changeStamp(&#39;none&#39;, null)" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-sm transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">layers_clear</span>
+              <span>कोरा कागद (स्टॅम्पशिवाय)</span>
+            </button>
+
+            <div class="flex items-center gap-gutter-sm flex-1 sm:max-w-[230px]">
+              <span class="material-symbols-outlined text-[18px] text-light-primary shrink-0" aria-hidden="true">vertical_align_top</span>
+              <label for="input-top-space" class="text-label-sm font-label text-light-on-surface-variant shrink-0">वरील जागा:</label>
+              <input type="range" id="input-top-space" min="0" max="240" value="0" class="w-full accent-light-primary cursor-pointer">
+              <span id="space-val" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums shrink-0">0 px</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- ========================================================= -->
+        <!-- FORM 1: निवासी अतिक्रमण नियमितीकरण संपूर्ण अर्ज (परिशिष्ट अ ते उ) -->
+        <!-- ========================================================= -->
+        <article id="atikraman-form-card" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+            <div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">अतिक्रमण नियमितीकरण माहिती भरा</h2>
+              <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">इंग्रजीत टाईप करून Space दाबल्यास मराठीत रूपांतर होईल</p>
+            </div>
+            <label class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container cursor-pointer shrink-0">
+              <input type="checkbox" id="toggle-phonetic" checked class="rounded text-light-primary focus:ring-light-primary">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">translate</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">मराठी टायपिंग</span>
+            </label>
+          </header>
+
+          <!-- SECTION TABS FOR EASY NAVIGATION -->
+          <div class="flex flex-wrap gap-1.5 pb-gutter-xs border-b border-light-outline-variant">
+            <button type="button" onclick="showAtikramanSection(&#39;sec-a&#39;, this)" class="atk-sec-btn px-2.5 py-1 rounded text-label-sm font-label bg-light-primary text-light-on-primary cursor-pointer">परिशिष्ट अ</button>
+            <button type="button" onclick="showAtikramanSection(&#39;sec-b&#39;, this)" class="atk-sec-btn px-2.5 py-1 rounded text-label-sm font-label bg-light-surface-container-low text-light-on-surface border border-light-outline-variant cursor-pointer">परिशिष्ट ब</button>
+            <button type="button" onclick="showAtikramanSection(&#39;sec-fvr&#39;, this)" class="atk-sec-btn px-2.5 py-1 rounded text-label-sm font-label bg-light-surface-container-low text-light-on-surface border border-light-outline-variant cursor-pointer">स्थळ पडताळणी</button>
+            <button type="button" onclick="showAtikramanSection(&#39;sec-k&#39;, this)" class="atk-sec-btn px-2.5 py-1 rounded text-label-sm font-label bg-light-surface-container-low text-light-on-surface border border-light-outline-variant cursor-pointer">परिशिष्ट क</button>
+            <button type="button" onclick="showAtikramanSection(&#39;sec-de&#39;, this)" class="atk-sec-btn px-2.5 py-1 rounded text-label-sm font-label bg-light-surface-container-low text-light-on-surface border border-light-outline-variant cursor-pointer">परिशिष्ट ड व इ</button>
+            <button type="button" onclick="showAtikramanSection(&#39;sec-ee&#39;, this)" class="atk-sec-btn px-2.5 py-1 rounded text-label-sm font-label bg-light-surface-container-low text-light-on-surface border border-light-outline-variant cursor-pointer">परिशिष्ट ई</button>
+            <button type="button" onclick="showAtikramanSection(&#39;sec-u&#39;, this)" class="atk-sec-btn px-2.5 py-1 rounded text-label-sm font-label bg-light-surface-container-low text-light-on-surface border border-light-outline-variant cursor-pointer">परिशिष्ट उ</button>
+          </div>
+
+          <!-- SECTION A: परिशिष्ट अ -->
+          <div id="sec-a" class="atk-section flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-label-lg text-light-primary">१. अर्जदाराची व कार्यालयाची माहिती (परिशिष्ट अ)</h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-sm">
+              <label class="sm:col-span-4 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">आदरार्थी</span>
+                <select id="atk-honorific" class="atk-field w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+                  <option value="श्री.">श्री.</option>
+                  <option value="श्रीम.">श्रीम.</option>
+                  <option value="सौ.">सौ.</option>
+                </select>
+              </label>
+              <label class="sm:col-span-8 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">अर्जदाराचे पूर्ण नाव</span>
+                <input type="text" id="atk-name" value placeholder="उदा. योगेश शंकर पिंपळे" class="atk-field marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">वडिलांचे / पतीचे नाव</span>
+                <input type="text" id="atk-father-name" value class="atk-field marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">पत्नीचे संपूर्ण नांव</span>
+                <input type="text" id="atk-wife-name" value class="atk-field marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">जन्मतारीख / वय</span>
+                <input type="text" id="atk-dob-age" value placeholder="उदा. ३५ वर्षे" class="atk-field marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">अर्ज दिनांक</span>
+                <input type="text" id="atk-app-date" value placeholder="उदा. २५/०३/२०२६" class="atk-field marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">आधार क्रमांक</span>
+                <input type="text" id="atk-aadhaar" value class="atk-field marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">मोबाईल क्रमांक</span>
+                <input type="text" id="atk-mobile" value class="atk-field marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">व्यवसाय</span>
+                <input type="text" id="atk-occupation" value class="atk-field marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">जात</span>
+                <input type="text" id="atk-caste" value class="atk-field marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">संपूर्ण पत्ता</span>
+              <input type="text" id="atk-address" value class="atk-field marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">कार्यालयाचे ठिकाण (प्रति)</span>
+                <input type="text" id="atk-office-place" value placeholder="उदा. सातारा" class="atk-field marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">भारतीय नागरिकत्व</span>
+                <select id="atk-citizenship" class="atk-field w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+                  <option value="होय">होय</option>
+                  <option value="नाही">नाही</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">कुटुंबातील व्यक्ती संख्या</span>
+                <input type="text" id="atk-family-count" value class="atk-field marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">ग्रामपंचायत क्षेत्रात घर आहे/नाही</span>
+                <select id="atk-other-house" class="atk-field w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+                  <option value="नाही">नाही</option>
+                  <option value="आहे">आहे</option>
+                </select>
+              </label>
+            </div>
+
+            <h3 class="font-title text-label-lg text-light-primary pt-2 border-t border-light-outline-variant">२. अतिक्रमित जागेची व कालावधीची माहिती</h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">गाव / मौजे / न.पा.</span>
+                <input type="text" id="atk-village" value class="atk-field marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">तालुका</span>
+                <input type="text" id="atk-taluka" value class="atk-field marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">जिल्हा</span>
+                <input type="text" id="atk-district" value="सातारा" class="atk-field marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">सर्व्हे / गट / CTS क्रमांक</span>
+                <input type="text" id="atk-survey" value class="atk-field marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">जमीन प्रकार</span>
+                <select id="atk-land-type" class="atk-field w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+                  <option value="शासकीय">शासकीय</option>
+                  <option value="गायरान">गायरान</option>
+                  <option value="इतर">इतर</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-3 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">लांबी (फुट)</span>
+                <input type="text" id="atk-length" value class="atk-field marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">रुंदी (फुट)</span>
+                <input type="text" id="atk-width" value class="atk-field marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">एकूण क्षेत्र (चौ.फूट)</span>
+                <input type="text" id="atk-area" value class="atk-field marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">बांधकामाचा प्रकार</span>
+                <select id="atk-construction" class="atk-field w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+                  <option value="पक्के">पक्के</option>
+                  <option value="कच्चे">कच्चे</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">निवासी कुटुंब संख्या</span>
+                <input type="text" id="atk-resident-families" value class="atk-field marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+            </div>
+
+            <div class="grid grid-cols-3 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">अतिक्रमण सन</span>
+                <input type="text" id="atk-encroach-year" value class="atk-field marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">1/1/2011 रोजी अस्तित्वात</span>
+                <select id="atk-exist-2011" class="atk-field w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+                  <option value="होय">होय</option>
+                  <option value="नाही">नाही</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">सद्यस्थितीत अस्तित्वात</span>
+                <select id="atk-exist-now" class="atk-field w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+                  <option value="होय">होय</option>
+                  <option value="नाही">नाही</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="pt-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant block mb-1">४. जोडलेले पुरावे (टीकमार्क करा)</span>
+              <div class="grid grid-cols-2 gap-1.5 text-body-sm">
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="atk-proof-cb rounded text-light-primary" data-proof="1"> १] मतदार यादी</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="atk-proof-cb rounded text-light-primary" data-proof="2"> २] वीज बिल</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="atk-proof-cb rounded text-light-primary" data-proof="3"> ३] मालमत्ता कर पावती</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="atk-proof-cb rounded text-light-primary" data-proof="4"> ४] आठ-अ उतारा</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="atk-proof-cb rounded text-light-primary" data-proof="5"> ५] उपग्रह छायाचित्र</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="atk-proof-cb rounded text-light-primary" data-proof="6"> ६] आधार कार्ड</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="atk-proof-cb rounded text-light-primary" data-proof="7"> ७] फोटो</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="atk-proof-cb rounded text-light-primary" data-proof="8"> ८] रहिवासी पुरावा</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="atk-proof-cb rounded text-light-primary" data-proof="9"> ९] शपथपत्र</label>
+                <label class="flex items-center gap-1.5"><input type="checkbox" class="atk-proof-cb rounded text-light-primary" data-proof="10"> १०] इतर</label>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">इतर पुरावा तपशील</span>
+                <input type="text" id="atk-other-proof" value class="atk-field marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">५. चालुवर्षीचा जोडलेला पुरावा</span>
+                <input type="text" id="atk-current-proof" value class="atk-field marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">स्थळ</span>
+              <input type="text" id="atk-place" value class="atk-field marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+            </label>
+          </div>
+
+          <!-- SECTION B: परिशिष्ट ब (तपासणी सूची) -->
+          <div id="sec-b" class="atk-section hidden flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-label-lg text-light-primary">परिशिष्ट - ब (तपासणी सूची)</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">ग्रामपंचायतीचे नाव</span>
+                <input type="text" id="atk-b-gp" value class="atk-field marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">गावठाण आहे / नाही</span>
+                <select id="atk-b-gavthan" class="atk-field w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+                  <option value="आहे / नाही">आहे / नाही</option>
+                  <option value="आहे">आहे</option>
+                  <option value="नाही">नाही</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">प्रशासकीय विभागाचे नाव (असल्यास)</span>
+                <input type="text" id="atk-b-dept" value class="atk-field marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">बाजारमूल्य दर (चौ. फूट)</span>
+                <input type="text" id="atk-b-rate" value class="atk-field marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">निवासी उपयोग क्षेत्रफळ (चौ. फूट)</span>
+                <input type="text" id="atk-b-res-area" value class="atk-field marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">व्यवसायीक उपयोग क्षेत्रफळ (चौ. फूट)</span>
+                <input type="text" id="atk-b-com-area" value class="atk-field marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs sm:col-span-2">
+                <span class="font-label text-label-sm text-light-on-surface-variant">औद्योगिक उपयोग क्षेत्रफळ (चौ. फूट)</span>
+                <input type="text" id="atk-b-ind-area" value class="atk-field marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+            </div>
+            <div class="border-t border-light-outline-variant pt-2">
+              <span class="font-label text-label-sm text-light-on-surface-variant block mb-1">तपासणी सूची क्र. १ ते २० (होय/नाही व पान नं)</span>
+              <div id="checklist-form-rows" class="max-h-60 overflow-y-auto flex flex-col gap-1.5 pr-1"></div>
+            </div>
+          </div>
+
+          <!-- SECTION FVR: स्थळ पडताळणी अहवाल -->
+          <div id="sec-fvr" class="atk-section hidden flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-label-lg text-light-primary">स्थळ पडताळणी अहवाल (शासकीय अधिकाऱ्यानी भरायची माहिती)</h3>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">अर्ज क्रमांक</span>
+                <input type="text" id="atk-fvr-appno" value class="atk-field marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">पडताळणी दिनांक</span>
+                <input type="text" id="atk-fvr-date" value class="atk-field marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">३. अतिक्रमण स्थिती</span>
+                <select id="atk-fvr-status" class="atk-field w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+                  <option value>निवडा</option>
+                  <option value="before">01.01.2011 पूर्वीचे</option>
+                  <option value="after">नंतरचे</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">सन</span>
+                <input type="text" id="atk-fvr-year" value class="atk-field marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">४. प्रत्यक्ष वापर</span>
+                <select id="atk-fvr-use" class="atk-field w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+                  <option value>निवडा</option>
+                  <option value="निवासी">निवासी</option>
+                  <option value="मिश्र">मिश्र</option>
+                  <option value="व्यावसायिक">व्यावसायिक</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">६. पुरावे पडताळणी</span>
+                <select id="atk-fvr-proof" class="atk-field w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+                  <option value>निवडा</option>
+                  <option value="योग्य">योग्य</option>
+                  <option value="अपूर्ण">अपूर्ण</option>
+                  <option value="संशयास्पद">संशयास्पद</option>
+                </select>
+              </label>
+            </div>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">७. स्थळ निरीक्षण निष्कर्ष</span>
+              <textarea id="atk-fvr-remarks" rows="2" class="atk-field marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface"></textarea>
+            </label>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">८. शिफारस</span>
+                <select id="atk-fvr-rec" class="atk-field w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+                  <option value>निवडा</option>
+                  <option value="पात्र">पात्र</option>
+                  <option value="अपात्र">अपात्र</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">अधिकाऱ्याचे नाव</span>
+                <input type="text" id="atk-fvr-officer" value class="atk-field marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">पद</span>
+                <input type="text" id="atk-fvr-desig" value class="atk-field marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">ठिकाण</span>
+                <input type="text" id="atk-fvr-place" value class="atk-field marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+            </div>
+          </div>
+
+          <!-- SECTION K: परिशिष्ट क (शपथपत्र) -->
+          <div id="sec-k" class="atk-section hidden flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-label-lg text-light-primary">परिशिष्ट - क (शपथपत्र)</h3>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">वाणिज्यीक क्षेत्र (असल्यास)</span>
+                <input type="text" id="atk-k-com-area" value class="atk-field marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">वाणिज्यीक वापर कारण</span>
+                <input type="text" id="atk-k-com-use" value class="atk-field marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">साक्षीदार १) नाव</span>
+                <input type="text" id="atk-k-w1" value class="atk-field marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">साक्षीदार २) नाव</span>
+                <input type="text" id="atk-k-w2" value class="atk-field marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+            </div>
+          </div>
+
+          <!-- SECTION DE: परिशिष्ट ड व इ -->
+          <div id="sec-de" class="atk-section hidden flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-label-lg text-light-primary">परिशिष्ट - ड (नोंदवही) व परिशिष्ट - इ (पोच पावती)</h3>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">नोंदवही अ.क्र.</span>
+                <input type="text" id="atk-d-sr" value="१" class="atk-field marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">प्रस्ताव प्राप्त दिनांक</span>
+                <input type="text" id="atk-d-date" value class="atk-field marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">नोंदवही शेरा</span>
+                <input type="text" id="atk-d-remark" value class="atk-field marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">अर्ज स्वीकारणाऱ्याचे नांव</span>
+                <input type="text" id="atk-e-receiver" value class="atk-field marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">अर्ज स्वीकारणाऱ्याचे पद</span>
+                <input type="text" id="atk-e-desig" value class="atk-field marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">कार्यालयाचे नांव</span>
+                <input type="text" id="atk-e-office" value class="atk-field marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+            </div>
+          </div>
+
+          <!-- SECTION EE: परिशिष्ट ई (कब्जेहक्क रक्कम पत्र) -->
+          <div id="sec-ee" class="atk-section hidden flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-label-lg text-light-primary">परिशिष्ट - ई (कब्जेहक्काची रक्कम भरणेबाबत पत्र)</h3>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">समिती ठराव क्र.</span>
+                <input type="text" id="atk-ee-resno" value class="atk-field marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">ठराव दिनांक</span>
+                <input type="text" id="atk-ee-resdate" value class="atk-field marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">दुय्यम निबंधक कार्यालय</span>
+                <input type="text" id="atk-ee-subreg" value class="atk-field marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">कब्जेहक्क रक्कम (रु.)</span>
+                <input type="text" id="atk-ee-amount" value class="atk-field marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+            </div>
+          </div>
+
+          <!-- SECTION U: परिशिष्ट उ (नियमितीकरण आदेश) -->
+          <div id="sec-u" class="atk-section hidden flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-label-lg text-light-primary">परिशिष्ट - उ (अतिक्रमण नियमितीकरण आदेशाचा नमुना)</h3>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">आदेश क्रमांक</span>
+                <input type="text" id="atk-u-orderno" value class="atk-field marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">आदेश दिनांक</span>
+                <input type="text" id="atk-u-orderdate" value class="atk-field marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">मोजणी निश्चित क्षेत्र (चौ.मी./चौ.फूट)</span>
+                <input type="text" id="atk-u-measured" value class="atk-field marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">समिती बैठक दिनांक</span>
+                <input type="text" id="atk-u-meetdate" value class="atk-field marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs sm:col-span-2">
+                <span class="font-label text-label-sm text-light-on-surface-variant">अक्षरी रक्कम रुपये</span>
+                <input type="text" id="atk-u-amtwords" value class="atk-field marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">चलन क्रमांक</span>
+                <input type="text" id="atk-u-challanno" value class="atk-field marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">चलन दिनांक</span>
+                <input type="text" id="atk-u-challandate" value class="atk-field marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface">
+              </label>
+            </div>
+          </div>
+
+          <footer class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="saveFormData()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change shadow-sm cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">माहिती सेव्ह करा</span>
+            </button>
+
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="resetFormFields()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">restart_alt</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">रीसेट करा</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- RIGHT COLUMN: LIVE A4 PREVIEW -->
+      <section id="preview-panel" class="lg:col-span-7 bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+        <div id="preview-toolbar" class="flex items-center justify-between gap-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded px-gutter-md py-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">preview</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">थेट A4 प्रिव्ह्यू</h2>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs">
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="zoomOut()" aria-label="झूम कमी करा" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-secondary-container hover:text-light-on-secondary-container transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+            </button>
+            <span id="zoom-text" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums px-gutter-sm">100%</span>
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="zoomIn()" aria-label="झूम वाढवा" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-secondary-container hover:text-light-on-secondary-container transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- PAPER STAGE -->
+        <div id="preview-scroll-stage" class="bg-light-surface-container-high rounded p-gutter-md overflow-auto flex flex-col items-center gap-6 min-h-[780px] border border-light-outline-variant">
+
+          <!-- ========================================================= -->
+          <!-- PREVIEW 1: निवासी अतिक्रमण नियमितीकरण संपूर्ण अर्ज (पेज १ ते ७) -->
+          <!-- ========================================================= -->
+          <div id="atikraman-preview-pages" class="flex flex-col items-center gap-6 w-full">
+
+            <!-- PAGE 1: परिशिष्ट अ -->
+            <div class="a4-page w-[595px] min-h-[842px] bg-white p-6 shadow-lg text-[10.2px] leading-[1.38] text-black flex flex-col justify-between shrink-0" data-page="1">
+              <div class="stamp-zone-dynamic mb-2 hidden rounded border border-dashed border-slate-400 bg-slate-50 h-[190px] overflow-hidden">
+                <div class="stamp-visual-inner w-full h-full flex flex-col justify-between p-4 bg-gradient-to-br from-emerald-50 via-white to-amber-50 text-slate-800">
+                  <div class="flex items-center justify-between border-b border-slate-300 pb-2">
+                    <div class="flex items-center gap-2">
+                      <div class="w-9 h-9 rounded-full border-2 border-emerald-700 flex items-center justify-center font-bold text-emerald-800 text-xs">सत्यमेव</div>
+                      <div>
+                        <p class="text-[11px] font-bold tracking-wide text-emerald-900">महाराष्ट्र शासन • भारतीय मुद्रांक शुल्क</p>
+                        <p class="text-[10px] text-slate-600">INDIA NON JUDICIAL • GOVERNMENT OF MAHARASHTRA</p>
+                      </div>
+                    </div>
+                    <div class="stamp-badge-dynamic px-3 py-1 rounded bg-emerald-700 text-white font-bold text-sm">₹१०</div>
+                  </div>
+                  <div class="flex items-center justify-between text-[11px] text-slate-600 py-2">
+                    <span>ई-स्टॅम्प नमुना प्रिव्ह्यू (फक्त स्क्रीनवर दिसण्यासाठी)</span>
+                    <span class="font-semibold text-emerald-800">गैर-न्यायिक मुद्रांक</span>
+                  </div>
+                  <div class="border-t border-slate-300 pt-2 text-center text-[10px] text-slate-500">
+                    प्रिंट किंवा PDF काढताना ही जागा कोरी राहील जेणेकरून मूळ स्टॅम्प पेपरवर थेट प्रिंट करता येईल.
+                  </div>
+                </div>
+              </div>
+              <div class="dynamic-space-holder-all" style="height: 0px;"></div>
+
+              <div class="text-center font-bold mb-1">
+                <p class="text-[12px]">परिशिष्ट अ</p>
+                <p class="text-[13px]">निवासी अतिक्रमण नियमितीकरणासाठी अर्ज</p>
+              </div>
+
+              <div class="mb-1 space-y-0.5 pl-[44%]">
+                <p>अर्जदाराचे नांव :- <span class="pv-atk-fullname font-semibold">---------------------------</span></p>
+                <p>पत्ता :- <span class="pv-atk-address font-semibold">------------------------------------</span></p>
+                <p>------------------------------------------</p>
+                <p>दि. <span class="pv-atk-date font-semibold">--------/---------/2026</span></p>
+              </div>
+
+              <div class="mb-1">
+                <p>प्रति,</p>
+                <p class="pl-5">मा. जिल्हाधिकारी/उपविभागीय अधिकारी/तहसीलदार,</p>
+                <p class="pl-5">जिल्हाधिकारी कार्यालय/उपविभागीय अधिकारी कार्यालय/तहसील कार्यालय <span class="pv-atk-office-place font-semibold">..............</span></p>
+              </div>
+
+              <div class="mb-1 space-y-0.5 pl-12 text-justify">
+                <p><strong>विषय :-</strong> महाराष्ट्र जमीन महसुल संहिता 1966 च्या तरतुदीनुसार शासकीय जमीनीवरील दि.1/1/2011 पर्यंतची निवासी अतिक्रमणे नियमीत करणे धोरणानुसार अतिक्रमण नियमानुकुल करणे.</p>
+                <p><strong>संदर्भ :-</strong> महाराष्ट्र शासन, महसुल व वन विभाग यांचेकडील शासन निर्णय दिनांक 25/3/2026</p>
+              </div>
+
+              <div class="mb-1 space-y-0.5 text-justify">
+                <p>महोदय,</p>
+                <p class="indent-6">
+                  उपरोक्त विषयान्वये मी. <span class="pv-atk-honorific">श्री/श्रीम.</span> <span class="pv-atk-name font-semibold">-----------------------------------------------</span>. ता. <span class="pv-atk-taluka font-semibold">-----------</span> जि. <span class="pv-atk-district font-semibold">सातारा</span> विनंती पुर्वक अर्ज करतो, महाराष्ट्र शासन यांचेकडील संदर्भिय शासन निर्णयाद्वार शासनाने दिनांक 1/1/2011 पुर्वीची निवासी प्रयोजनासाठी केलेली शासकीय जमिनीवरील अतिक्रमणे नियमानुकूल करणेकरीता निर्णय घेतला आहे. <span class="pv-atk-taluka font-semibold">------------</span> तालुक्यातील ग्रामपंचायत/नगरपालिका/नगरपंचायत/नगरपरिषद मौजे <span class="pv-atk-village font-semibold">------------------</span> येथे शासकीय जमिनीवर मी निवासी प्रयोजनासाठी घराचे बांधकाम केलेले आहे.
+                </p>
+                <p class="indent-6">
+                  मी <span class="pv-atk-caste font-semibold">--------------------</span> जातीचा असून माझ्या कुटूंबामध्ये <span class="pv-atk-family-count font-semibold">------</span> व्यक्ती असून त्यांचे नावे ग्रामपंचायत क्षेत्रात घर <span class="pv-atk-other-house font-semibold">आहे / नाही</span>.
+                </p>
+                <p class="indent-6">
+                  तरी शासनाचे दिनांक 25/3/2026 च्या शासन निर्णयानुसार परिगणीत होणारे नियमानुकूल शुल्क मी शासन जमा करणेस तयार आहे. तरी सदर शासकीय जमिनीवरील निवासी प्रयोजनार्थ केलेले घराचे अतिक्रमण नियमानुकूल करणेस विनंती आहे. सोबत तपशील
+                </p>
+              </div>
+
+              <div class="space-y-0.5 mb-1">
+                <p class="font-bold">1. अर्जदाराची माहिती :-</p>
+                <div class="pl-3 space-y-0">
+                  <p>१) पूर्ण नाव : <span class="pv-atk-fullname font-semibold">____________________________________________</span></p>
+                  <p>२) वडिलांचे/पतीचे नाव : <span class="pv-atk-father font-semibold">____________________________________</span></p>
+                  <p>३) जन्मतारीख / वय : <span class="pv-atk-dob-age font-semibold">_______________________________________</span></p>
+                  <p>४) आधार क्रमांक : <span class="pv-atk-aadhaar font-semibold">_________________________________________</span></p>
+                  <p>५) मोबाईल क्रमांक : <span class="pv-atk-mobile font-semibold">_______________________________________</span></p>
+                  <p>६) व्यवसाय : <span class="pv-atk-occupation font-semibold">_____________________________________________</span></p>
+                  <p>७) संपूर्ण पत्ता : <span class="pv-atk-address font-semibold">___________________________________________</span></p>
+                  <p>८) पत्नीचे संपुर्ण नांव :- <span class="pv-atk-wife font-semibold">----------------------------------------------</span></p>
+                  <p>९) भारतीय नागरिकत्व : <span class="pv-atk-citizenship font-semibold">होय / नाही</span></p>
+                </div>
+              </div>
+
+              <div class="space-y-0.5 mb-1">
+                <p class="font-bold">2. अतिक्रमित जागेची माहिती :-</p>
+                <div class="pl-3 space-y-0">
+                  <p>१) गाव/नगरपालिका/नगरपरिषद/नगरपंचायत : <span class="pv-atk-village font-semibold">_________________________________________________</span></p>
+                  <p>२) तालुका : <span class="pv-atk-taluka font-semibold">_____________________________________________</span></p>
+                  <p>३) जिल्हा : <span class="pv-atk-district font-semibold">______________________________________________</span></p>
+                  <p>४) सर्व्हे / गट / CTS क्रमांक : <span class="pv-atk-survey font-semibold">_______________________________</span></p>
+                  <p>५) जमीन प्रकार : <span class="pv-atk-landtype font-semibold">शासकीय / गायरान / इतर</span></p>
+                  <p>६) अतिक्रमीत घराचा तपशील :- लांबी :- <span class="pv-atk-length font-semibold">---------</span> फुट ; रुंदी :- <span class="pv-atk-width font-semibold">-------------</span> फुट</p>
+                  <p>७) अतिक्रमित क्षेत्र : <span class="pv-atk-area font-semibold">____________</span> चौ.फूट</p>
+                  <p>८) बांधकामाचा प्रकार : <span class="pv-atk-construction font-semibold">कच्चे / पक्के</span></p>
+                  <p>९) वापर : स्व-निवास</p>
+                  <p>१०) निवासी कुटुंब संख्या : <span class="pv-atk-resfam font-semibold">_____________</span></p>
+                </div>
+              </div>
+
+              <div class="space-y-0.5 mb-1">
+                <p class="font-bold">3. अतिक्रमणाचा कालावधी :-</p>
+                <div class="pl-3 space-y-0">
+                  <p>१) अतिक्रमण सन <span class="pv-atk-encroach-year font-semibold">____________</span> पासून आहे.</p>
+                  <p>२) सदर घर दिनांक 1/1/2011 रोजी अस्तित्वात होते : <span class="pv-atk-exist-2011 font-semibold">होय / नाही</span></p>
+                  <p>३) सद्यस्थितीत अस्तित्वात आहे : <span class="pv-atk-exist-now font-semibold">होय / नाही</span></p>
+                </div>
+              </div>
+
+              <div class="space-y-0.5 mb-1">
+                <p class="font-bold">4. जोडलेले पुरावे :- (1/1/2011 पुर्वीचे घर असलेबाबत पुरावे) (खालीलपैकी कोणते पुरावे जोडले आहेत त्यास टीकमार्क करावे.)</p>
+                <table class="doc-table text-[9px]">
+                  <tbody>
+                    <tr><td><span class="pv-proof-1">☐</span> 1] मतदार यादी</td><td><span class="pv-proof-2">☐</span> 2] वीज बिल</td></tr>
+                    <tr><td><span class="pv-proof-3">☐</span> 3] मालमत्ता कर पावती</td><td><span class="pv-proof-4">☐</span> 4] आठ-अ उतारा</td></tr>
+                    <tr><td><span class="pv-proof-5">☐</span> 5] उपग्रह छायाचित्र</td><td><span class="pv-proof-6">☐</span> 6] आधार कार्ड</td></tr>
+                    <tr><td><span class="pv-proof-7">☐</span> 7] फोटो</td><td><span class="pv-proof-8">☐</span> 8] रहिवासी पुरावा</td></tr>
+                    <tr><td><span class="pv-proof-9">☐</span> 9] शपथपत्र</td><td><span class="pv-proof-10">☐</span> 10] इतर <span class="pv-atk-other-proof font-semibold">__________________________</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="space-y-0.5 mb-1">
+                <p><strong>5. चालुवर्षीचा जोडलेला पुरावा :-</strong> <span class="pv-atk-current-proof font-semibold">---------------------</span></p>
+                <p class="font-bold">6. सोबत जोडलेले स्वघोषणापत्र/शपथपत्र :-</p>
+                <div class="pl-3 space-y-0">
+                  <p>१) सदर अतिक्रमण माझ्या व माझ्या कुटुंबाच्या स्व-निवासासाठी आहे. (स्वघोषणापत्र)</p>
+                  <p>२) महाराष्ट्रात इतर कोणतेही अतिक्रमण नियमित करून घेतलेले नाही. (स्वघोषणापत्र)</p>
+                  <p>३) सदर माहिती व कागदपत्रे खरी आहेत. (शपथपत्र)</p>
+                </div>
+              </div>
+
+              <div class="mt-2 pt-1 flex justify-between items-end">
+                <div class="space-y-0.5">
+                  <p>दिनांक : <span class="pv-atk-date font-semibold">____________</span></p>
+                  <p>स्थळ : <span class="pv-atk-place font-semibold">___________</span></p>
+                </div>
+                <div class="text-center">
+                  <p class="font-semibold">अर्जदाराची सही / अंगठा</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- PAGE 2: परिशिष्ट - ब (तपासणी सूची) -->
+            <div class="a4-page w-[595px] min-h-[842px] bg-white p-6 shadow-lg text-[11.5px] leading-[1.5] text-black flex flex-col justify-between shrink-0" data-page="2">
+              <div class="dynamic-space-holder-all" style="height: 0px;"></div>
+              <div class="text-center font-bold mb-3">
+                <p class="text-[14px]">परिशिष्ट - ब</p>
+                <p class="text-[14px]">तपासणी सूची</p>
+                <p class="text-[13px]">अतिक्रमण धारकाची भरावयाची माहिती</p>
+              </div>
+              <table class="doc-table text-[11px] flex-1 [&amp;_td]:py-2 [&amp;_th]:py-2">
+                <thead>
+                  <tr class="bg-slate-100 font-bold text-center">
+                    <th class="w-8">अ.क्र</th>
+                    <th>सोबत जोडलेल्या कागदपत्राचा तपशील</th>
+                    <th class="w-16">होय/नाही</th>
+                    <th class="w-14">पान नं</th>
+                  </tr>
+                </thead>
+                <tbody id="pv-checklist-tbody">
+                </tbody>
+              </table>
+            </div>
+
+            <!-- PAGE 3: शासकीय अधिकाऱ्यानी भरायची माहिती (स्थळ पडताळणी अहवाल) -->
+            <div class="a4-page w-[595px] min-h-[842px] bg-white p-8 shadow-lg text-[13.5px] leading-[1.95] text-black flex flex-col justify-between shrink-0" data-page="3">
+              <div>
+                <div class="dynamic-space-holder-all" style="height: 0px;"></div>
+                <div class="font-bold mb-5">
+                  <p class="text-[14px] text-right mb-1">शासकीय अधिकाऱ्यानी भरायची माहिती</p>
+                  <p class="text-[16px] text-center">स्थळ पडताळणी अहवाल (Field Verification Report)</p>
+                </div>
+
+                <table class="doc-table mb-5 text-[13px]">
+                  <tbody>
+                    <tr>
+                      <td class="w-1/2 py-2">अर्ज क्रमांक: <span id="pv-fvr-appno" class="font-semibold">_____________________</span></td>
+                      <td class="w-1/2 py-2">दिनांक: <span id="pv-fvr-date" class="font-semibold">_________________________</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="space-y-4">
+                  <p>1. अर्जदाराचे नाव: <span class="pv-atk-fullname font-semibold">_____________________________________________________________</span></p>
+                  <p>2. पत्ता: <span class="pv-atk-address font-semibold">____________________________________________________________________</span></p>
+
+                  <div>
+                    <p class="font-semibold">3. अतिक्रमण स्थिती:</p>
+                    <p class="pl-4"><span id="pv-fvr-cb-before">☐</span>  01.01.2011 पूर्वीचे - सन <span id="pv-fvr-year-before" class="font-semibold">________________</span>      <span id="pv-fvr-cb-after">☐</span>  नंतरचे - सन <span id="pv-fvr-year-after" class="font-semibold">________________</span></p>
+                  </div>
+
+                  <div>
+                    <p class="font-semibold">4. प्रत्यक्ष वापर:</p>
+                    <p class="pl-4"><span id="pv-fvr-use-res">☐</span>  निवासी          <span id="pv-fvr-use-mix">☐</span>  मिश्र          <span id="pv-fvr-use-com">☐</span>  व्यावसायिक</p>
+                  </div>
+
+                  <p>5. क्षेत्रफळ (अंदाजे): <span class="pv-atk-area font-semibold">______________________</span> चौ.फूट</p>
+
+                  <div>
+                    <p class="font-semibold">6. पुरावे पडताळणी:</p>
+                    <p class="pl-4"><span id="pv-fvr-pr-ok">☐</span>  योग्य          <span id="pv-fvr-pr-inc">☐</span>  अपूर्ण          <span id="pv-fvr-pr-sus">☐</span>  संशयास्पद</p>
+                  </div>
+
+                  <div>
+                    <p class="font-semibold">7. स्थळ निरीक्षण निष्कर्ष:</p>
+                    <p id="pv-fvr-remarks" class="pl-4 min-h-[48px] border-b border-dotted border-black font-semibold"></p>
+                  </div>
+
+                  <div>
+                    <p class="font-semibold">8. शिफारस:</p>
+                    <p class="pl-4"><span id="pv-fvr-rec-ok">☐</span>  पात्र          <span id="pv-fvr-rec-no">☐</span>  अपात्र</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-8 space-y-2">
+                <p class="pl-[46%]">स्वाक्षरी: __________________________</p>
+                <p class="pl-[46%]">अधिकाऱ्याचे नाव: <span id="pv-fvr-officer" class="font-semibold">____________________</span></p>
+                <p class="pl-[46%]">पद: <span id="pv-fvr-desig" class="font-semibold">______________________________</span></p>
+                <p>दिनांक: <span id="pv-fvr-date2" class="font-semibold">______________________________</span></p>
+                <p>ठिकाण: <span id="pv-fvr-place" class="font-semibold">______________________________</span></p>
+              </div>
+            </div>
+
+            <!-- PAGE 4: परिशिष्ट - क (शपथपत्र) -->
+            <div class="a4-page w-[595px] min-h-[842px] bg-white p-7 shadow-lg text-[12px] leading-[1.7] text-black flex flex-col justify-between shrink-0" data-page="4">
+              <div>
+                <div class="stamp-zone-dynamic mb-3 hidden rounded border border-dashed border-slate-400 bg-slate-50 h-[190px] overflow-hidden">
+                  <div class="stamp-visual-inner w-full h-full flex flex-col justify-between p-4 bg-gradient-to-br from-emerald-50 via-white to-amber-50 text-slate-800">
+                    <div class="flex items-center justify-between border-b border-slate-300 pb-2">
+                      <div class="flex items-center gap-2">
+                        <div class="w-9 h-9 rounded-full border-2 border-emerald-700 flex items-center justify-center font-bold text-emerald-800 text-xs">सत्यमेव</div>
+                        <div>
+                          <p class="text-[11px] font-bold tracking-wide text-emerald-900">महाराष्ट्र शासन • भारतीय मुद्रांक शुल्क</p>
+                          <p class="text-[10px] text-slate-600">INDIA NON JUDICIAL • GOVERNMENT OF MAHARASHTRA</p>
+                        </div>
+                      </div>
+                      <div class="stamp-badge-dynamic px-3 py-1 rounded bg-emerald-700 text-white font-bold text-sm">₹१००</div>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] text-slate-600 py-2">
+                      <span>ई-स्टॅम्प नमुना प्रिव्ह्यू (फक्त स्क्रीनवर दिसण्यासाठी)</span>
+                      <span class="font-semibold text-emerald-800">गैर-न्यायिक मुद्रांक</span>
+                    </div>
+                    <div class="border-t border-slate-300 pt-2 text-center text-[10px] text-slate-500">
+                      प्रिंट किंवा PDF काढताना ही जागा कोरी राहील जेणेकरून मूळ स्टॅम्प पेपरवर थेट प्रिंट करता येईल.
+                    </div>
+                  </div>
+                </div>
+                <div class="dynamic-space-holder-all" style="height: 0px;"></div>
+
+                <div class="text-center font-bold mb-3">
+                  <p class="text-[14px]">परिशिष्ट - क</p>
+                  <p class="text-[15px]">शपथपत्र</p>
+                </div>
+
+                <div class="text-justify space-y-3">
+                  <p class="indent-6">
+                    मी, <span class="pv-atk-honorific">श्री./सौ.</span> <span class="pv-atk-name font-semibold">_________________________________________</span>, वय <span class="pv-atk-dob-age font-semibold">_________</span> वर्षे, व्यवसाय <span class="pv-atk-occupation font-semibold">_____________________________</span>, राहणार <span class="pv-atk-village font-semibold">__________________________</span>, ता. <span class="pv-atk-taluka font-semibold">___________________</span>, जि. <span class="pv-atk-district font-semibold">___________________</span>, भारतीय नागरिक असून, सर्व्हे/गट/सी.टी.एस. क्र. <span class="pv-atk-survey font-semibold">_____________________</span> येथील घरामध्ये वास्तव्यास आहे. सदर जागेवरील अतिक्रमण हे दिनांक 01 जानेवारी 2011 पूर्वीचे असून ते आजही अस्तित्वात आहे. सदर जागेचा वापर माझ्याकडून व माझ्या कुटुंबाकडून केवळ निवासी/निवासीसह वाणीज्य कारणासाठीच करण्यात येत आहे. यापैकी <span id="pv-k-com-area" class="font-semibold">--------</span> क्षेत्र <span id="pv-k-com-use" class="font-semibold">----------</span> या वाणीज्यीक वापरासाठी आहे.
+                  </p>
+                  <p class="indent-6">
+                    मी पुढे असेही घोषित करतो/करते की, माझ्या कुटुंबातील कोणत्याही सदस्याने महाराष्ट्र राज्यामध्ये अन्य कोणतेही अतिक्रमण नियमित करून घेतलेले नाही. या अर्जासोबत सादर केलेली सर्व माहिती, कागदपत्रे, दाखले व निवेदने माझ्या माहिती व विश्वासाप्रमाणे सत्य, अचूक व बरोबर आहेत. शासनाने वेळोवेळी घालून दिलेल्या सर्व अटी व शर्ती मला मान्य असून त्यांचे पालन करण्याची मी संपूर्ण जबाबदारी स्वीकारत आहे.
+                  </p>
+                  <p class="indent-6">
+                    यामधील कोणतीही माहिती, निवेदन अथवा कागदपत्र खोटे, बनावट, दिशाभूल करणारे किंवा तथ्यविरुद्ध असल्याचे निदर्शनास आल्यास माझा अर्ज कोणतीही पूर्वसूचना न देता अपात्र ठरविण्यात यावा, नियमितीकरणाचा लाभ रद्द करण्यात यावा व संबंधित अतिक्रमण निष्कासित करण्यास मला कोणतीही हरकत राहणार नाही, यास माझी संपूर्ण व बिनशर्त संमती आहे.
+                  </p>
+                  <p class="indent-6">
+                    तसेच, मी जाणून आहे की खोटी माहिती देणे, खोटे शपथपत्र सादर करणे किंवा सार्वजनिक सेवकास चुकीची माहिती देणे हे कायद्याने दंडनीय अपराध आहेत. अशा परिस्थितीत माझ्याविरुद्ध भारतीय न्याय संहिता, 2023 मधील कलम 236, 237 व 238 या लागू असलेल्या तरतुदींनुसार, विशेषतः सार्वजनिक सेवकास खोटी माहिती देणे, खोटे पुरावे निर्माण करणे, बनावट कागदपत्रांचा वापर करणे तसेच फसवणूक यासंबंधीच्या तरतुदींनुसार फौजदारी कारवाई होऊ शकते व त्याअंतर्गत शिक्षा होऊ शकते, याची मला पूर्ण जाणीव आहे.
+                  </p>
+                  <p class="indent-6">
+                    मी हे शपथपत्र स्वखुशीने, कोणत्याही दबाव, प्रलोभन किंवा चुकीच्या समजुतीशिवाय देत असून, वरील सर्व मजकूर माझ्या माहितीनुसार व विश्वासाप्रमाणे पूर्णपणे सत्य व बरोबर आहे.
+                  </p>
+                  <p class="indent-6">
+                    वरील शपथपत्रातील मजकूर माझ्या माहितीनुसार व विश्वासाप्रमाणे सत्य व बरोबर असून त्यातील कोणताही भाग असत्य नाही.
+                  </p>
+                </div>
+              </div>
+
+              <div class="mt-4 space-y-1.5">
+                <p>दिनांक : <span class="pv-atk-date font-semibold">______________</span></p>
+                <p>स्थळ : <span class="pv-atk-place font-semibold">_______________</span></p>
+                <p>साक्षीदार 1) नाव : <span id="pv-k-w1" class="font-semibold">____________________________</span></p>
+                <p>सही : ____________________________</p>
+                <p>2) नाव : <span id="pv-k-w2" class="font-semibold">____________________________</span></p>
+                <div class="flex justify-between items-end pt-1">
+                  <span>सही : ____________________________</span>
+                  <span class="font-semibold">(अर्जदाराची सही / अंगठा)</span>
+                </div>
+                <p class="text-[10.5px] font-semibold pt-2 border-t border-slate-400">
+                  नोंद : शपथपत्र कार्यकारी दंडाधिकारी / नोटरी समक्ष सत्यापित करणे आवश्यक आहे. (शपथपत्र 100 रु मुद्रांक कागदावर करावे)
+                </p>
+              </div>
+            </div>
+
+            <!-- PAGE 5: परिशिष्ट - ड व परिशिष्ट - इ -->
+            <div class="a4-page w-[595px] min-h-[842px] bg-white p-7 shadow-lg text-[13px] leading-[1.8] text-black flex flex-col justify-between shrink-0" data-page="5">
+              <div>
+                <div class="dynamic-space-holder-all" style="height: 0px;"></div>
+                <div class="text-center font-bold mb-4">
+                  <p class="text-[15px]">परिशिष्ट - ड</p>
+                  <p class="text-[16px]">अतिक्रमण प्राप्त प्रस्तावाची नोंदवही</p>
+                </div>
+
+                <table class="doc-table table-fixed w-full text-[9.5px] mb-8 break-all">
+                  <thead>
+                    <tr class="bg-slate-100 font-bold text-center">
+                      <th class="w-6 py-2">क्र</th>
+                      <th class="py-2">अतिक्रमन धारकाचे नांव</th>
+                      <th class="py-2">पत्ता</th>
+                      <th class="py-2">मोबाईल नंबर</th>
+                      <th class="py-2">गांव/वार्ड</th>
+                      <th class="py-2">ग्रामपंचायत/नगरपालिका</th>
+                      <th class="py-2">सर्व्हे नंबर/गट नंबर</th>
+                      <th class="py-2">प्रस्ताव प्राप्त दिनांक</th>
+                      <th class="py-2">शेरा</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="h-24 text-center">
+                      <td id="pv-d-sr">१</td>
+                      <td class="pv-atk-fullname"></td>
+                      <td class="pv-atk-address"></td>
+                      <td class="pv-atk-mobile"></td>
+                      <td class="pv-atk-village"></td>
+                      <td id="pv-d-gp"></td>
+                      <td class="pv-atk-survey"></td>
+                      <td id="pv-d-date"></td>
+                      <td id="pv-d-remark"></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p class="text-center tracking-widest my-4">-----------------------------------------------------------------------------------------------</p>
+
+              <div>
+                <div class="text-center font-bold mb-4">
+                  <p class="text-[15px]">परिशिष्ट - इ</p>
+                  <p class="text-[16px]">अतिक्रमण धारकास द्यावयाची पोच पावती</p>
+                </div>
+
+                <table class="doc-table text-[13.5px]">
+                  <tbody>
+                    <tr>
+                      <td class="p-6 space-y-4 leading-relaxed">
+                        <p>1) नांव :- <span class="pv-atk-fullname font-semibold">---------------------------------------------------------------------------------</span></p>
+                        <p>2) पत्ता :- <span class="pv-atk-address font-semibold">---------------------------------------------------------------------------------</span></p>
+                        <p>3) अर्ज प्राप्त दिनांक :- <span id="pv-e-date" class="font-semibold">-----------------------------------------</span></p>
+                        <p>अर्ज स्विकारणाऱ्याची सही :- -------------------------------------------------------------</p>
+                        <p>अर्ज स्विकारणाऱ्याचे नांव :- <span id="pv-e-receiver" class="font-semibold">--------------------------------------------------------------</span></p>
+                        <p>पद :- <span id="pv-e-desig" class="font-semibold">------------------------------------------------------------------------------------</span></p>
+                        <p>कार्यालयाचे नांव व शिक्का :- <span id="pv-e-office" class="font-semibold">-----------------------------------------------------------------</span></p>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- PAGE 6: परिशिष्ट - ई (कब्जेहक्काची रक्कम भरणेबाबत पत्र) -->
+            <div class="a4-page w-[595px] min-h-[842px] bg-white p-8 shadow-lg text-[13.5px] leading-[1.9] text-black flex flex-col justify-between shrink-0" data-page="6">
+              <div>
+                <div class="dynamic-space-holder-all" style="height: 0px;"></div>
+                <div class="text-center font-bold mb-5">
+                  <p class="text-[15px]">परिशिष्ट - ई</p>
+                  <p class="text-[16px]">अतिक्रमण नियमितीकरण कब्जेहक्काची रक्कम भरणेबाबत द्यावयाच्या पत्राचा नमुना</p>
+                </div>
+
+                <div class="mb-4 space-y-1">
+                  <p>प्रति,</p>
+                  <p><span class="pv-atk-honorific">श्री./सौ.</span> <span class="pv-atk-name font-semibold">_____________________________________________</span></p>
+                  <p>रा. <span class="pv-atk-village font-semibold">__________________________________________________</span></p>
+                  <p>ता. <span class="pv-atk-taluka font-semibold">______________________</span> जि. <span class="pv-atk-district font-semibold">________________________</span></p>
+                </div>
+
+                <div class="mb-4 space-y-1.5">
+                  <p><strong>विषय :</strong> शासकीय जमिनीवरील निवासी अतिक्रमण नियमितीकरणासाठी कब्जेहक्काची रक्कम भरणेबाबत.</p>
+                  <p><strong>संदर्भ :</strong> 1) आपला अर्ज दिनांक <span class="pv-atk-date font-semibold">____ / ____ / 2026</span>.</p>
+                  <p class="pl-12">2) शासन निर्णय क्र. जमीन-2026/प्र.क्र.20/जमीन-1, दिनांक 25/03/2026.</p>
+                  <p class="pl-12">3) संबंधित समितीचा ठराव क्र. <span id="pv-ee-resno" class="font-semibold">______________</span> दिनांक <span id="pv-ee-resdate" class="font-semibold">_____ / _____ /2026</span></p>
+                </div>
+
+                <div class="text-justify space-y-3.5">
+                  <p>महोदय/महोदया,</p>
+                  <p class="indent-8">
+                    उपरोक्त विषय व संदर्भान्वये कळविण्यात येते की, आपण मौजे <span class="pv-atk-village font-semibold">__________________________</span>, ता . <span class="pv-atk-taluka font-semibold">__________________________</span>, जि . <span class="pv-atk-district font-semibold">___________________</span>येथील सर्व्हे / गट / CTS क्र. <span class="pv-atk-survey font-semibold">----------------</span> मधील शासकीय जमिनीवरील निवासी अतिक्रमण नियमित करून मिळण्याबाबत अर्ज सादर केला आहे.
+                  </p>
+                  <p class="indent-8">
+                    सदर प्रकरणाची पडताळणी, भूमापन मोजणी व समितीच्या शिफारशीच्या आधारे आपले अतिक्रमण शासन निर्णय दिनांक 25 मार्च 2026 नुसार नियमित करण्यास पात्र ठरले आहे.
+                  </p>
+                  <p class="indent-8">
+                    त्याअनुषंगाने खालीलप्रमाणे कब्जेहक्काची रक्कम / शुल्क निश्चित करण्यात आले आहे. आपले अतिक्रमीत क्षेत्र <span class="pv-atk-area font-semibold">------------</span> चौ.फु.इतके असुन सदर भुखंडाचा वापर निवासी / निवासी कम वाणिज्य करीत आहात. दुय्यम निबंधक <span id="pv-ee-subreg" class="font-semibold">---------</span> यांनी सादर केलेल्या मुल्याकनाच्या 10% / 25% होणारी कब्जाहक्काची रक्कम रु <span id="pv-ee-amount" class="font-semibold">-------------------</span> इतकी होत आहे. तरी आपण सदर कब्जाहक्काची रक्कम सदर पत्र प्राप्त झाल्यापासुन 15 दिवसात शासन खाती जमा करावी. तसेच सदर रक्कम जमा केल्यानंतर मुळ चलन / पावती या कार्यालयास सादर करावी. त्यानंतर मियमितीकरण आदेश निर्गमीत करण्यात येईल.
+                  </p>
+                  <p class="indent-8">
+                    सदर कब्जाहक्क रक्कम विहीत मुदतीत भरणा न केल्यास आपला अतिक्रमण नियमानुकुल प्रस्ताव अपात्र ठरु शकतो याची नोंद घ्यावी.
+                  </p>
+                </div>
+              </div>
+
+              <div class="mt-8 space-y-2">
+                <p>स्थळ :- <span class="pv-atk-place font-semibold"></span></p>
+                <div class="flex justify-between items-end pt-4">
+                  <span>दिनांक : ____ / ____ / 2026</span>
+                  <span class="font-semibold text-right">जिल्हाधिकारी तहसीलदार / उपविभागीय अधिकारी /कार्यालयाचे नांव</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- PAGE 7: परिशिष्ट - उ (नियमितीकरण आदेशाचा नमुना) -->
+            <div class="a4-page w-[595px] min-h-[842px] bg-white p-6 shadow-lg text-[10px] leading-[1.42] text-black flex flex-col justify-between shrink-0" data-page="7">
+              <div>
+                <div class="dynamic-space-holder-all" style="height: 0px;"></div>
+                <div class="text-center font-bold mb-1.5">
+                  <p class="text-[12.5px]">परिशिष्ट - उ</p>
+                  <p class="text-[13px]">अतिक्रमण नियमितीकरण आदेशाचा नमुना</p>
+                </div>
+
+                <div class="mb-1.5 space-y-0.5 pl-[58%]">
+                  <p>क्रमांक : <span id="pv-u-orderno" class="font-semibold">____________________</span></p>
+                  <p>कार्यालयाचे नांव -: <span id="pv-u-office" class="font-semibold">___</span></p>
+                  <p>दिनांक : <span id="pv-u-orderdate" class="font-semibold">___ / ___ / 2026</span></p>
+                </div>
+
+                <div class="mb-1.5 space-y-0.5">
+                  <p><strong>वाचले :-</strong> 1) महाराष्ट्र जमीन महसूल संहिता, 1966</p>
+                  <p class="pl-11">2) महाराष्ट्र जमीन महसूल नियम (सरकारी जमिनींची विल्हेवाट लावणे), 1971</p>
+                  <p class="pl-11">3) महसूल व वन विभाग शासन निर्णय क्रमांक जमीन-2026/प्र.क्र.20/जमीन-1, दिनांक 25 मार्च 2026</p>
+                </div>
+
+                <p class="font-bold mb-1">आदेश :-</p>
+                <p class="mb-1.5 pl-8">
+                  <strong>विषय -:</strong> शासकीय जमीनीवरील निवासी अतिक्रमण नियमानुकुल - <span class="pv-atk-honorific">श्री./श्रीम.</span> <span class="pv-atk-name font-semibold">---------------------------------------</span> रा. <span class="pv-atk-village font-semibold">----------------</span> ता. <span class="pv-atk-taluka font-semibold">---------------</span> जि. <span class="pv-atk-district font-semibold">----------------</span> यांचे स.न./गट नंबर <span class="pv-atk-survey font-semibold">--------</span> मधील निवासी कारणासाठी अतिक्रमीत क्षेत्र <span class="pv-atk-area font-semibold">------------</span> चौ.फु. इतके क्षेत्र नियमितीकरण करणेबाबत.
+                </p>
+
+                <div class="text-justify space-y-1 mb-1.5">
+                  <p class="indent-6">
+                    अर्जदार <span class="pv-atk-honorific">श्री./सौ.</span> <span class="pv-atk-name font-semibold">____________________________________</span>, रा. <span class="pv-atk-village font-semibold">____________</span> , ता. <span class="pv-atk-taluka font-semibold">_______________</span> , जि. <span class="pv-atk-district font-semibold">_____________</span> यांनी मौजे <span class="pv-atk-village font-semibold">_________________________</span>, ता. <span class="pv-atk-taluka font-semibold">_________________</span> , जि. <span class="pv-atk-district font-semibold">____________</span> येथील सर्व्हे/गट/सी.टी.एस. क्रमांक <span class="pv-atk-survey font-semibold">____________________</span> मधील शासकीय जमिनीवरील त्यांच्या ताब्यात असलेले क्षेत्र <span class="pv-atk-area font-semibold">------</span> चौ. फु. निवासी अतिक्रमण नियमित करून मिळण्याबाबत दिनांक <span class="pv-atk-date font-semibold">---- /---- /2026</span> रोजी अर्ज सादर केला होता.
+                  </p>
+                  <p class="indent-6">
+                    सदर अर्जासोबत अर्जदार यांनी 1/1/2011 पूर्वीपासून सदर जागेवर वास्तव्यास असल्याबाबत आवश्यक कागदपत्रे, पुरावे व शपथपत्र सादर केले आहे. भूमी अभिलेख विभागामार्फत जागेची मोजणी करण्यात येऊन नियमित होणारे क्षेत्र <span id="pv-u-measured" class="font-semibold">______________________</span> चौ.मी./चौ. फूट इतके निश्चित करण्यात आले आहे. प्राप्त हरकतींचा विचार करण्यात आला असून संबंधित सक्षम समितीच्या दिनांक <span id="pv-u-meetdate" class="font-semibold">---- /------/2026</span> रोजी झालेल्या बैठकीत अर्जदार शासन निर्णयातील सर्व निकषांनुसार पात्र असल्याचे ठरविण्यात आले आहे.
+                  </p>
+                  <p class="indent-6">
+                    समितीच्या शिफारशीच्या अनुषंगाने कब्जेहक्काची रक्कम रुपये <span id="pv-u-amount" class="font-semibold">__________________</span> (अक्षरी रुपये <span id="pv-u-amtwords" class="font-semibold">______________________________________________</span> फक्त) निश्चित करण्यात आली होती. अर्जदार यांनी सदर रक्कम शासन खात्यात चलन क्रमांक <span id="pv-u-challanno" class="font-semibold">______________________</span> दिनांक <span id="pv-u-challandate" class="font-semibold">---- /----/2026</span> अन्वये जमा केली आहे.
+                  </p>
+                  <p class="indent-6">
+                    सदर प्रकरणातील सर्व कागदपत्रे, पुरावे, मोजणी अहवाल, समितीचा ठराव आणि शासन निर्णयातील तरतुदींचा विचार करता अर्जदाराचे अतिक्रमण दिनांक 1/1/2011 पूर्वीचे असून आजही अस्तित्वात आहे, सदर जागेचा वापर स्व-निवासासाठी होत आहे, अर्जदार भारतीय नागरिक आहे आणि एका कुटुंबास एकच लाभ या अटीचे पालन झाले आहे. तसेच सदर जागा नदी, नाला, रस्ता, वन, सी.आर.झेड., एन.डी.झेड., स्मशानभूमी, सार्वजनिक उपयोगासाठी आरक्षित क्षेत्र किंवा अन्य अपात्र क्षेत्रामध्ये येत नसल्याचे निष्पन्न झाले आहे.
+                  </p>
+                  <p class="indent-6">
+                    म्हणून, महाराष्ट्र जमीन महसूल संहिता, 1966 मधील कलम 40, 51 व 64 तसेच महाराष्ट्र जमीन महसूल (सरकारी जमिनींची विल्हेवाट लावणे) नियम, 1971 मधील नियम 43, 43-अ व 52 अन्वये मला प्राप्त अधिकारांचा वापर करून मौजे <span class="pv-atk-village font-semibold">_______________________</span> , ता. <span class="pv-atk-taluka font-semibold">_______________________</span> , जि. <span class="pv-atk-district font-semibold">_____________________</span> येथील सर्व्हे/गट/सी.टी.एस. क्रमांक <span class="pv-atk-survey font-semibold">_____________________</span> मधील <span id="pv-u-measured2" class="font-semibold">___________________________</span> चौ.मी./चौ.फूट क्षेत्र अर्जदार <span class="pv-atk-honorific">श्री./सौ.</span> <span class="pv-atk-name font-semibold">___________________________________</span> यांच्या नावे निवासी वापरासाठी भोगवटादार वर्ग-2 (नवीन शर्त) या कब्जाहक्काने खालील अटी व शर्तीच्या अधीन नियमित करण्यात येत आहे.
+                  </p>
+                </div>
+
+                <p class="font-bold mb-0.5">अटी व शर्ती :-</p>
+                <div class="pl-2 space-y-0.5 text-[9.5px] leading-[1.35]">
+                  <p>1. सदर जमीन केवळ अर्जदार व त्यांच्या कुटुंबाच्या निवासी वापरासाठीच वापरावी.</p>
+                  <p>2. आदेशाच्या दिनांकापासून पुढील पाच (५) वर्षांच्या कालावधीत जमीन विक्री, भाडे, गहाण, हस्तांतरण किंवा अन्य प्रकारे वापर बदल करता येणार नाही.</p>
+                  <p>3. शासनाची पूर्वपरवानगी घेतल्याशिवाय कोणतेही जमीन विक्री, भाडे, गहाण, हस्तांतरण किंवा अन्य प्रकारे वापर बदल करता येणार नाही.</p>
+                  <p>4. जागेचा वापर निवासी प्रयोजनाव्यतिरिक्त इतर कोणत्याही कारणासाठी करता येणार नाही.</p>
+                  <p>5. नमुना १४ नुसार करारनामा करून देणे बंधनकारक राहील.</p>
+                  <p>6. अधिकार अभिलेख (7/12 उतारा / मालमत्ता पत्रक) मध्ये “भोगवटादार वर्ग-2 - नवीन शर्त” असा शेरा घेण्यात येईल. भोगवटादार 2 मधील “महाराष्ट्र जमीन महसूल संहिता, 1966 अंतर्गत विविध योजनेतंर्गत प्रदान/अतिक्रमण नियमानुकुल केलेल्या जमीनी (भुमीहीन,शेतमजुर, स्वातंत्र्य सैनिक इ.)” हा उपप्रकार निवडावा.</p>
+                  <p>7. इमारत बांधकाम, नकाशा मंजुरी, मालमत्ता कर, वीज, पाणी, पर्यावरण किंवा इतर कोणत्याही कायदेशीर परवानग्या स्वतंत्रपणे घेणे अर्जदाराची जबाबदारी राहील.</p>
+                  <p>8. शासनाला आवश्यक वाटल्यास सार्वजनिक हितासाठी जमीन संपादित किंवा परत घेण्याचा अधिकार राहील.</p>
+                  <p>9. अर्जदाराने सादर केलेली माहिती किंवा कागदपत्रे खोटी असल्याचे आढळल्यास हा आदेश तत्काळ रद्द करण्यात येईल. तसेच सदर अतिक्रमण निष्कासीत करण्यात येईल.</p>
+                  <p>10. अटी व शर्तीचा भंग झाल्यास जमीन कोणतीही नुकसानभरपाई न देता शासनजमा करण्यात येईल.</p>
+                  <p>11. नियमितीकरणामुळे इतर कोणत्याही कायद्यांतील आवश्यक परवानग्यांपासून सूट मिळणार नाही.</p>
+                  <p>12. पाच वर्षांचा कालावधी पूर्ण झाल्यानंतर भोगवटादार वर्ग-1 मध्ये रूपांतरणासाठी लागू कायद्यानुसार स्वतंत्र अर्ज करावा लागेल.</p>
+                  <p>13. या आदेशामुळे अर्जदारास नियमित करण्यात आलेल्या क्षेत्रापुरतेच हक्क प्राप्त होतील; त्यापेक्षा जास्त क्षेत्रावर कोणताही हक्क राहणार नाही.</p>
+                </div>
+              </div>
+
+              <div class="mt-2 pt-1">
+                <p>दि. <span id="pv-u-orderdate2" class="font-semibold">------------------------</span></p>
+                <div class="flex justify-between items-end">
+                  <span>ठिकाण :- <span class="pv-atk-place font-semibold">------------------------</span></span>
+                  <span class="font-semibold">जिल्हाधिकारी / उपविभागीय अधिकारी तहसीलदार</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-banner" role="status" aria-live="polite" class="hidden fixed bottom-6 right-6 z-50 bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm rounded-md shadow-lg border border-light-secondary-container/40 flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+    <span id="toast-message" data-design-text-token="label-lg" class="font-label text-label-lg"></span>
+  </div>
+
+  <script>
+    let currentZoom = 100;
+    const zoomTextEl = document.getElementById('zoom-text');
+
+    function showAtikramanSection(secId, btn) {
+      document.querySelectorAll('.atk-section').forEach(el => el.classList.add('hidden'));
+      document.getElementById(secId).classList.remove('hidden');
+      document.querySelectorAll('.atk-sec-btn').forEach(b => {
+        b.className = 'atk-sec-btn px-2.5 py-1 rounded text-label-sm font-label bg-light-surface-container-low text-light-on-surface border border-light-outline-variant cursor-pointer';
+      });
+      if (btn) {
+        btn.className = 'atk-sec-btn px-2.5 py-1 rounded text-label-sm font-label bg-light-primary text-light-on-primary cursor-pointer';
+      }
+    }
+
+    function zoomIn() { if (currentZoom < 150) { currentZoom += 10; applyZoom(); } }
+    function zoomOut() { if (currentZoom > 50) { currentZoom -= 10; applyZoom(); } }
+    function applyZoom() {
+      document.querySelectorAll('.a4-page').forEach(pg => {
+        pg.style.transform = `scale(${currentZoom / 100})`;
+      });
+      zoomTextEl.textContent = currentZoom + '%';
+    }
+
+    const inputTopSpace = document.getElementById('input-top-space');
+    const spaceVal = document.getElementById('space-val');
+    let isStampActive = false;
+
+    inputTopSpace.addEventListener('input', function() {
+      const val = this.value + 'px';
+      spaceVal.textContent = val;
+      document.querySelectorAll('.dynamic-space-holder-all').forEach(el => {
+        el.style.height = val;
+      });
+    });
+
+    function toMarathiDigits(str) {
+      const map = { '0':'०','1':'१','2':'२','3':'३','4':'४','5':'५','6':'६','7':'७','8':'८','9':'९' };
+      return String(str).replace(/[0-9]/g, d => map[d]);
+    }
+
+    function changeStamp(stampType, clickedBtn) {
+      document.querySelectorAll('.stamp-btn').forEach(b => {
+        b.classList.remove('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+        b.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant');
+      });
+
+      if (stampType === 'none') {
+        isStampActive = false;
+        document.querySelectorAll('.stamp-zone-dynamic').forEach(el => el.classList.add('hidden'));
+        return;
+      }
+
+      isStampActive = true;
+      document.querySelectorAll('.stamp-zone-dynamic').forEach(el => el.classList.remove('hidden'));
+      document.querySelectorAll('.stamp-badge-dynamic').forEach(el => el.textContent = '₹' + toMarathiDigits(stampType));
+
+      if (clickedBtn) {
+        clickedBtn.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant');
+        clickedBtn.classList.add('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+      }
+    }
+
+    /* CHECKLIST ITEMS (परिशिष्ट ब - १ ते २०) */
+    const checklistItems = [
+      { id: 1, textFn: d => `ग्रामपंचायतीचे नाव :- ${d.gp || '-----------------------------'} गावाचे नाव :- ${d.village || '------------------------------------'}` },
+      { id: 2, textFn: d => `अतिक्रमणाचे ठिकाण :- गावठाण ${d.gavthan || 'आहे / नाही'}` },
+      { id: 3, textFn: d => `सर्व्हे नंबर / सि.स.न :- ${d.survey || '----------------------------'}` },
+      { id: 4, textFn: d => `अतिक्रमण धारकाचे नाव :- ${d.honorific || 'श्री/श्रीम.'} ${d.name || '-----------------------------------------------'}` },
+      { id: 5, textFn: d => `जमिनीचा प्रकार : गायरान / गावठाण / सार्वजनिक वापराची जमिन / प्रशासकीय विभागाची जमिन असल्यास विभागाचे नाव :- ${d.dept || '------------------------------------'}` },
+      { id: 6, textFn: d => `प्रचलित वर्षाच्या बाजारमुल्य तक्त्यानुसार जमिनीचा दर (चौ. फूट) :- ${d.rate || '---------------'}` },
+      { id: 7, textFn: () => `सन 2011 पुर्वीचे अतिक्रमण असल्याबाबत त्या त्या स्थानिक स्वराज्य संस्था निवडणूकीकरिता वार्ड / प्रभाग निहाय तयार केलेल्या मतदार यादीमध्ये नाव असलेबाबत मतदार यादीची प्रत` },
+      { id: 8, textFn: () => `महाराष्ट्र राज्य विदयुत महामंडळाकडील सन 2011 पुर्वीचे विदयुत देयकाची प्रत` },
+      { id: 9, textFn: () => `सन 2011 पुर्वीची मालमत्ता कराची पावती` },
+      { id: 10, textFn: () => `अतिक्रमण सर्वेक्षण नोंदवही.` },
+      { id: 11, textFn: () => `सन 2011 पुर्वीचे उपग्रह छायाचित्र` },
+      { id: 12, textFn: () => `चालू पुरावा म्हणून मागील एक वर्षातील रहिवासाचा शासकीय पुरावा` },
+      { id: 13, textFn: () => `झोपडपट्टी योजना लागू असल्यास झोपडपट्टी घोषणेची अधिसूचना` },
+      { id: 14, textFn: () => `गुरचरण जमिनीवर अतिक्रमण केलेली व्यक्ती, भूमिहीन शेतमजूर, अनुसूचित जाती, अनुसूचित जमातीचे असल्याबाबत पुरावे.` },
+      { id: 15, textFn: () => `नमुना नं. 8 प्रमाणे मालमत्तेची माहिती` },
+      { id: 16, textFn: d => `अतिक्रमणाचे वर्ष : ${d.encroachYear || '---------------------'}` },
+      { id: 17, textFn: d => `अतिक्रमणाची लांबी (फूट) ${d.length || '---------'} रुंदी (फूट) ${d.width || '-----------'} एकूण क्षेत्र ${d.area || '----------'} चौ. फूट)` },
+      { id: 18, textFn: d => `अतिक्रमित जमिनीचा निवासी उपयोग क्षेत्रफळ (चौ. फूट) ${d.resArea || '--'}` },
+      { id: 19, textFn: d => `अतिक्रमित जमिनीचा व्यवसायीक उपयोग क्षेत्रफळ (चौ. फूट) ${d.comArea || '-'}` },
+      { id: 20, textFn: d => `अतिक्रमित जमिनीचा औद्योगिक उपयोग क्षेत्रफळ (चौ. फूट) ${d.indArea || '--'}` }
+    ];
+
+    function buildChecklistForm() {
+      const container = document.getElementById('checklist-form-rows');
+      container.innerHTML = '';
+      checklistItems.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'grid grid-cols-12 gap-1 items-center text-[11px] bg-light-surface-container-low p-1 rounded border border-light-outline-variant/60';
+        row.innerHTML = `
+          <span class="col-span-2 font-bold">क्र. ${item.id}</span>
+          <select id="chk-yn-${item.id}" class="col-span-5 rounded border border-light-outline-variant px-1 py-0.5 text-[11px] bg-white">
+            <option value=""></option>
+            <option value="होय">होय</option>
+            <option value="नाही">नाही</option>
+          </select>
+          <input type="text" id="chk-pg-${item.id}" placeholder="पान नं" class="col-span-5 marathi-digits rounded border border-light-outline-variant px-1 py-0.5 text-[11px] bg-white">
+        `;
+        container.appendChild(row);
+        row.querySelectorAll('select, input').forEach(el => {
+          el.addEventListener('input', updateAtikramanPreview);
+          el.addEventListener('change', updateAtikramanPreview);
+        });
+      });
+    }
+
+    function setAllClassText(cls, val, fallback) {
+      document.querySelectorAll('.' + cls).forEach(el => {
+        el.textContent = (val && val.trim()) ? val.trim() : fallback;
+      });
+    }
+
+    function updateAtikramanPreview() {
+      const honorific = document.getElementById('atk-honorific').value;
+      const name = document.getElementById('atk-name').value.trim();
+      const fullname = name ? `${honorific} ${name}` : '';
+      const father = document.getElementById('atk-father-name').value;
+      const wife = document.getElementById('atk-wife-name').value;
+      const dobAge = document.getElementById('atk-dob-age').value;
+      const appDate = document.getElementById('atk-app-date').value;
+      const aadhaar = document.getElementById('atk-aadhaar').value;
+      const mobile = document.getElementById('atk-mobile').value;
+      const occupation = document.getElementById('atk-occupation').value;
+      const caste = document.getElementById('atk-caste').value;
+      const address = document.getElementById('atk-address').value;
+      const officePlace = document.getElementById('atk-office-place').value;
+      const citizenship = document.getElementById('atk-citizenship').value;
+      const famCount = document.getElementById('atk-family-count').value;
+      const otherHouse = document.getElementById('atk-other-house').value;
+      const village = document.getElementById('atk-village').value;
+      const taluka = document.getElementById('atk-taluka').value;
+      const district = document.getElementById('atk-district').value;
+      const survey = document.getElementById('atk-survey').value;
+      const landType = document.getElementById('atk-land-type').value;
+      const length = document.getElementById('atk-length').value;
+      const width = document.getElementById('atk-width').value;
+      const area = document.getElementById('atk-area').value;
+      const construction = document.getElementById('atk-construction').value;
+      const resFam = document.getElementById('atk-resident-families').value;
+      const encroachYear = document.getElementById('atk-encroach-year').value;
+      const exist2011 = document.getElementById('atk-exist-2011').value;
+      const existNow = document.getElementById('atk-exist-now').value;
+      const otherProof = document.getElementById('atk-other-proof').value;
+      const currentProof = document.getElementById('atk-current-proof').value;
+      const place = document.getElementById('atk-place').value;
+
+      setAllClassText('pv-atk-honorific', honorific, 'श्री/श्रीम.');
+      setAllClassText('pv-atk-name', name, '-----------------------------------------------');
+      setAllClassText('pv-atk-fullname', fullname, '____________________________________________');
+      setAllClassText('pv-atk-father', father, '____________________________________');
+      setAllClassText('pv-atk-wife', wife, '----------------------------------------------');
+      setAllClassText('pv-atk-dob-age', dobAge, '_______________________________________');
+      setAllClassText('pv-atk-date', appDate, '--------/---------/2026');
+      setAllClassText('pv-atk-aadhaar', aadhaar, '_________________________________________');
+      setAllClassText('pv-atk-mobile', mobile, '_______________________________________');
+      setAllClassText('pv-atk-occupation', occupation, '_____________________________________________');
+      setAllClassText('pv-atk-caste', caste, '--------------------');
+      setAllClassText('pv-atk-address', address, '___________________________________________');
+      setAllClassText('pv-atk-office-place', officePlace, '..............');
+      setAllClassText('pv-atk-citizenship', citizenship, 'होय / नाही');
+      setAllClassText('pv-atk-family-count', famCount, '------');
+      setAllClassText('pv-atk-other-house', otherHouse, 'आहे / नाही');
+      setAllClassText('pv-atk-village', village, '------------------');
+      setAllClassText('pv-atk-taluka', taluka, '-----------');
+      setAllClassText('pv-atk-district', district, 'सातारा');
+      setAllClassText('pv-atk-survey', survey, '_______________________________');
+      setAllClassText('pv-atk-landtype', landType, 'शासकीय / गायरान / इतर');
+      setAllClassText('pv-atk-length', length, '---------');
+      setAllClassText('pv-atk-width', width, '-------------');
+      setAllClassText('pv-atk-area', area, '____________');
+      setAllClassText('pv-atk-construction', construction, 'कच्चे / पक्के');
+      setAllClassText('pv-atk-resfam', resFam, '_____________');
+      setAllClassText('pv-atk-encroach-year', encroachYear, '____________');
+      setAllClassText('pv-atk-exist-2011', exist2011, 'होय / नाही');
+      setAllClassText('pv-atk-exist-now', existNow, 'होय / नाही');
+      setAllClassText('pv-atk-other-proof', otherProof, '__________________________');
+      setAllClassText('pv-atk-current-proof', currentProof, '---------------------');
+      setAllClassText('pv-atk-place', place, '___________');
+
+      document.querySelectorAll('.atk-proof-cb').forEach(cb => {
+        const idx = cb.getAttribute('data-proof');
+        const target = document.querySelector('.pv-proof-' + idx);
+        if (target) target.textContent = cb.checked ? '☑' : '☐';
+      });
+
+      // Checklist table
+      const chkData = {
+        gp: document.getElementById('atk-b-gp').value,
+        gavthan: document.getElementById('atk-b-gavthan').value,
+        dept: document.getElementById('atk-b-dept').value,
+        rate: document.getElementById('atk-b-rate').value,
+        resArea: document.getElementById('atk-b-res-area').value,
+        comArea: document.getElementById('atk-b-com-area').value,
+        indArea: document.getElementById('atk-b-ind-area').value,
+        village, survey, honorific, name, encroachYear, length, width, area
+      };
+      const tbody = document.getElementById('pv-checklist-tbody');
+      tbody.innerHTML = '';
+      checklistItems.forEach(item => {
+        const yn = document.getElementById(`chk-yn-${item.id}`)?.value || '';
+        const pg = document.getElementById(`chk-pg-${item.id}`)?.value || '';
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td class="text-center">${item.id}</td><td>${item.textFn(chkData)}</td><td class="text-center">${yn}</td><td class="text-center">${pg}</td>`;
+        tbody.appendChild(tr);
+      });
+
+      // FVR
+      document.getElementById('pv-fvr-appno').textContent = document.getElementById('atk-fvr-appno').value || '_____________________';
+      const fvrDate = document.getElementById('atk-fvr-date').value || '_________________________';
+      document.getElementById('pv-fvr-date').textContent = fvrDate;
+      document.getElementById('pv-fvr-date2').textContent = fvrDate;
+      const fvrStatus = document.getElementById('atk-fvr-status').value;
+      const fvrYear = document.getElementById('atk-fvr-year').value;
+      document.getElementById('pv-fvr-cb-before').textContent = fvrStatus === 'before' ? '☑' : '☐';
+      document.getElementById('pv-fvr-cb-after').textContent = fvrStatus === 'after' ? '☑' : '☐';
+      document.getElementById('pv-fvr-year-before').textContent = fvrStatus === 'before' && fvrYear ? fvrYear : '________________';
+      document.getElementById('pv-fvr-year-after').textContent = fvrStatus === 'after' && fvrYear ? fvrYear : '________________';
+      const fvrUse = document.getElementById('atk-fvr-use').value;
+      document.getElementById('pv-fvr-use-res').textContent = fvrUse === 'निवासी' ? '☑' : '☐';
+      document.getElementById('pv-fvr-use-mix').textContent = fvrUse === 'मिश्र' ? '☑' : '☐';
+      document.getElementById('pv-fvr-use-com').textContent = fvrUse === 'व्यावसायिक' ? '☑' : '☐';
+      const fvrPr = document.getElementById('atk-fvr-proof').value;
+      document.getElementById('pv-fvr-pr-ok').textContent = fvrPr === 'योग्य' ? '☑' : '☐';
+      document.getElementById('pv-fvr-pr-inc').textContent = fvrPr === 'अपूर्ण' ? '☑' : '☐';
+      document.getElementById('pv-fvr-pr-sus').textContent = fvrPr === 'संशयास्पद' ? '☑' : '☐';
+      document.getElementById('pv-fvr-remarks').textContent = document.getElementById('atk-fvr-remarks').value;
+      const fvrRec = document.getElementById('atk-fvr-rec').value;
+      document.getElementById('pv-fvr-rec-ok').textContent = fvrRec === 'पात्र' ? '☑' : '☐';
+      document.getElementById('pv-fvr-rec-no').textContent = fvrRec === 'अपात्र' ? '☑' : '☐';
+      document.getElementById('pv-fvr-officer').textContent = document.getElementById('atk-fvr-officer').value || '_____________________________';
+      document.getElementById('pv-fvr-desig').textContent = document.getElementById('atk-fvr-desig').value || '_______________________________________';
+      document.getElementById('pv-fvr-place').textContent = document.getElementById('atk-fvr-place').value || '______________________________';
+
+      // Appendix K
+      document.getElementById('pv-k-com-area').textContent = document.getElementById('atk-k-com-area').value || '--------';
+      document.getElementById('pv-k-com-use').textContent = document.getElementById('atk-k-com-use').value || '----------';
+      document.getElementById('pv-k-w1').textContent = document.getElementById('atk-k-w1').value || '____________________________';
+      document.getElementById('pv-k-w2').textContent = document.getElementById('atk-k-w2').value || '____________________________';
+
+      // Appendix D & E
+      document.getElementById('pv-d-sr').textContent = document.getElementById('atk-d-sr').value || '१';
+      document.getElementById('pv-d-gp').textContent = document.getElementById('atk-b-gp').value || '';
+      const dDate = document.getElementById('atk-d-date').value;
+      document.getElementById('pv-d-date').textContent = dDate || '';
+      document.getElementById('pv-e-date').textContent = dDate || '-----------------------------------------';
+      document.getElementById('pv-d-remark').textContent = document.getElementById('atk-d-remark').value || '';
+      document.getElementById('pv-e-receiver').textContent = document.getElementById('atk-e-receiver').value || '--------------------------------------------------------------';
+      document.getElementById('pv-e-desig').textContent = document.getElementById('atk-e-desig').value || '------------------------------------------------------------------------------------';
+      const officeName = document.getElementById('atk-e-office').value;
+      document.getElementById('pv-e-office').textContent = officeName || '-----------------------------------------------------------------';
+      document.getElementById('pv-u-office').textContent = officeName || '___';
+
+      // Appendix EE
+      document.getElementById('pv-ee-resno').textContent = document.getElementById('atk-ee-resno').value || '______________';
+      document.getElementById('pv-ee-resdate').textContent = document.getElementById('atk-ee-resdate').value || '_____ / _____ /2026';
+      document.getElementById('pv-ee-subreg').textContent = document.getElementById('atk-ee-subreg').value || '---------';
+      const eeAmount = document.getElementById('atk-ee-amount').value;
+      document.getElementById('pv-ee-amount').textContent = eeAmount || '-------------------';
+      document.getElementById('pv-u-amount').textContent = eeAmount || '__________________';
+
+      // Appendix U
+      document.getElementById('pv-u-orderno').textContent = document.getElementById('atk-u-orderno').value || '____________________';
+      const uDate = document.getElementById('atk-u-orderdate').value || '___ / ___ / 2026';
+      document.getElementById('pv-u-orderdate').textContent = uDate;
+      document.getElementById('pv-u-orderdate2').textContent = uDate;
+      const uMeas = document.getElementById('atk-u-measured').value;
+      document.getElementById('pv-u-measured').textContent = uMeas || '______________________';
+      document.getElementById('pv-u-measured2').textContent = uMeas || '___________________________';
+      document.getElementById('pv-u-meetdate').textContent = document.getElementById('atk-u-meetdate').value || '---- /------/2026';
+      document.getElementById('pv-u-amtwords').textContent = document.getElementById('atk-u-amtwords').value || '______________________________________________';
+      document.getElementById('pv-u-challanno').textContent = document.getElementById('atk-u-challanno').value || '______________________';
+      document.getElementById('pv-u-challandate').textContent = document.getElementById('atk-u-challandate').value || '---- /----/2026';
+    }
+
+    const togglePhonetic = document.getElementById('toggle-phonetic');
+
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 2800);
+    }
+
+    /* सुधारित मराठी ध्वन्यात्मक (Phonetic) शब्द रूपांतरण */
+    const unicodeMap = {
+      'yogesh': 'योगेश', 'pachora': 'पाचोरा', 'shankar': 'शंकर', 'gopal': 'गोपाळ',
+      'tukaram': 'तुकाराम', 'wankhade': 'वानखडे', 'chandur': 'चांदूर', 'bazar': 'बाजार',
+      'jalgaon': 'जळगांव', 'shree': 'श्री.', 'mr': 'श्री.', 'kunbi': 'कुणबी',
+      'maratha': 'मराठा', 'mali': 'माळी', 'teli': 'तेली', 'dhangar': 'धनगर',
+      'maharashtra': 'महाराष्ट्र', 'pune': 'पुणे', 'mumbai': 'मुंबई', 'nashik': 'नाशिक',
+      'nagpur': 'नागपूर', 'solapur': 'सोलापूर', 'satara': 'सातारा', 'kolhapur': 'कोल्हापूर',
+      'sangli': 'सांगली', 'amravati': 'अमरावती', 'akola': 'अकोला', 'latur': 'लातूर',
+      'nanded': 'नांदेड', 'dhule': 'धुळे', 'nandurbar': 'नंदुरबार', 'buldhana': 'बुलढाणा',
+      'jalna': 'जालना', 'beed': 'बीड', 'parbhani': 'परभणी', 'thane': 'ठाणे',
+      'raigad': 'रायगड', 'ratnagiri': 'रत्नागिरी', 'sindhudurg': 'सिंधुदुर्ग',
+      'ram': 'राम', 'sham': 'शाम', 'ganesh': 'गणेश', 'suresh': 'सुरेश',
+      'ramesh': 'रमेश', 'mahesh': 'महेश', 'rajesh': 'राजेश', 'patil': 'पाटील',
+      'deshmukh': 'देशमुख', 'kulkarni': 'कुलकर्णी', 'joshi': 'जोशी', 'pawar': 'पवार',
+      'shinde': 'शिंदे', 'jadhav': 'जाधव', 'more': 'मोरे', 'kadam': 'कदम'
+    };
+
+    const consonants = [
+      ['ksh', 'क्ष'], ['dny', 'ज्ञ'], ['gny', 'ज्ञ'], ['chh', 'छ'],
+      ['kh', 'ख'], ['gh', 'घ'], ['ch', 'च'], ['jh', 'झ'], ['th', 'थ'],
+      ['dh', 'ध'], ['ph', 'फ'], ['bh', 'भ'], ['sh', 'श'], ['jn', 'ज्ञ'],
+      ['k', 'क'], ['g', 'ग'], ['j', 'ज'], ['t', 'त'], ['d', 'द'],
+      ['n', 'न'], ['p', 'प'], ['f', 'फ'], ['b', 'ब'], ['m', 'म'],
+      ['y', 'य'], ['r', 'र'], ['l', 'ल'], ['v', 'व'], ['w', 'व'],
+      ['s', 'स'], ['h', 'ह'], ['L', 'ळ'], ['c', 'क']
+    ];
+
+    const vowels = [
+      ['aa', 'अ', 'आ', 'ा'],
+      ['ee', 'इ', 'ई', 'ी'],
+      ['oo', 'उ', 'ऊ', 'ू'],
+      ['ai', 'ए', 'ऐ', 'ै'],
+      ['au', 'ओ', 'औ', 'ौ'],
+      ['ou', 'ओ', 'औ', 'ौ'],
+      ['a',  'अ', 'अ', ''],
+      ['i',  'इ', 'इ', 'ि'],
+      ['u',  'उ', 'उ', 'ु'],
+      ['e',  'ए', 'ए', 'े'],
+      ['o',  'ओ', 'ओ', 'ो']
+    ];
+
+    function convertPhonetic(word) {
+      if (!word || /[\u0900-\u097F]/.test(word)) return word;
+      const lower = word.toLowerCase().trim();
+      if (unicodeMap[lower]) return unicodeMap[lower];
+
+      let out = '';
+      let i = 0;
+      const len = lower.length;
+
+      while (i < len) {
+        const ch = lower[i];
+        if (/[0-9]/.test(ch)) {
+          out += toMarathiDigits(ch);
+          i++;
+          continue;
+        }
+        if (!/[a-z]/.test(ch)) {
+          out += word[i];
+          i++;
+          continue;
+        }
+
+        let matchedCons = null;
+        for (const [pat, dev] of consonants) {
+          if (lower.startsWith(pat, i)) {
+            matchedCons = [pat, dev];
+            break;
+          }
+        }
+
+        if (matchedCons) {
+          const [cPat, cDev] = matchedCons;
+          i += cPat.length;
+
+          let matchedVowel = null;
+          for (const [vPat, , , matra] of vowels) {
+            if (lower.startsWith(vPat, i)) {
+              matchedVowel = [vPat, matra];
+              break;
+            }
+          }
+
+          if (matchedVowel) {
+            out += cDev + matchedVowel[1];
+            i += matchedVowel[0].length;
+          } else if (i < len && /[a-z]/.test(lower[i])) {
+            out += cDev + '्';
+          } else {
+            out += cDev;
+          }
+          continue;
+        }
+
+        let matchedV = null;
+        for (const [vPat, , indep] of vowels) {
+          if (lower.startsWith(vPat, i)) {
+            matchedV = [vPat, indep];
+            break;
+          }
+        }
+        if (matchedV) {
+          out += matchedV[1];
+          i += matchedV[0].length;
+          continue;
+        }
+
+        out += ch;
+        i++;
+      }
+
+      return out;
+    }
+
+    function attachPhoneticListeners(rootEl) {
+      rootEl.querySelectorAll('.marathi-input').forEach(input => {
+        input.addEventListener('keydown', function(e) {
+          if (!togglePhonetic.checked) return;
+          if (e.key === ' ' || e.keyCode === 32) {
+            const words = this.value.split(' ');
+            const lastWord = words[words.length - 1];
+            if (lastWord && !/[\u0900-\u097F]/.test(lastWord)) {
+              words[words.length - 1] = convertPhonetic(lastWord);
+              this.value = words.join(' ');
+              updateAtikramanPreview();
+            }
+          }
+        });
+        input.addEventListener('input', () => { updateAtikramanPreview(); });
+        input.addEventListener('blur', function() {
+          if (togglePhonetic.checked) {
+            const words = this.value.split(' ');
+            let changed = false;
+            const mapped = words.map(w => {
+              if (w && /[a-zA-Z]/.test(w) && !/[\u0900-\u097F]/.test(w)) {
+                changed = true;
+                return convertPhonetic(w);
+              }
+              return w;
+            });
+            if (changed) {
+              this.value = mapped.join(' ');
+            }
+          }
+          updateAtikramanPreview();
+        });
+      });
+
+      rootEl.querySelectorAll('.marathi-digits').forEach(input => {
+        input.addEventListener('input', function() {
+          if (togglePhonetic.checked) {
+            this.value = toMarathiDigits(this.value);
+          }
+          updateAtikramanPreview();
+        });
+      });
+    }
+
+    /* PDF डाउनलोड */
+    async function triggerPDFDownload() {
+      const container = document.getElementById('atikraman-preview-pages');
+      if (!container) return;
+      const applicant = (document.getElementById('atk-name').value || 'अतिक्रमण_अर्ज').trim().replace(/[/\\?%*:|"<>]/g, '_');
+      const filename = 'निवासी_अतिक्रमण_नियमितीकरण_' + applicant + '.pdf';
+
+      if (!window.html2pdf) {
+        triggerPrint();
+        return;
+      }
+
+      showToast('PDF तयार होत आहे, कृपया प्रतीक्षा करा...');
+      const pages = Array.from(container.querySelectorAll('.a4-page'));
+      const tempHost = document.createElement('div');
+      tempHost.style.position = 'absolute';
+      tempHost.style.left = '0';
+      tempHost.style.top = '0';
+      tempHost.style.width = '595px';
+      tempHost.style.zIndex = '99999';
+      tempHost.style.background = '#ffffff';
+      document.body.appendChild(tempHost);
+
+      try {
+        let pdfDoc = null;
+        for (let idx = 0; idx < pages.length; idx++) {
+          const pgClone = pages[idx].cloneNode(true);
+          pgClone.style.transform = 'none';
+          pgClone.style.width = '595px';
+          pgClone.style.minHeight = '842px';
+          pgClone.style.boxShadow = 'none';
+          pgClone.style.margin = '0';
+          pgClone.style.borderRadius = '0';
+          pgClone.style.background = '#ffffff';
+          pgClone.style.color = '#000000';
+
+          const sz = pgClone.querySelector('.stamp-zone-dynamic');
+          const sv = pgClone.querySelector('.stamp-visual-inner');
+          if (sz) {
+            if (isStampActive) {
+              sz.classList.remove('hidden');
+              sz.style.border = 'none';
+              sz.style.background = 'transparent';
+              if (sv) sv.remove();
+            } else {
+              sz.remove();
+            }
+          }
+
+          const pageWrap = document.createElement('div');
+          pageWrap.style.width = '595px';
+          pageWrap.style.padding = '0';
+          pageWrap.style.margin = '0';
+          pageWrap.style.boxSizing = 'border-box';
+          pageWrap.style.background = '#ffffff';
+          pageWrap.appendChild(pgClone);
+
+          tempHost.innerHTML = '';
+          tempHost.appendChild(pageWrap);
+
+          const pgH = Math.max(842, pgClone.scrollHeight);
+
+          const opt = {
+            margin: [0, 0, 0, 0],
+            filename: filename,
+            image: { type: 'jpeg', quality: 0.96 },
+            html2canvas: { scale: 2.5, useCORS: true, x: 0, y: 0, width: 595, height: pgH, windowWidth: 595, scrollX: 0, scrollY: 0, logging: false },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+          };
+
+          const canvas = await window.html2pdf().set(opt).from(pageWrap).toCanvas().get('canvas');
+          const imgData = canvas.toDataURL('image/jpeg', 0.96);
+
+          if (idx === 0) {
+            const JsPdfCtor = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
+            if (JsPdfCtor) {
+              pdfDoc = new JsPdfCtor({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+            } else {
+              const initOpt = {
+                margin: [0, 0, 0, 0],
+                html2canvas: { scale: 1, width: 100, height: 100, logging: false },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+              };
+              const seedDiv = document.createElement('div');
+              seedDiv.style.width = '100px';
+              seedDiv.style.height = '100px';
+              pdfDoc = await window.html2pdf().set(initOpt).from(seedDiv).toPdf().get('pdf');
+            }
+            pdfDoc.addImage(imgData, 'JPEG', 0, 0, 210, 297);
+          } else {
+            pdfDoc.addPage();
+            pdfDoc.addImage(imgData, 'JPEG', 0, 0, 210, 297);
+          }
+        }
+
+        pdfDoc.save(filename);
+        tempHost.remove();
+        showToast('PDF फाईल यशस्वीरित्या डाउनलोड झाली!');
+      } catch (err) {
+        tempHost.remove();
+        triggerPrint();
+      }
+    }
+
+    /* Word (.docx) डाउनलोड */
+    function exportToWord() {
+      if (!window.JSZip) {
+        showToast('Word डाउनलोड लायब्ररी लोड होऊ शकली नाही.');
+        return;
+      }
+      const applicant = (document.getElementById('atk-name').value || 'अतिक्रमण_अर्ज').trim().replace(/[/\\?%*:|"<>]/g, '_');
+      generateAtikramanDocx('निवासी_अतिक्रमण_नियमितीकरण_' + applicant + '.docx');
+      showToast('Word (.docx) फाईल तयार झाली!');
+    }
+
+    function escXml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+    }
+
+    function generateAtikramanDocx(filename) {
+      const contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">\n  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>\n  <Default Extension="xml" ContentType="application/xml"/>\n  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>\n</Types>';
+      const rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">\n  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>\n</Relationships>';
+
+      const pages = document.querySelectorAll('#atikraman-preview-pages .a4-page');
+      let bodyXml = '';
+      pages.forEach((pg, idx) => {
+        const lines = pg.innerText.split('\n').map(l => l.trim()).filter(Boolean);
+        lines.forEach(line => {
+          bodyXml += `<w:p><w:pPr><w:spacing w:before="0" w:after="40" w:line="240" w:lineRule="auto"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr><w:t xml:space="preserve">${escXml(line)}</w:t></w:r></w:p>\n`;
+        });
+        if (idx < pages.length - 1) {
+          bodyXml += '<w:p><w:r><w:br w:type="page"/></w:r></w:p>\n';
+        }
+      });
+
+      const docXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+        '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">\n<w:body>\n' +
+        bodyXml +
+        '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="720" w:right="800" w:bottom="720" w:left="800"/></w:sectPr>\n' +
+        '</w:body>\n</w:document>';
+
+      const zip = new window.JSZip();
+      zip.file('[Content_Types].xml', contentTypes);
+      zip.file('_rels/.rels', rels);
+      zip.file('word/document.xml', docXml);
+      zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' })
+        .then(function(blob) {
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(blob);
+          link.download = filename;
+          document.body.appendChild(link);
+          link.click();
+          setTimeout(() => { document.body.removeChild(link); URL.revokeObjectURL(link.href); }, 500);
+        });
+    }
+
+    function triggerPrint() {
+      window.print();
+    }
+
+    function saveFormData() {
+      const atkData = {};
+      document.querySelectorAll('#atikraman-form-card input, #atikraman-form-card select, #atikraman-form-card textarea').forEach(el => {
+        if (el.id) {
+          atkData[el.id] = el.type === 'checkbox' ? el.checked : el.value;
+        }
+      });
+      const proofs = [];
+      document.querySelectorAll('.atk-proof-cb').forEach(cb => {
+        if (cb.checked) proofs.push(cb.getAttribute('data-proof'));
+      });
+      atkData._proofs = proofs;
+      try { localStorage.setItem('vle_atikraman_data', JSON.stringify(atkData)); } catch (e) {}
+      showToast('अतिक्रमण अर्जाची माहिती सुरक्षितपणे सेव्ह झाली!');
+    }
+
+    function loadSavedData() {
+      try {
+        const rawAtk = localStorage.getItem('vle_atikraman_data');
+        if (rawAtk) {
+          const d = JSON.parse(rawAtk);
+          Object.keys(d).forEach(k => {
+            if (k === '_proofs') return;
+            const el = document.getElementById(k);
+            if (el) {
+              if (el.type === 'checkbox') el.checked = !!d[k];
+              else el.value = d[k];
+            }
+          });
+          if (Array.isArray(d._proofs)) {
+            document.querySelectorAll('.atk-proof-cb').forEach(cb => {
+              cb.checked = d._proofs.includes(cb.getAttribute('data-proof'));
+            });
+          }
+        }
+      } catch (e) {}
+    }
+
+    function resetFormFields() {
+      try { localStorage.removeItem('vle_atikraman_data'); } catch (e) {}
+      document.querySelectorAll('#atikraman-form-card input, #atikraman-form-card textarea').forEach(el => {
+        if (el.type === 'checkbox') el.checked = false;
+        else if (el.id === 'atk-district') el.value = 'सातारा';
+        else if (el.id === 'atk-d-sr') el.value = '१';
+        else el.value = '';
+      });
+      document.querySelectorAll('#atikraman-form-card select').forEach(el => el.selectedIndex = 0);
+      inputTopSpace.value = 0;
+      spaceVal.textContent = '0px';
+      document.querySelectorAll('.dynamic-space-holder-all').forEach(el => {
+        el.style.height = '0px';
+      });
+      changeStamp('none', null);
+      currentZoom = 100;
+      applyZoom();
+      updateAtikramanPreview();
+      showToast('अतिक्रमण अर्जाची सर्व माहिती रीसेट केली!');
+    }
+
+    window.addEventListener('load', function() {
+      buildChecklistForm();
+      attachPhoneticListeners(document);
+      loadSavedData();
+      updateAtikramanPreview();
+
+      document.querySelectorAll('#atikraman-form-card .atk-field, #atikraman-form-card .atk-proof-cb').forEach(el => {
+        el.addEventListener('input', updateAtikramanPreview);
+        el.addEventListener('change', updateAtikramanPreview);
+      });
+    });
+  </script>
+
+
+</body></html>
