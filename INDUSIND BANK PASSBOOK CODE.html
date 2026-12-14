@@ -14,24 +14,25 @@
     <!-- FontAwesome for UI Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <style data-stitch-css-vh="edb0169397b82ed7===
+    <style data-stitch-css-vh="52e4e6dfd26ec6ac===
         :root {
             --indus-brand: #7d1919;
             --indus-brand-light: #9c2828;
-            /* Theme: White Background with Purple Palette (सफेद पार्श्वभूमी व जांभळा कलर) */
-            --bg-gradient: linear-gradient(135deg, #ffffff 0%, #faf5ff 55%, #f3e8ff 100%);
-            --card-bg: #ffffff;
-            --card-border: #e9d5ff;
-            --text-primary: #3b0764;
-            --text-secondary: #6b21a8;
-            --input-bg: #ffffff;
-            --input-border: #d8b4fe;
-            --input-focus: #7e22ce;
+            /* Theme: SUYOMS Warli Poster Theme (क्रीम, मरून व सुवर्ण रंगसंगती) */
+            --bg-gradient: linear-gradient(135deg, #FBF0D9 0%, #F5E6C8 100%);
+            --card-bg: #FFFDF7;
+            --card-border: #E2B86B;
+            --text-primary: #2D0C0F;
+            --text-secondary: #6E1018;
+            --input-bg: #FFFFFF;
+            --input-border: #E2B86B;
+            --input-focus: #6E1018;
         }
 
         body {
             font-family: &#39;Poppins&#39;, &#39;Noto Sans&#39;, sans-serif;
-            background: var(--bg-gradient);
+            background-color: #FBF0D9;
+            background-image: url(&#34;data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; width=&#39;64&#39; height=&#39;64&#39; viewBox=&#39;0 0 64 64&#39;%3E%3Cpath d=&#39;M32 6 L58 32 L32 58 L6 32 Z&#39; fill=&#39;none&#39; stroke=&#39;%236E1018&#39; stroke-width=&#39;1.1&#39; stroke-opacity=&#39;0.06&#39;/%3E%3Ccircle cx=&#39;32&#39; cy=&#39;32&#39; r=&#39;2.5&#39; fill=&#39;%23C81018&#39; fill-opacity=&#39;0.06&#39;/%3E%3C/svg%3E&#34;);
             color: var(--text-primary);
             margin: 0;
             padding: 0;
@@ -54,8 +55,8 @@
         .form-panel {
             width: 500px;
             background: var(--card-bg);
-            border-right: 1px solid var(--card-border);
-            box-shadow: 4px 0 24px rgba(107, 33, 168, 0.06);
+            border-right: 2px solid var(--card-border);
+            box-shadow: 4px 0 24px rgba(78, 10, 16, 0.08);
             padding: 15px 18px;
             box-sizing: border-box;
             overflow-y: auto !important;
@@ -73,10 +74,13 @@
             top: 0;
             left: 0;
             width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at top left, rgba(168, 85, 247, 0.06) 0%, transparent 70%);
+            height: 10px;
+            background-color: #6E1018;
+            background-image: url(&#34;data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; width=&#39;22&#39; height=&#39;10&#39; viewBox=&#39;0 0 22 10&#39;%3E%3Cpolygon points=&#39;11,1 21,9 1,9&#39; fill=&#39;%23FFD426&#39;/%3E%3Ccircle cx=&#39;11&#39; cy=&#39;6.5&#39; r=&#39;1.2&#39; fill=&#39;%236E1018&#39;/%3E%3C/svg%3E&#34;);
+            background-repeat: repeat-x;
+            border-bottom: 1.5px solid #E2B86B;
             pointer-events: none;
-            z-index: -1;
+            z-index: 2;
         }
 
         /* Right Side: Preview Display Canvas */
@@ -91,15 +95,17 @@
             padding: 15px;
             box-sizing: border-box;
             position: relative;
-            background: #ffffff;
+            background-color: #FBF0D9;
+            background-image: url(&#34;data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; width=&#39;64&#39; height=&#39;64&#39; viewBox=&#39;0 0 64 64&#39;%3E%3Cpath d=&#39;M32 6 L58 32 L32 58 L6 32 Z&#39; fill=&#39;none&#39; stroke=&#39;%236E1018&#39; stroke-width=&#39;1.1&#39; stroke-opacity=&#39;0.06&#39;/%3E%3Ccircle cx=&#39;32&#39; cy=&#39;32&#39; r=&#39;2.5&#39; fill=&#39;%23C81018&#39; fill-opacity=&#39;0.06&#39;/%3E%3C/svg%3E&#34;);
         }
 
         .form-header {
             position: relative;
             z-index: 1;
             text-align: center;
+            margin-top: 8px;
             margin-bottom: 12px;
-            border-bottom: 1px solid #e9d5ff;
+            border-bottom: 1.5px solid #E2B86B;
             padding-bottom: 8px;
         }
 
@@ -115,7 +121,7 @@
             font-size: 22px;
             font-weight: 700;
             letter-spacing: 0.5px;
-            background: linear-gradient(135deg, #581c87 0%, #9333ea 100%);
+            background: linear-gradient(135deg, #6E1018 0%, #C81018 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -123,7 +129,7 @@
         .form-header p {
             margin: 6px 0 0 0;
             font-size: 12px;
-            color: var(--text-secondary);
+            color: #5C4043;
         }
 
         .form-grid {
@@ -146,7 +152,7 @@
         .form-group label {
             font-size: 11.5px;
             font-weight: 600;
-            color: #4c1d95;
+            color: #4E0A10;
             margin-bottom: 3px;
             display: flex;
             align-items: center;
@@ -154,17 +160,17 @@
         }
 
         .form-group label i {
-            color: #7e22ce;
+            color: #6E1018;
             font-size: 12px;
         }
 
         .form-group input, .form-group textarea {
             background: var(--input-bg);
-            border: 1px solid var(--input-border);
+            border: 1.5px solid var(--input-border);
             border-radius: 8px;
             padding: 7px 11px;
             font-size: 13px;
-            color: #1e1b4b;
+            color: #2D0C0F;
             font-family: inherit;
             transition: all 0.3s ease;
             box-sizing: border-box;
@@ -174,8 +180,8 @@
         .form-group input:focus, .form-group textarea:focus {
             border-color: var(--input-focus);
             outline: none;
-            box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
-            background: #faf5ff;
+            box-shadow: 0 0 0 3px rgba(110, 16, 24, 0.16);
+            background: #FFFDF7;
         }
 
         .form-group textarea {
@@ -191,9 +197,9 @@
         .btn-secondary {
             display: block;
             width: 100%;
-            background: #f3e8ff;
-            border: 1px solid #d8b4fe;
-            color: #6b21a8;
+            background: #FBF0D9;
+            border: 1.5px solid #E2B86B;
+            color: #6E1018;
             padding: 12px;
             font-size: 14px;
             font-weight: 600;
@@ -203,8 +209,9 @@
         }
 
         .btn-secondary:hover {
-            background: #e9d5ff;
-            color: #4c1d95;
+            background: #F5E6C8;
+            border-color: #6E1018;
+            color: #4E0A10;
         }
 
         /* --- STICKY CONTROL PANEL --- */
@@ -213,28 +220,28 @@
             top: 0;
             width: 100%;
             max-width: 210mm;
-            background: #ffffff;
-            border: 1px solid #e9d5ff;
-            border-bottom: 2px solid #7e22ce;
+            background: #FFFDF7;
+            border: 1.5px solid #E2B86B;
+            border-bottom: 2.5px solid #6E1018;
             padding: 8px 15px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 15px;
             z-index: 1000;
-            box-shadow: 0 4px 15px rgba(107, 33, 168, 0.1);
+            box-shadow: 0 6px 18px rgba(78, 10, 16, 0.12);
             box-sizing: border-box;
-            border-radius: 8px;
+            border-radius: 10px;
             margin-bottom: 10px;
         }
 
         .control-panel .tip-box {
             font-size: 12px;
-            color: #581c87;
-            background: #f3e8ff;
+            color: #6E1018;
+            background: #FBF0D9;
             padding: 4px 12px;
             border-radius: 20px;
-            border: 1px dashed #c084fc;
+            border: 1px dashed #E2B86B;
             display: flex;
             align-items: center;
             gap: 6px;
@@ -244,7 +251,7 @@
         }
 
         .control-panel .tip-box i {
-            color: #7e22ce;
+            color: #C81018;
         }
 
         .btn-ctrl {
@@ -264,15 +271,16 @@
         }
 
         .btn-ctrl-print {
-            background: linear-gradient(135deg, #6b21a8 0%, #9333ea 100%);
+            background: linear-gradient(135deg, #6E1018 0%, #C81018 100%);
             color: #ffffff;
-            box-shadow: 0 4px 15px rgba(126, 34, 206, 0.3);
+            border: 1px solid #E2B86B;
+            box-shadow: 0 4px 15px rgba(110, 16, 24, 0.3);
         }
 
         .btn-ctrl-print:hover {
-            background: linear-gradient(135deg, #7e22ce 0%, #a855f7 100%);
+            background: linear-gradient(135deg, #8F1520 0%, #D91B24 100%);
             transform: translateY(-1px);
-            box-shadow: 0 6px 20px rgba(126, 34, 206, 0.4);
+            box-shadow: 0 6px 20px rgba(110, 16, 24, 0.4);
         }
 
         /* --- PASSBOOK VIEW (PREVIEW MODE) --- */
@@ -588,25 +596,26 @@
         :root {
             --indus-brand: #7d1919;
             --indus-brand-light: #9c2828;
-            /* Theme: White Background with Purple Palette (सफेद पार्श्वभूमी व जांभळा कलर) */
-            --bg-gradient: linear-gradient(135deg, #ffffff 0%, #faf5ff 55%, #f3e8ff 100%);
-            --card-bg: #ffffff;
-            --card-border: #e9d5ff;
-            --text-primary: #3b0764;
-            --text-secondary: #6b21a8;
-            --input-bg: #ffffff;
-            --input-border: #d8b4fe;
-            --input-focus: #7e22ce;
+            /* Theme: SUYOMS Warli Poster Theme (क्रीम, मरून व सुवर्ण रंगसंगती) */
+            --bg-gradient: linear-gradient(135deg, #FBF0D9 0%, #F5E6C8 100%);
+            --card-bg: #FFFDF7;
+            --card-border: #E2B86B;
+            --text-primary: #2D0C0F;
+            --text-secondary: #6E1018;
+            --input-bg: #FFFFFF;
+            --input-border: #E2B86B;
+            --input-focus: #6E1018;
         }
 
         body {
             font-family: 'Poppins', 'Noto Sans', sans-serif;
-            background: var(--bg-gradient);
+            background-color: #FBF0D9;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 6 L58 32 L32 58 L6 32 Z' fill='none' stroke='%236E1018' stroke-width='1.1' stroke-opacity='0.06'/%3E%3Ccircle cx='32' cy='32' r='2.5' fill='%23C81018' fill-opacity='0.06'/%3E%3C/svg%3E");
             color: var(--text-primary);
             margin: 0;
             padding: 0;
-            height: 1024px !important;
-            max-height: 1024px !important;
+            height: 884px !important;
+            max-height: 884px !important;
             overflow: hidden !important;
         }
 
@@ -614,8 +623,8 @@
         .workspace-container {
             display: flex;
             width: 100%;
-            height: 1024px !important;
-            max-height: 1024px !important;
+            height: 884px !important;
+            max-height: 884px !important;
             overflow: hidden !important;
             position: relative;
         }
@@ -624,8 +633,8 @@
         .form-panel {
             width: 500px;
             background: var(--card-bg);
-            border-right: 1px solid var(--card-border);
-            box-shadow: 4px 0 24px rgba(107, 33, 168, 0.06);
+            border-right: 2px solid var(--card-border);
+            box-shadow: 4px 0 24px rgba(78, 10, 16, 0.08);
             padding: 15px 18px;
             box-sizing: border-box;
             overflow-y: auto !important;
@@ -643,10 +652,13 @@
             top: 0;
             left: 0;
             width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at top left, rgba(168, 85, 247, 0.06) 0%, transparent 70%);
+            height: 10px;
+            background-color: #6E1018;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='10' viewBox='0 0 22 10'%3E%3Cpolygon points='11,1 21,9 1,9' fill='%23FFD426'/%3E%3Ccircle cx='11' cy='6.5' r='1.2' fill='%236E1018'/%3E%3C/svg%3E");
+            background-repeat: repeat-x;
+            border-bottom: 1.5px solid #E2B86B;
             pointer-events: none;
-            z-index: -1;
+            z-index: 2;
         }
 
         /* Right Side: Preview Display Canvas */
@@ -661,15 +673,17 @@
             padding: 15px;
             box-sizing: border-box;
             position: relative;
-            background: #ffffff;
+            background-color: #FBF0D9;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 6 L58 32 L32 58 L6 32 Z' fill='none' stroke='%236E1018' stroke-width='1.1' stroke-opacity='0.06'/%3E%3Ccircle cx='32' cy='32' r='2.5' fill='%23C81018' fill-opacity='0.06'/%3E%3C/svg%3E");
         }
 
         .form-header {
             position: relative;
             z-index: 1;
             text-align: center;
+            margin-top: 8px;
             margin-bottom: 12px;
-            border-bottom: 1px solid #e9d5ff;
+            border-bottom: 1.5px solid #E2B86B;
             padding-bottom: 8px;
         }
 
@@ -685,7 +699,7 @@
             font-size: 22px;
             font-weight: 700;
             letter-spacing: 0.5px;
-            background: linear-gradient(135deg, #581c87 0%, #9333ea 100%);
+            background: linear-gradient(135deg, #6E1018 0%, #C81018 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -693,7 +707,7 @@
         .form-header p {
             margin: 6px 0 0 0;
             font-size: 12px;
-            color: var(--text-secondary);
+            color: #5C4043;
         }
 
         .form-grid {
@@ -716,7 +730,7 @@
         .form-group label {
             font-size: 11.5px;
             font-weight: 600;
-            color: #4c1d95;
+            color: #4E0A10;
             margin-bottom: 3px;
             display: flex;
             align-items: center;
@@ -724,17 +738,17 @@
         }
 
         .form-group label i {
-            color: #7e22ce;
+            color: #6E1018;
             font-size: 12px;
         }
 
         .form-group input, .form-group textarea {
             background: var(--input-bg);
-            border: 1px solid var(--input-border);
+            border: 1.5px solid var(--input-border);
             border-radius: 8px;
             padding: 7px 11px;
             font-size: 13px;
-            color: #1e1b4b;
+            color: #2D0C0F;
             font-family: inherit;
             transition: all 0.3s ease;
             box-sizing: border-box;
@@ -744,8 +758,8 @@
         .form-group input:focus, .form-group textarea:focus {
             border-color: var(--input-focus);
             outline: none;
-            box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
-            background: #faf5ff;
+            box-shadow: 0 0 0 3px rgba(110, 16, 24, 0.16);
+            background: #FFFDF7;
         }
 
         .form-group textarea {
@@ -761,9 +775,9 @@
         .btn-secondary {
             display: block;
             width: 100%;
-            background: #f3e8ff;
-            border: 1px solid #d8b4fe;
-            color: #6b21a8;
+            background: #FBF0D9;
+            border: 1.5px solid #E2B86B;
+            color: #6E1018;
             padding: 12px;
             font-size: 14px;
             font-weight: 600;
@@ -773,8 +787,9 @@
         }
 
         .btn-secondary:hover {
-            background: #e9d5ff;
-            color: #4c1d95;
+            background: #F5E6C8;
+            border-color: #6E1018;
+            color: #4E0A10;
         }
 
         /* --- STICKY CONTROL PANEL --- */
@@ -783,28 +798,28 @@
             top: 0;
             width: 100%;
             max-width: 210mm;
-            background: #ffffff;
-            border: 1px solid #e9d5ff;
-            border-bottom: 2px solid #7e22ce;
+            background: #FFFDF7;
+            border: 1.5px solid #E2B86B;
+            border-bottom: 2.5px solid #6E1018;
             padding: 8px 15px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 15px;
             z-index: 1000;
-            box-shadow: 0 4px 15px rgba(107, 33, 168, 0.1);
+            box-shadow: 0 6px 18px rgba(78, 10, 16, 0.12);
             box-sizing: border-box;
-            border-radius: 8px;
+            border-radius: 10px;
             margin-bottom: 10px;
         }
 
         .control-panel .tip-box {
             font-size: 12px;
-            color: #581c87;
-            background: #f3e8ff;
+            color: #6E1018;
+            background: #FBF0D9;
             padding: 4px 12px;
             border-radius: 20px;
-            border: 1px dashed #c084fc;
+            border: 1px dashed #E2B86B;
             display: flex;
             align-items: center;
             gap: 6px;
@@ -814,7 +829,7 @@
         }
 
         .control-panel .tip-box i {
-            color: #7e22ce;
+            color: #C81018;
         }
 
         .btn-ctrl {
@@ -834,15 +849,16 @@
         }
 
         .btn-ctrl-print {
-            background: linear-gradient(135deg, #6b21a8 0%, #9333ea 100%);
+            background: linear-gradient(135deg, #6E1018 0%, #C81018 100%);
             color: #ffffff;
-            box-shadow: 0 4px 15px rgba(126, 34, 206, 0.3);
+            border: 1px solid #E2B86B;
+            box-shadow: 0 4px 15px rgba(110, 16, 24, 0.3);
         }
 
         .btn-ctrl-print:hover {
-            background: linear-gradient(135deg, #7e22ce 0%, #a855f7 100%);
+            background: linear-gradient(135deg, #8F1520 0%, #D91B24 100%);
             transform: translateY(-1px);
-            box-shadow: 0 6px 20px rgba(126, 34, 206, 0.4);
+            box-shadow: 0 6px 20px rgba(110, 16, 24, 0.4);
         }
 
         /* --- PASSBOOK VIEW (PREVIEW MODE) --- */
@@ -1508,6 +1524,7 @@ MAHARASHTRA, INDIA - 424201</textarea>
             });
         });
     </script>
+
 
 
 </body></html>
