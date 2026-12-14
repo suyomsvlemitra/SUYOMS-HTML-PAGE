@@ -10,32 +10,32 @@ globalThis.tailwind.config = {
   theme: {
     extend: {
       colors: {
-        'light-primary': '#5300B7',
+        'light-primary': '#6E1018',
         'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#6D28D9',
-        'light-on-primary-container': '#FFFFFF',
-        'light-secondary': '#6A509D',
+        'light-primary-container': '#9E141C',
+        'light-on-primary-container': '#FFD426',
+        'light-secondary': '#8F1520',
         'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#EBDDFF',
-        'light-on-secondary-container': '#250356',
-        'light-tertiary': '#6B3000',
+        'light-secondary-container': '#F5E6C8',
+        'light-on-secondary-container': '#4E0A10',
+        'light-tertiary': '#C81018',
         'light-on-tertiary': '#FFFFFF',
         'light-error': '#BA1A1A',
         'light-on-error': '#FFFFFF',
         'light-error-container': '#FFDAD6',
         'light-on-error-container': '#93000A',
-        'light-surface': '#FEF7FF',
-        'light-surface-dim': '#DFD7E5',
-        'light-surface-bright': '#FFFFFF',
-        'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#F9F1FF',
-        'light-surface-container': '#F3EBF9',
-        'light-surface-container-high': '#EDE5F3',
-        'light-surface-container-highest': '#E8E0EE',
-        'light-on-surface': '#1D1A24',
-        'light-on-surface-variant': '#4A4455',
-        'light-outline': '#7B7486',
-        'light-outline-variant': '#CCC3D7',
+        'light-surface': '#FBF0D9',
+        'light-surface-dim': '#EAD9B8',
+        'light-surface-bright': '#FFFDF7',
+        'light-surface-container-lowest': '#FFFDF7',
+        'light-surface-container-low': '#FFF9EC',
+        'light-surface-container': '#F5E6C8',
+        'light-surface-container-high': '#EFE0BE',
+        'light-surface-container-highest': '#E6D2A8',
+        'light-on-surface': '#2D0C0F',
+        'light-on-surface-variant': '#5C4043',
+        'light-outline': '#B8893A',
+        'light-outline-variant': '#E2B86B',
       },
       borderRadius: {
         'sm': '4px',
@@ -95,6 +95,27 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <style>
+    body {
+      background-color: #FBF0D9 !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 6 L58 32 L32 58 L6 32 Z' fill='none' stroke='%236E1018' stroke-width='1.1' stroke-opacity='0.06'/%3E%3Ccircle cx='32' cy='32' r='2.5' fill='%23C81018' fill-opacity='0.06'/%3E%3C/svg%3E") !important;
+    }
+    header.bg-light-primary {
+      background: linear-gradient(135deg, #4E0A10 0%, #6E1018 55%, #8F1520 100%) !important;
+      border-bottom: 2px solid #E2B86B !important;
+      position: relative;
+    }
+    header.bg-light-primary::before {
+      content: "";
+      display: block;
+      height: 10px;
+      background-color: #4E0A10;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='10' viewBox='0 0 22 10'%3E%3Cpolygon points='11,1 21,9 1,9' fill='%23FFD426'/%3E%3Ccircle cx='11' cy='6.5' r='1.2' fill='%234E0A10'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      border-bottom: 1.5px solid #E2B86B;
+    }
+    header.bg-light-primary p.text-light-secondary-container {
+      color: #FFD426 !important;
+    }
     .material-symbols-outlined {
       display: inline-block;
       width: 1em;
@@ -201,7 +222,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
   </style>
 </head>
-<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<body class="bg-light-surface text-light-on-surface font-body min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
 
   <!-- TOP ROYAL PURPLE HEADER -->
   <header class="bg-light-primary text-light-on-primary border-b border-light-primary-container shadow-sm">
@@ -1083,6 +1104,7 @@ blankSpaceXml +
       field.addEventListener('change', updatePreview);
     });
   </script>
+
 
 
 </body></html>
