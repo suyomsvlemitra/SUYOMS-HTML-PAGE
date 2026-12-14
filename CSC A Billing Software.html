@@ -1,9 +1,4 @@
-
-
-
-<!DOCTYPE html>
-<html lang="mr" dir="ltr">
-<head>
+<!DOCTYPE html><html lang="mr" dir="ltr"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
     
@@ -35,170 +30,232 @@
     <!-- Google Fonts: Khand (खंड फॉन्ट) & Devanagari Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Khand:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Khand:wght@300;400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 
     
-    <style>
+    <style data-stitch-css-vh="0f920f15756b4a18===
         /* ==========================================================
-           CSC Billing Software - आकर्षक काळा आणि भगवा (Black & Saffron) थीम
-           पूर्ण मराठी भाषा सपोर्टसह (With Full Marathi Devanagari Support)
+           CSC Billing Software - SUYOMS Warli Poster Theme
+           मराठी आवृत्ती - क्रीम, मरून व सुवर्ण रंगसंगती
            ========================================================== */
         :root {
-            /* मुख्य काळा आणि भगवा रंगसंगती (Black & Saffron Palette) */
-            --bg-primary: #121215;       /* कार्डचा गडद काळा रंग (Dark card surface) */
-            --bg-secondary: #08080a;     /* मुख्य पार्श्वभूमी - एकदम काळी (Pitch black background) */
-            --bg-tertiary: #1a1a20;      /* इनपुट्स व घटकांसाठी */
-            --bg-card: #141418;
-            --bg-input: #17171c;
-            
-            --border-primary: #27272e;
-            --border-saffron: #ea580c;
-            --border-saffron-light: rgba(255, 119, 0, 0.35);
-            
-            --text-primary: #f9fafb;     /* ठळक पांढरा मजकूर */
-            --text-secondary: #ff9933;   /* आकर्षक भगवा टेक्स्ट */
-            --text-muted: #9ca3af;       /* फिकट करडा टेक्स्ट */
-            
-            /* भगवा / केसरी ॲक्सेंट (Saffron / Kesari Accents) */
-            --accent-primary: #ff7700;   /* मुख्य भगवा */
-            --accent-secondary: #ea580c; /* गडद केसरी */
-            --accent-gold: #ffb74d;      /* सोनेरी भगवा */
-            --accent-glow: rgba(255, 119, 0, 0.35);
-            
-            /* बटणे (Buttons) */
-            --btn-gradient: linear-gradient(135deg, #ff8c00 0%, #ea580c 100%);
-            --btn-hover: linear-gradient(135deg, #ffa726 0%, #f57c00 100%);
+            --bg-primary: #FFFDF7;
+            --bg-secondary: #FBF0D9;
+            --bg-tertiary: #F5E6C8;
+            --bg-card: #FFFDF7;
+            --bg-input: #FFFFFF;
+
+            --border-primary: #E2B86B;
+            --border-saffron: #6E1018;
+            --border-saffron-light: rgba(110, 16, 24, 0.35);
+
+            --text-primary: #2D0C0F;
+            --text-secondary: #6E1018;
+            --text-muted: #5C4043;
+
+            --accent-primary: #C81018;
+            --accent-secondary: #6E1018;
+            --accent-gold: #FFD426;
+            --accent-glow: rgba(110, 16, 24, 0.2);
+
+            --btn-gradient: linear-gradient(135deg, #6E1018 0%, #C81018 100%);
+            --btn-hover: linear-gradient(135deg, #8F1520 0%, #D91B24 100%);
             --btn-success-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
             --btn-danger-gradient: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
-            
-            /* इनव्हॉइस सेटिंग्ज (डिफॉल्ट भगवा रंग) */
-            --invoice-primary: #ea580c;
-            --invoice-secondary: #c2410c;
-            --invoice-border: 2px solid #ea580c;
+
+            --invoice-primary: #6E1018;
+            --invoice-secondary: #C81018;
+            --invoice-border: 2px solid #6E1018;
             --invoice-border-radius: 12px;
-            --invoice-header-bg: #fff7ed;
+            --invoice-header-bg: #FBF0D9;
             --invoice-font-size: 14px;
             --invoice-show-border: true;
         }
 
-        /* गडद थीम (काळा व भगवा) */
         .dark-mode {
-            --bg-primary: #0d0d10;
-            --bg-secondary: #000000;     /* अस्सल काळी रात्र */
-            --bg-tertiary: #15151a;
-            --bg-card: #101014;
-            --bg-input: #141418;
-            --border-primary: #222228;
-            --text-primary: #ffffff;
-            --text-secondary: #ff9933;
-            --accent-primary: #ff851b;
-            --accent-secondary: #ff6600;
+            --bg-primary: #FFFDF7;
+            --bg-secondary: #FBF0D9;
+            --bg-tertiary: #F5E6C8;
+            --bg-card: #FFFDF7;
+            --bg-input: #FFFFFF;
+            --border-primary: #E2B86B;
+            --text-primary: #2D0C0F;
+            --text-secondary: #6E1018;
+            --accent-primary: #C81018;
+            --accent-secondary: #6E1018;
         }
-        
-        
+
         * {
             box-sizing: border-box;
-            font-family: 'Khand', 'Noto Sans Devanagari', sans-serif;
+            font-family: &#39;Khand&#39;, &#39;Noto Sans Devanagari&#39;, sans-serif;
         }
-        
+
         body, input, button, select, textarea, table, h1, h2, h3, h4, h5, h6, p, span, div, a, label {
-            font-family: 'Khand', 'Noto Sans Devanagari', sans-serif !important;
+            font-family: &#39;Khand&#39;, &#39;Noto Sans Devanagari&#39;, sans-serif !important;
             letter-spacing: 0.02em;
         }
 
-        
         body {
-            background-color: var(--bg-secondary) !important;
+            background-color: #FBF0D9 !important;
+            background-image: url(&#34;data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; width=&#39;64&#39; height=&#39;64&#39; viewBox=&#39;0 0 64 64&#39;%3E%3Cpath d=&#39;M32 6 L58 32 L32 58 L6 32 Z&#39; fill=&#39;none&#39; stroke=&#39;%236E1018&#39; stroke-width=&#39;1.1&#39; stroke-opacity=&#39;0.06&#39;/%3E%3Ccircle cx=&#39;32&#39; cy=&#39;32&#39; r=&#39;2.5&#39; fill=&#39;%23C81018&#39; fill-opacity=&#39;0.06&#39;/%3E%3C/svg%3E&#34;) !important;
             color: var(--text-primary) !important;
-            font-family: 'Khand', 'Noto Sans Devanagari', sans-serif !important;
             letter-spacing: 0.01em;
             transition: background-color 0.3s ease, color 0.3s ease;
         }
-        
-        /* कार्ड डिझाइन - काळा आणि भगवा बॉर्डर */
+
+        /* वारली पोस्टर हेडर */
+        .bg-gradient-to-r.from-zinc-950 {
+            background: linear-gradient(135deg, #4E0A10 0%, #6E1018 55%, #8F1520 100%) !important;
+            border: 2px solid #E2B86B !important;
+            box-shadow: 0 14px 32px rgba(78, 10, 16, 0.25) !important;
+        }
+        .bg-gradient-to-r.from-zinc-950::before {
+            content: &#34;&#34;;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background-color: #4E0A10;
+            background-image: url(&#34;data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; width=&#39;22&#39; height=&#39;10&#39; viewBox=&#39;0 0 22 10&#39;%3E%3Cpolygon points=&#39;11,1 21,9 1,9&#39; fill=&#39;%23FFD426&#39;/%3E%3Ccircle cx=&#39;11&#39; cy=&#39;6.5&#39; r=&#39;1.2&#39; fill=&#39;%234E0A10&#39;/%3E%3C/svg%3E&#34;);
+            background-repeat: repeat-x;
+            border-bottom: 1.5px solid #E2B86B;
+        }
+        .bg-gradient-to-r.from-zinc-950 .text-orange-500,
+        .bg-gradient-to-r.from-zinc-950 .text-orange-400 {
+            color: #FFD426 !important;
+        }
+        .bg-gradient-to-r.from-zinc-950 .text-gray-300 {
+            color: #FBF0D9 !important;
+        }
+
+        /* कार्ड डिझाइन - हस्तिदंती व सोनेरी बॉर्डर */
         .card {
-            background-color: var(--bg-primary) !important;
-            border: 1px solid var(--border-primary);
+            background-color: #FFFDF7 !important;
+            border: 2px solid #E2B86B !important;
             border-radius: 1rem;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 1px rgba(255, 119, 0, 0.15);
-            color: var(--text-primary) !important;
+            box-shadow: 0 10px 26px rgba(78, 10, 16, 0.08) !important;
+            color: #2D0C0F !important;
             transition: all 0.3s ease;
         }
-        
+
         .card:hover {
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7), 0 0 16px rgba(255, 119, 0, 0.25);
-            border-color: var(--border-saffron-light);
+            box-shadow: 0 14px 34px rgba(78, 10, 16, 0.14) !important;
+            border-color: #6E1018 !important;
             transform: translateY(-2px);
         }
-        
+
+        /* डार्क टेलविंड क्लासेसचे वारली थीम ओव्हरराइड्स */
+        .card .text-white,
+        .tab-content .text-white,
+        .modal-backdrop .text-white {
+            color: #2D0C0F !important;
+        }
+        .card button.bg-orange-600,
+        .card button.bg-orange-500,
+        .card button.bg-green-600,
+        .card button.bg-red-600,
+        .card button.bg-blue-600,
+        .card button.bg-amber-600,
+        .card .gradient-primary,
+        .card .gradient-saffron,
+        .card .gradient-success,
+        .card .gradient-danger,
+        .card .btn-saffron-action,
+        .modal-backdrop button.bg-orange-600,
+        .modal-backdrop button.bg-green-600,
+        .modal-backdrop button.bg-red-600,
+        .modal-backdrop button.bg-blue-600,
+        .modal-backdrop .btn-saffron-action {
+            color: #FFFFFF !important;
+        }
+        .card .text-gray-300,
+        .card .text-gray-400,
+        .card .text-gray-500,
+        .tab-content .text-gray-300,
+        .tab-content .text-gray-400 {
+            color: #5C4043 !important;
+        }
+        .card .text-orange-400,
+        .card .text-orange-500,
+        .tab-content .text-orange-400,
+        .tab-content .text-orange-500 {
+            color: #6E1018 !important;
+        }
+        .card .bg-zinc-900\/60,
+        .card .bg-zinc-900,
+        .card .bg-zinc-950,
+        .card .bg-zinc-800,
+        .tab-content .bg-zinc-900\/60,
+        .tab-content .bg-zinc-900,
+        .tab-content .bg-zinc-950,
+        .tab-content .bg-zinc-800 {
+            background-color: #FBF0D9 !important;
+            border-color: #E2B86B !important;
+        }
+        .border-zinc-800, .border-zinc-700 {
+            border-color: #E2B86B !important;
+        }
+
         /* ग्रेडियंट्स */
         .gradient-primary, .gradient-saffron {
-            background: linear-gradient(135deg, #ff8c00 0%, #ea580c 100%) !important;
+            background: linear-gradient(135deg, #6E1018 0%, #C81018 100%) !important;
+            color: #FFFFFF !important;
         }
-        
         .gradient-success {
             background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+            color: #FFFFFF !important;
         }
-        
         .gradient-warning {
             background: linear-gradient(135deg, #d97706 0%, #b45309 100%) !important;
+            color: #FFFFFF !important;
         }
-        
         .gradient-danger {
             background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
+            color: #FFFFFF !important;
         }
-        
-        /* आकर्षक भगवा ॲनिमेटेड बॅज */
+
+        /* आकर्षक वारली बॅज */
         .smart-badge, .smart-badge-saffron {
-            background: linear-gradient(135deg, #ff8c00, #ff5722, #ea580c, #f59e0b);
+            background: linear-gradient(135deg, #6E1018, #C81018, #6E1018);
             background-size: 300% 300%;
             animation: gradientFlow 5s ease infinite;
             padding: 8px 18px;
             border-radius: 30px;
-            color: white;
+            color: #FFD426;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 18px rgba(255, 119, 0, 0.35);
+            box-shadow: 0 4px 18px rgba(110, 16, 24, 0.3);
             position: relative;
             overflow: hidden;
-            border: 1px solid rgba(255, 183, 77, 0.6);
+            border: 1.5px solid #E2B86B;
         }
-        
         .smart-badge:hover, .smart-badge-saffron:hover {
             transform: scale(1.05);
-            box-shadow: 0 6px 25px rgba(255, 119, 0, 0.5);
-            border-color: #ffd54f;
+            box-shadow: 0 6px 25px rgba(110, 16, 24, 0.45);
+            border-color: #FFD426;
         }
-        
         .smart-badge::before, .smart-badge-saffron::before {
-            content: '';
+            content: &#39;&#39;;
             position: absolute;
             top: -50%;
             left: -50%;
             width: 200%;
             height: 200%;
-            background: linear-gradient(
-                45deg,
-                transparent,
-                rgba(255, 255, 255, 0.35),
-                transparent
-            );
+            background: linear-gradient(45deg, transparent, rgba(255, 212, 38, 0.25), transparent);
             transform: rotate(45deg);
             animation: shine 3.5s infinite;
         }
-        
         @keyframes gradientFlow {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
         }
-        
         @keyframes shine {
             0% { left: -50%; top: -50%; }
             100% { left: 150%; top: 150%; }
         }
-        
         .badge-text {
             display: flex;
             align-items: center;
@@ -206,141 +263,112 @@
             position: relative;
             z-index: 2;
         }
-        
         .badge-text i {
             font-size: 1.2rem;
             filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
         }
-        
-        /* टॅब स्टाईल्स - भगवा ॲक्टिव्ह टॅब */
+
+        /* टॅब स्टाईल्स - मरून व सुवर्ण ॲक्टिव्ह टॅब */
         .tab-btn {
-            color: var(--text-muted);
+            color: #5C4043;
             background: transparent;
             border-bottom: 3px solid transparent;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.25s ease;
         }
-        
         .tab-btn:hover {
-            color: #ff9933;
-            background-color: rgba(255, 119, 0, 0.08);
+            color: #6E1018;
+            background-color: rgba(110, 16, 24, 0.08);
         }
-        
         .tab-active, .tab-btn.active {
-            border-bottom: 3px solid #ff7700 !important;
-            color: #ff9933 !important;
+            border-bottom: 3px solid #FFD426 !important;
+            color: #FFFFFF !important;
             font-weight: 700 !important;
-            background-color: rgba(255, 119, 0, 0.15) !important;
-            border-radius: 0.5rem 0.5rem 0 0;
-            box-shadow: inset 0 -2px 8px rgba(255, 119, 0, 0.2);
+            background: linear-gradient(135deg, #6E1018 0%, #9E141C 100%) !important;
+            border-radius: 0.6rem;
+            box-shadow: 0 4px 12px rgba(110, 16, 24, 0.25);
         }
-        
-        .dark-mode .tab-active, .dark-mode .tab-btn.active {
-            border-bottom-color: #ff8c00 !important;
-            color: #ffb74d !important;
-            background-color: rgba(255, 140, 0, 0.18) !important;
-        }
-        
-        /* फॉर्म इनपुट्स व सिलेक्ट्स - डार्क थीम सपोर्ट */
-        input[type="text"],
-        input[type="number"],
-        input[type="email"],
-        input[type="tel"],
-        input[type="date"],
+
+        /* फॉर्म इनपुट्स व सिलेक्ट्स */
+        input[type=&#34;text&#34;],
+        input[type=&#34;number&#34;],
+        input[type=&#34;email&#34;],
+        input[type=&#34;tel&#34;],
+        input[type=&#34;date&#34;],
         select,
         textarea {
-            background-color: var(--bg-input) !important;
-            color: #ffffff !important;
-            border: 1px solid var(--border-primary) !important;
+            background-color: #FFFFFF !important;
+            color: #2D0C0F !important;
+            border: 1.5px solid #E2B86B !important;
             border-radius: 0.5rem;
             padding: 0.65rem 0.85rem;
             outline: none;
             transition: all 0.2s ease;
         }
-        
         input::placeholder, textarea::placeholder {
-            color: #71717a !important;
+            color: #8C6D6F !important;
         }
-        
         input:focus,
         select:focus,
         textarea:focus {
-            border-color: #ff7700 !important;
-            box-shadow: 0 0 0 2px rgba(255, 119, 0, 0.3) !important;
+            border-color: #6E1018 !important;
+            box-shadow: 0 0 0 3px rgba(110, 16, 24, 0.16) !important;
         }
-        
+
         /* टेबल्स */
         table {
-            border-color: var(--border-primary) !important;
+            border-color: #E2B86B !important;
         }
-        
         table th {
-            background-color: #1a1612 !important;
-            color: #ff9933 !important;
-            border-bottom: 2px solid #ea580c !important;
+            background: linear-gradient(135deg, #6E1018 0%, #8F1520 100%) !important;
+            color: #FFD426 !important;
+            border-bottom: 2px solid #E2B86B !important;
             font-weight: 700;
         }
-        
         table td {
-            border-color: #27272e !important;
-            color: #e5e7eb;
+            border-color: #E2B86B !important;
+            color: #2D0C0F !important;
         }
-        
         tr:hover td {
-            background-color: rgba(255, 119, 0, 0.05);
+            background-color: rgba(251, 240, 217, 0.7);
         }
-        
+
         /* टोस्ट ॲनिमेशन */
         .toast {
             animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.7s;
         }
-        
         @keyframes slideIn {
-            from {
-                transform: translateX(100%);
-                opacity: 0;
-            }
-            to {
-                transform: translateX(0);
-                opacity: 1;
-            }
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
         }
-        
         @keyframes fadeOut {
-            from {
-                opacity: 1;
-            }
-            to {
-                opacity: 0;
-            }
+            from { opacity: 1; }
+            to { opacity: 0; }
         }
-        
+
         /* मोडल बॅकड्रॉप */
         .modal-backdrop {
-            background-color: rgba(0, 0, 0, 0.75);
+            background-color: rgba(45, 12, 15, 0.65);
             backdrop-filter: blur(6px);
         }
-        
-        /* सानुकूल स्क्रोलबार (Custom Saffron Scrollbar) */
+
+        /* सानुकूल स्क्रोलबार */
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
         }
-        
         ::-webkit-scrollbar-track {
-            background: #0f0f12;
+            background: #FBF0D9;
         }
-        
         ::-webkit-scrollbar-thumb {
-            background: #ea580c;
+            background: #6E1018;
             border-radius: 4px;
         }
-        
         ::-webkit-scrollbar-thumb:hover {
-            background: #ff7700;
+            background: #C81018;
         }
-        
+
         /* प्रिंट स्टाईल्स */
         @media print {
             .no-print {
@@ -371,7 +399,7 @@
                 page-break-before: avoid;
             }
         }
-        
+
         /* बिल कंटेनर */
         .bill-container {
             border: var(--invoice-show-border) ? var(--invoice-border) : none;
@@ -379,65 +407,62 @@
             padding: 15px;
             background: #ffffff !important;
             color: #1f2937 !important;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            box-shadow: 0 6px 20px rgba(78, 10, 16, 0.14);
             max-width: 800px;
             margin: 0 auto;
             font-size: var(--invoice-font-size);
             page-break-inside: avoid;
             break-inside: avoid;
         }
-        
         .bill-container table td {
             color: #1f2937 !important;
         }
-        
+
         /* सिंगल पेज बिल */
         .single-page-bill {
             max-height: 90vh;
             overflow-y: auto;
             padding: 10px;
         }
-        
+
         /* क्यूआर कोड */
         .qr-preview {
             width: 80px;
             height: 80px;
             object-fit: contain;
-            border: 1px solid #ff7700;
+            border: 1.5px solid #6E1018;
             border-radius: 8px;
             cursor: pointer;
             background: #ffffff;
             padding: 2px;
         }
-        
         .qr-large {
             width: 120px;
             height: 120px;
             object-fit: contain;
         }
-        
+
         /* लोडिंग स्पिनर */
         .spinner {
-            border: 3px solid #27272e;
-            border-top: 3px solid #ff7700;
+            border: 3px solid #E2B86B;
+            border-top: 3px solid #6E1018;
             border-radius: 50%;
             width: 40px;
             height: 40px;
             animation: spin 1s linear infinite;
         }
-        
         @keyframes spin {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
-        
+
         /* ऑटो-फिल हायलाईट */
         .auto-fill-highlight {
-            background-color: rgba(255, 119, 0, 0.15) !important;
+            background-color: rgba(226, 184, 107, 0.25) !important;
             transition: background-color 0.3s;
         }
-        
-        /* प्रिंट लेआउट स्टाईल्स (प्रिंटसाठी पांढरी पार्श्वभूमी व भगवे हायलाइट्स) */
+
+        /* प्रिंट लेआउट स्टाईल्स */
         .print-layout {
             max-width: 800px;
             margin: 0 auto;
@@ -447,22 +472,19 @@
             border-radius: 16px;
             page-break-inside: avoid;
         }
-        
         .print-header {
             text-align: center;
             margin-bottom: 15px;
             border-bottom: 2px dashed var(--invoice-primary);
             padding-bottom: 10px;
         }
-        
         .print-header h1 {
             color: var(--invoice-primary);
             font-size: 24px;
             font-weight: 800;
             margin-bottom: 5px;
-            font-family: 'Khand', 'Noto Sans Devanagari', sans-serif;
+            font-family: &#39;Khand&#39;, &#39;Noto Sans Devanagari&#39;, sans-serif;
         }
-        
         .print-details {
             background: var(--invoice-header-bg);
             padding: 10px;
@@ -470,14 +492,12 @@
             margin-bottom: 15px;
             color: #111827 !important;
         }
-        
         .print-table {
             width: 100%;
             border-collapse: collapse;
             margin: 15px 0;
             page-break-inside: avoid;
         }
-        
         .print-table th {
             background: var(--invoice-primary) !important;
             color: white !important;
@@ -485,18 +505,15 @@
             font-weight: 700;
             font-size: 13px;
         }
-        
         .print-table td {
             padding: 6px 8px;
             border: 1px solid #e2e8f0 !important;
             font-size: 12px;
             color: #1f2937 !important;
         }
-        
         .print-table tr:nth-child(even) {
             background: #fffaf0;
         }
-        
         .print-total {
             text-align: right;
             font-size: 16px;
@@ -506,7 +523,6 @@
             padding-top: 10px;
             border-top: 2px dashed var(--invoice-primary);
         }
-        
         .print-footer {
             display: flex;
             justify-content: space-between;
@@ -517,18 +533,15 @@
             font-size: 10px;
             color: #64748b;
         }
-        
         .qr-section {
             display: flex;
             align-items: center;
             gap: 10px;
         }
-        
         .qr-text {
             font-size: 9px;
             line-height: 1.2;
         }
-        
         .action-buttons {
             display: flex;
             gap: 8px;
@@ -536,7 +549,6 @@
             margin-top: 15px;
             flex-wrap: wrap;
         }
-        
         .action-btn {
             padding: 8px 16px;
             border-radius: 6px;
@@ -544,24 +556,22 @@
             cursor: pointer;
             transition: all 0.3s;
             border: none;
-            color: white;
+            color: white !important;
             font-size: 13px;
             display: inline-flex;
             align-items: center;
             gap: 6px;
         }
-        
         .action-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.25);
         }
-        
-        .btn-print { background: linear-gradient(135deg, #ff8c00 0%, #ea580c 100%); }
+        .btn-print { background: linear-gradient(135deg, #6E1018 0%, #C81018 100%); }
         .btn-pdf { background: #dc2626; }
         .btn-whatsapp { background: #16a34a; }
         .btn-copy { background: #4b5563; }
         .btn-new { background: #059669; }
-        
+
         /* कलर पिकर स्टाईल्स */
         .color-option {
             width: 40px;
@@ -571,49 +581,636 @@
             border: 2px solid transparent;
             transition: all 0.3s;
         }
-        
         .color-option:hover {
             transform: scale(1.1);
         }
-        
         .color-option.selected {
-            border-color: #ffffff;
+            border-color: #6E1018;
             transform: scale(1.15);
-            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            box-shadow: 0 0 10px rgba(110, 16, 24, 0.35);
         }
-        
+
         /* टेम्पलेट प्रिव्ह्यू */
         .template-preview {
-            border: 2px solid var(--border-primary);
-            background: var(--bg-primary);
+            border: 2px solid #E2B86B;
+            background: #FFFDF7;
             border-radius: 8px;
             padding: 12px;
             margin-bottom: 10px;
             cursor: pointer;
             transition: all 0.3s;
         }
-        
         .template-preview:hover {
-            border-color: #ff7700;
+            border-color: #6E1018;
             transform: translateY(-2px);
         }
-        
         .template-preview.selected {
-            border-color: #ff7700;
-            background: rgba(255, 119, 0, 0.12);
+            border-color: #6E1018;
+            background: rgba(251, 240, 217, 0.85);
         }
 
-        /* भगवा बटन युटिलिटी */
+        /* वारली ॲक्शन बटन युटिलिटी */
         .btn-saffron-action {
-            background: linear-gradient(135deg, #ff8c00 0%, #ea580c 100%) !important;
+            background: linear-gradient(135deg, #6E1018 0%, #C81018 100%) !important;
             color: #ffffff !important;
             font-weight: 700;
-            box-shadow: 0 4px 14px rgba(234, 88, 12, 0.35);
+            border: 1px solid #E2B86B !important;
+            box-shadow: 0 4px 14px rgba(110, 16, 24, 0.28);
             transition: all 0.25s ease;
         }
         .btn-saffron-action:hover {
-            background: linear-gradient(135deg, #ffa726 0%, #f57c00 100%) !important;
-            box-shadow: 0 6px 20px rgba(234, 88, 12, 0.5);
+            background: linear-gradient(135deg, #8F1520 0%, #D91B24 100%) !important;
+            box-shadow: 0 6px 20px rgba(110, 16, 24, 0.4);
+            transform: translateY(-2px);
+        }
+    ">
+        /* ==========================================================
+           CSC Billing Software - SUYOMS Warli Poster Theme
+           मराठी आवृत्ती - क्रीम, मरून व सुवर्ण रंगसंगती
+           ========================================================== */
+        :root {
+            --bg-primary: #FFFDF7;
+            --bg-secondary: #FBF0D9;
+            --bg-tertiary: #F5E6C8;
+            --bg-card: #FFFDF7;
+            --bg-input: #FFFFFF;
+
+            --border-primary: #E2B86B;
+            --border-saffron: #6E1018;
+            --border-saffron-light: rgba(110, 16, 24, 0.35);
+
+            --text-primary: #2D0C0F;
+            --text-secondary: #6E1018;
+            --text-muted: #5C4043;
+
+            --accent-primary: #C81018;
+            --accent-secondary: #6E1018;
+            --accent-gold: #FFD426;
+            --accent-glow: rgba(110, 16, 24, 0.2);
+
+            --btn-gradient: linear-gradient(135deg, #6E1018 0%, #C81018 100%);
+            --btn-hover: linear-gradient(135deg, #8F1520 0%, #D91B24 100%);
+            --btn-success-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            --btn-danger-gradient: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+
+            --invoice-primary: #6E1018;
+            --invoice-secondary: #C81018;
+            --invoice-border: 2px solid #6E1018;
+            --invoice-border-radius: 12px;
+            --invoice-header-bg: #FBF0D9;
+            --invoice-font-size: 14px;
+            --invoice-show-border: true;
+        }
+
+        .dark-mode {
+            --bg-primary: #FFFDF7;
+            --bg-secondary: #FBF0D9;
+            --bg-tertiary: #F5E6C8;
+            --bg-card: #FFFDF7;
+            --bg-input: #FFFFFF;
+            --border-primary: #E2B86B;
+            --text-primary: #2D0C0F;
+            --text-secondary: #6E1018;
+            --accent-primary: #C81018;
+            --accent-secondary: #6E1018;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Khand', 'Noto Sans Devanagari', sans-serif;
+        }
+
+        body, input, button, select, textarea, table, h1, h2, h3, h4, h5, h6, p, span, div, a, label {
+            font-family: 'Khand', 'Noto Sans Devanagari', sans-serif !important;
+            letter-spacing: 0.02em;
+        }
+
+        body {
+            background-color: #FBF0D9 !important;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 6 L58 32 L32 58 L6 32 Z' fill='none' stroke='%236E1018' stroke-width='1.1' stroke-opacity='0.06'/%3E%3Ccircle cx='32' cy='32' r='2.5' fill='%23C81018' fill-opacity='0.06'/%3E%3C/svg%3E") !important;
+            color: var(--text-primary) !important;
+            letter-spacing: 0.01em;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* वारली पोस्टर हेडर */
+        .bg-gradient-to-r.from-zinc-950 {
+            background: linear-gradient(135deg, #4E0A10 0%, #6E1018 55%, #8F1520 100%) !important;
+            border: 2px solid #E2B86B !important;
+            box-shadow: 0 14px 32px rgba(78, 10, 16, 0.25) !important;
+        }
+        .bg-gradient-to-r.from-zinc-950::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background-color: #4E0A10;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='10' viewBox='0 0 22 10'%3E%3Cpolygon points='11,1 21,9 1,9' fill='%23FFD426'/%3E%3Ccircle cx='11' cy='6.5' r='1.2' fill='%234E0A10'/%3E%3C/svg%3E");
+            background-repeat: repeat-x;
+            border-bottom: 1.5px solid #E2B86B;
+        }
+        .bg-gradient-to-r.from-zinc-950 .text-orange-500,
+        .bg-gradient-to-r.from-zinc-950 .text-orange-400 {
+            color: #FFD426 !important;
+        }
+        .bg-gradient-to-r.from-zinc-950 .text-gray-300 {
+            color: #FBF0D9 !important;
+        }
+
+        /* कार्ड डिझाइन - हस्तिदंती व सोनेरी बॉर्डर */
+        .card {
+            background-color: #FFFDF7 !important;
+            border: 2px solid #E2B86B !important;
+            border-radius: 1rem;
+            box-shadow: 0 10px 26px rgba(78, 10, 16, 0.08) !important;
+            color: #2D0C0F !important;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 14px 34px rgba(78, 10, 16, 0.14) !important;
+            border-color: #6E1018 !important;
+            transform: translateY(-2px);
+        }
+
+        /* डार्क टेलविंड क्लासेसचे वारली थीम ओव्हरराइड्स */
+        .card .text-white,
+        .tab-content .text-white,
+        .modal-backdrop .text-white {
+            color: #2D0C0F !important;
+        }
+        .card button.bg-orange-600,
+        .card button.bg-orange-500,
+        .card button.bg-green-600,
+        .card button.bg-red-600,
+        .card button.bg-blue-600,
+        .card button.bg-amber-600,
+        .card .gradient-primary,
+        .card .gradient-saffron,
+        .card .gradient-success,
+        .card .gradient-danger,
+        .card .btn-saffron-action,
+        .modal-backdrop button.bg-orange-600,
+        .modal-backdrop button.bg-green-600,
+        .modal-backdrop button.bg-red-600,
+        .modal-backdrop button.bg-blue-600,
+        .modal-backdrop .btn-saffron-action {
+            color: #FFFFFF !important;
+        }
+        .card .text-gray-300,
+        .card .text-gray-400,
+        .card .text-gray-500,
+        .tab-content .text-gray-300,
+        .tab-content .text-gray-400 {
+            color: #5C4043 !important;
+        }
+        .card .text-orange-400,
+        .card .text-orange-500,
+        .tab-content .text-orange-400,
+        .tab-content .text-orange-500 {
+            color: #6E1018 !important;
+        }
+        .card .bg-zinc-900\/60,
+        .card .bg-zinc-900,
+        .card .bg-zinc-950,
+        .card .bg-zinc-800,
+        .tab-content .bg-zinc-900\/60,
+        .tab-content .bg-zinc-900,
+        .tab-content .bg-zinc-950,
+        .tab-content .bg-zinc-800 {
+            background-color: #FBF0D9 !important;
+            border-color: #E2B86B !important;
+        }
+        .border-zinc-800, .border-zinc-700 {
+            border-color: #E2B86B !important;
+        }
+
+        /* ग्रेडियंट्स */
+        .gradient-primary, .gradient-saffron {
+            background: linear-gradient(135deg, #6E1018 0%, #C81018 100%) !important;
+            color: #FFFFFF !important;
+        }
+        .gradient-success {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+            color: #FFFFFF !important;
+        }
+        .gradient-warning {
+            background: linear-gradient(135deg, #d97706 0%, #b45309 100%) !important;
+            color: #FFFFFF !important;
+        }
+        .gradient-danger {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
+            color: #FFFFFF !important;
+        }
+
+        /* आकर्षक वारली बॅज */
+        .smart-badge, .smart-badge-saffron {
+            background: linear-gradient(135deg, #6E1018, #C81018, #6E1018);
+            background-size: 300% 300%;
+            animation: gradientFlow 5s ease infinite;
+            padding: 8px 18px;
+            border-radius: 30px;
+            color: #FFD426;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 18px rgba(110, 16, 24, 0.3);
+            position: relative;
+            overflow: hidden;
+            border: 1.5px solid #E2B86B;
+        }
+        .smart-badge:hover, .smart-badge-saffron:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 25px rgba(110, 16, 24, 0.45);
+            border-color: #FFD426;
+        }
+        .smart-badge::before, .smart-badge-saffron::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 212, 38, 0.25), transparent);
+            transform: rotate(45deg);
+            animation: shine 3.5s infinite;
+        }
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes shine {
+            0% { left: -50%; top: -50%; }
+            100% { left: 150%; top: 150%; }
+        }
+        .badge-text {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            z-index: 2;
+        }
+        .badge-text i {
+            font-size: 1.2rem;
+            filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
+        }
+
+        /* टॅब स्टाईल्स - मरून व सुवर्ण ॲक्टिव्ह टॅब */
+        .tab-btn {
+            color: #5C4043;
+            background: transparent;
+            border-bottom: 3px solid transparent;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .tab-btn:hover {
+            color: #6E1018;
+            background-color: rgba(110, 16, 24, 0.08);
+        }
+        .tab-active, .tab-btn.active {
+            border-bottom: 3px solid #FFD426 !important;
+            color: #FFFFFF !important;
+            font-weight: 700 !important;
+            background: linear-gradient(135deg, #6E1018 0%, #9E141C 100%) !important;
+            border-radius: 0.6rem;
+            box-shadow: 0 4px 12px rgba(110, 16, 24, 0.25);
+        }
+
+        /* फॉर्म इनपुट्स व सिलेक्ट्स */
+        input[type="text"],
+        input[type="number"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        select,
+        textarea {
+            background-color: #FFFFFF !important;
+            color: #2D0C0F !important;
+            border: 1.5px solid #E2B86B !important;
+            border-radius: 0.5rem;
+            padding: 0.65rem 0.85rem;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+        input::placeholder, textarea::placeholder {
+            color: #8C6D6F !important;
+        }
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #6E1018 !important;
+            box-shadow: 0 0 0 3px rgba(110, 16, 24, 0.16) !important;
+        }
+
+        /* टेबल्स */
+        table {
+            border-color: #E2B86B !important;
+        }
+        table th {
+            background: linear-gradient(135deg, #6E1018 0%, #8F1520 100%) !important;
+            color: #FFD426 !important;
+            border-bottom: 2px solid #E2B86B !important;
+            font-weight: 700;
+        }
+        table td {
+            border-color: #E2B86B !important;
+            color: #2D0C0F !important;
+        }
+        tr:hover td {
+            background-color: rgba(251, 240, 217, 0.7);
+        }
+
+        /* टोस्ट ॲनिमेशन */
+        .toast {
+            animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.7s;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+
+        /* मोडल बॅकड्रॉप */
+        .modal-backdrop {
+            background-color: rgba(45, 12, 15, 0.65);
+            backdrop-filter: blur(6px);
+        }
+
+        /* सानुकूल स्क्रोलबार */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FBF0D9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #6E1018;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C81018;
+        }
+
+        /* प्रिंट स्टाईल्स */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            .print-area {
+                background: white !important;
+                color: black !important;
+                padding: 10px;
+                max-height: 884px;
+                overflow: hidden;
+            }
+            body * {
+                visibility: hidden;
+            }
+            .bill-print-container, .bill-print-container * {
+                visibility: visible;
+            }
+            .bill-print-container {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white !important;
+                color: black !important;
+                page-break-inside: avoid;
+                page-break-after: avoid;
+                page-break-before: avoid;
+            }
+        }
+
+        /* बिल कंटेनर */
+        .bill-container {
+            border: var(--invoice-show-border) ? var(--invoice-border) : none;
+            border-radius: var(--invoice-border-radius);
+            padding: 15px;
+            background: #ffffff !important;
+            color: #1f2937 !important;
+            box-shadow: 0 6px 20px rgba(78, 10, 16, 0.14);
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: var(--invoice-font-size);
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+        .bill-container table td {
+            color: #1f2937 !important;
+        }
+
+        /* सिंगल पेज बिल */
+        .single-page-bill {
+            max-height: 795px;
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        /* क्यूआर कोड */
+        .qr-preview {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            border: 1.5px solid #6E1018;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #ffffff;
+            padding: 2px;
+        }
+        .qr-large {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+        }
+
+        /* लोडिंग स्पिनर */
+        .spinner {
+            border: 3px solid #E2B86B;
+            border-top: 3px solid #6E1018;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ऑटो-फिल हायलाईट */
+        .auto-fill-highlight {
+            background-color: rgba(226, 184, 107, 0.25) !important;
+            transition: background-color 0.3s;
+        }
+
+        /* प्रिंट लेआउट स्टाईल्स */
+        .print-layout {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff !important;
+            color: #111827 !important;
+            padding: 20px;
+            border-radius: 16px;
+            page-break-inside: avoid;
+        }
+        .print-header {
+            text-align: center;
+            margin-bottom: 15px;
+            border-bottom: 2px dashed var(--invoice-primary);
+            padding-bottom: 10px;
+        }
+        .print-header h1 {
+            color: var(--invoice-primary);
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 5px;
+            font-family: 'Khand', 'Noto Sans Devanagari', sans-serif;
+        }
+        .print-details {
+            background: var(--invoice-header-bg);
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            color: #111827 !important;
+        }
+        .print-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            page-break-inside: avoid;
+        }
+        .print-table th {
+            background: var(--invoice-primary) !important;
+            color: white !important;
+            padding: 8px;
+            font-weight: 700;
+            font-size: 13px;
+        }
+        .print-table td {
+            padding: 6px 8px;
+            border: 1px solid #e2e8f0 !important;
+            font-size: 12px;
+            color: #1f2937 !important;
+        }
+        .print-table tr:nth-child(even) {
+            background: #fffaf0;
+        }
+        .print-total {
+            text-align: right;
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--invoice-primary);
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 2px dashed var(--invoice-primary);
+        }
+        .print-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px solid #e2e8f0;
+            font-size: 10px;
+            color: #64748b;
+        }
+        .qr-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .qr-text {
+            font-size: 9px;
+            line-height: 1.2;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        .action-btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            color: white !important;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+        }
+        .btn-print { background: linear-gradient(135deg, #6E1018 0%, #C81018 100%); }
+        .btn-pdf { background: #dc2626; }
+        .btn-whatsapp { background: #16a34a; }
+        .btn-copy { background: #4b5563; }
+        .btn-new { background: #059669; }
+
+        /* कलर पिकर स्टाईल्स */
+        .color-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        .color-option:hover {
+            transform: scale(1.1);
+        }
+        .color-option.selected {
+            border-color: #6E1018;
+            transform: scale(1.15);
+            box-shadow: 0 0 10px rgba(110, 16, 24, 0.35);
+        }
+
+        /* टेम्पलेट प्रिव्ह्यू */
+        .template-preview {
+            border: 2px solid #E2B86B;
+            background: #FFFDF7;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .template-preview:hover {
+            border-color: #6E1018;
+            transform: translateY(-2px);
+        }
+        .template-preview.selected {
+            border-color: #6E1018;
+            background: rgba(251, 240, 217, 0.85);
+        }
+
+        /* वारली ॲक्शन बटन युटिलिटी */
+        .btn-saffron-action {
+            background: linear-gradient(135deg, #6E1018 0%, #C81018 100%) !important;
+            color: #ffffff !important;
+            font-weight: 700;
+            border: 1px solid #E2B86B !important;
+            box-shadow: 0 4px 14px rgba(110, 16, 24, 0.28);
+            transition: all 0.25s ease;
+        }
+        .btn-saffron-action:hover {
+            background: linear-gradient(135deg, #8F1520 0%, #D91B24 100%) !important;
+            box-shadow: 0 6px 20px rgba(110, 16, 24, 0.4);
             transform: translateY(-2px);
         }
     </style>
@@ -640,7 +1237,7 @@
 
     
 </head>
-<body class="min-h-screen antialiased">
+<body class="min-h-[884px] antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
     
     <!-- Main Container -->
     <div class="container mx-auto px-4 py-4 max-w-7xl">
@@ -768,15 +1365,15 @@
                                 <i class="fas fa-plus-circle text-3xl text-orange-500 mb-2 group-hover:scale-110 transition"></i>
                                 <p class="text-sm font-bold text-white">नवीन बिल</p>
                             </button>
-                            <button onclick="switchTab('customers')" class="p-4 border-2 border-green-500/40 rounded-xl text-center hover:bg-green-500/10 bg-zinc-900/60 transition group">
+                            <button onclick="switchTab(&#39;customers&#39;)" class="p-4 border-2 border-green-500/40 rounded-xl text-center hover:bg-green-500/10 bg-zinc-900/60 transition group">
                                 <i class="fas fa-user-plus text-3xl text-green-400 mb-2 group-hover:scale-110 transition"></i>
                                 <p class="text-sm font-bold text-white">ग्राहक जोडा</p>
                             </button>
-                            <button onclick="switchTab('services')" class="p-4 border-2 border-amber-500/40 rounded-xl text-center hover:bg-amber-500/10 bg-zinc-900/60 transition group">
+                            <button onclick="switchTab(&#39;services&#39;)" class="p-4 border-2 border-amber-500/40 rounded-xl text-center hover:bg-amber-500/10 bg-zinc-900/60 transition group">
                                 <i class="fas fa-cog text-3xl text-amber-400 mb-2 group-hover:scale-110 transition"></i>
                                 <p class="text-sm font-bold text-white">सेवा व्यवस्थापन</p>
                             </button>
-                            <button onclick="switchTab('settings')" class="p-4 border-2 border-orange-500/40 rounded-xl text-center hover:bg-orange-500/10 bg-zinc-900/60 transition group">
+                            <button onclick="switchTab(&#39;settings&#39;)" class="p-4 border-2 border-orange-500/40 rounded-xl text-center hover:bg-orange-500/10 bg-zinc-900/60 transition group">
                                 <i class="fas fa-palette text-3xl text-orange-400 mb-2 group-hover:scale-110 transition"></i>
                                 <p class="text-sm font-bold text-white">पावती सेटिंग्ज</p>
                             </button>
@@ -845,7 +1442,7 @@
                                     <i class="fas fa-upload text-4xl"></i>
                                 </div>
                             </div>
-                            <button onclick="document.getElementById('logoInput').click()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition text-sm">
+                            <button onclick="document.getElementById(&#39;logoInput&#39;).click()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition text-sm">
                                 <i class="fas fa-cloud-upload-alt mr-2"></i>Upload Logo
                             </button>
                             <input type="file" id="logoInput" accept="image/*" class="hidden" onchange="handleLogoUpload(event)">
@@ -905,7 +1502,7 @@
                                     <i class="fas fa-qrcode text-4xl"></i>
                                 </div>
                             </div>
-                            <button onclick="document.getElementById('qrInput').click()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition text-sm">
+                            <button onclick="document.getElementById(&#39;qrInput&#39;).click()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition text-sm">
                                 <i class="fas fa-cloud-upload-alt mr-2"></i>Upload QR Code
                             </button>
                             <input type="file" id="qrInput" accept="image/*" class="hidden" onchange="handleQRUpload(event)">
@@ -940,11 +1537,11 @@
                 
                 <!-- Category Filter -->
                 <div class="mb-4 flex gap-2 overflow-x-auto pb-2">
-                    <button onclick="filterServicesByCategory('all')" class="category-filter active px-4 py-2 rounded-lg text-sm font-bold transition bg-orange-600 text-white shadow-md border border-orange-500">सर्व सेवा</button>
-                    <button onclick="filterServicesByCategory('Government')" class="category-filter px-4 py-2 border border-zinc-700 bg-zinc-800 text-gray-200 rounded-lg text-sm font-bold hover:border-orange-500 hover:text-orange-400 hover:bg-zinc-700 transition">शासकीय सेवा</button>
-                    <button onclick="filterServicesByCategory('Banking')" class="category-filter px-4 py-2 border border-zinc-700 bg-zinc-800 text-gray-200 rounded-lg text-sm font-bold hover:border-orange-500 hover:text-orange-400 hover:bg-zinc-700 transition">बँकिंग व डीबीटी</button>
-                    <button onclick="filterServicesByCategory('Insurance')" class="category-filter px-4 py-2 border border-zinc-700 bg-zinc-800 text-gray-200 rounded-lg text-sm font-bold hover:border-orange-500 hover:text-orange-400 hover:bg-zinc-700 transition">विमा सेवा</button>
-                    <button onclick="filterServicesByCategory('Recharge')" class="category-filter px-4 py-2 border border-zinc-700 bg-zinc-800 text-gray-200 rounded-lg text-sm font-bold hover:border-orange-500 hover:text-orange-400 hover:bg-zinc-700 transition">बिल व रिचार्ज</button>
+                    <button onclick="filterServicesByCategory(&#39;all&#39;)" class="category-filter active px-4 py-2 rounded-lg text-sm font-bold transition bg-orange-600 text-white shadow-md border border-orange-500">सर्व सेवा</button>
+                    <button onclick="filterServicesByCategory(&#39;Government&#39;)" class="category-filter px-4 py-2 border border-zinc-700 bg-zinc-800 text-gray-200 rounded-lg text-sm font-bold hover:border-orange-500 hover:text-orange-400 hover:bg-zinc-700 transition">शासकीय सेवा</button>
+                    <button onclick="filterServicesByCategory(&#39;Banking&#39;)" class="category-filter px-4 py-2 border border-zinc-700 bg-zinc-800 text-gray-200 rounded-lg text-sm font-bold hover:border-orange-500 hover:text-orange-400 hover:bg-zinc-700 transition">बँकिंग व डीबीटी</button>
+                    <button onclick="filterServicesByCategory(&#39;Insurance&#39;)" class="category-filter px-4 py-2 border border-zinc-700 bg-zinc-800 text-gray-200 rounded-lg text-sm font-bold hover:border-orange-500 hover:text-orange-400 hover:bg-zinc-700 transition">विमा सेवा</button>
+                    <button onclick="filterServicesByCategory(&#39;Recharge&#39;)" class="category-filter px-4 py-2 border border-zinc-700 bg-zinc-800 text-gray-200 rounded-lg text-sm font-bold hover:border-orange-500 hover:text-orange-400 hover:bg-zinc-700 transition">बिल व रिचार्ज</button>
                 </div>
                 
                 <!-- Search -->
@@ -1009,7 +1606,7 @@
                         
                         <div class="space-y-4">
                             <select id="billServiceSelect" class="w-full p-3 border rounded-lg">
-                                <option value="">Select Service</option>
+                                <option value>Select Service</option>
                             </select>
                             
                             <div class="grid grid-cols-2 gap-3">
@@ -1167,12 +1764,12 @@
                         <div class="mb-6">
                             <label class="block text-sm font-medium text-gray-300 mb-2">मुख्य रंग निवडा</label>
                             <div class="flex gap-3 flex-wrap">
-                                <div class="color-option selected" style="background: #ea580c;" onclick="setInvoiceColor('#ea580c', 'primary')" data-color="#ea580c" title="भगवा (Saffron)"></div>
-                                <div class="color-option" style="background: #d97706;" onclick="setInvoiceColor('#d97706', 'primary')" data-color="#d97706" title="सोनेरी केसरी (Amber)"></div>
-                                <div class="color-option" style="background: #dc2626;" onclick="setInvoiceColor('#dc2626', 'primary')" data-color="#dc2626" title="गडद लाल (Red)"></div>
-                                <div class="color-option" style="background: #059669;" onclick="setInvoiceColor('#059669', 'primary')" data-color="#059669" title="हिरवा (Green)"></div>
-                                <div class="color-option" style="background: #2563eb;" onclick="setInvoiceColor('#2563eb', 'primary')" data-color="#2563eb" title="निळा (Blue)"></div>
-                                <div class="color-option" style="background: #18181b;" onclick="setInvoiceColor('#18181b', 'primary')" data-color="#18181b" title="काळा (Charcoal Black)"></div>
+                                <div class="color-option selected" style="background: #ea580c;" onclick="setInvoiceColor(&#39;#ea580c&#39;, &#39;primary&#39;)" data-color="#ea580c" title="भगवा (Saffron)"></div>
+                                <div class="color-option" style="background: #d97706;" onclick="setInvoiceColor(&#39;#d97706&#39;, &#39;primary&#39;)" data-color="#d97706" title="सोनेरी केसरी (Amber)"></div>
+                                <div class="color-option" style="background: #dc2626;" onclick="setInvoiceColor(&#39;#dc2626&#39;, &#39;primary&#39;)" data-color="#dc2626" title="गडद लाल (Red)"></div>
+                                <div class="color-option" style="background: #059669;" onclick="setInvoiceColor(&#39;#059669&#39;, &#39;primary&#39;)" data-color="#059669" title="हिरवा (Green)"></div>
+                                <div class="color-option" style="background: #2563eb;" onclick="setInvoiceColor(&#39;#2563eb&#39;, &#39;primary&#39;)" data-color="#2563eb" title="निळा (Blue)"></div>
+                                <div class="color-option" style="background: #18181b;" onclick="setInvoiceColor(&#39;#18181b&#39;, &#39;primary&#39;)" data-color="#18181b" title="काळा (Charcoal Black)"></div>
                             </div>
                         </div>
                         
@@ -1301,8 +1898,8 @@
                             <p><strong>Customer:</strong> Sample Customer</p>
                         </div>
                         <table class="print-table">
-                            <tr><td colspan="4" class="text-center">Preview with your settings</td></tr>
-                        </table>
+                            <tbody><tr><td colspan="4" class="text-center">Preview with your settings</td></tr>
+                        </tbody></table>
                     </div>
                 </div>
             </div>
@@ -3136,5 +3733,6 @@
             }, 3000);
         }
     </script>
-</body>
-</html>
+
+
+</body></html>
