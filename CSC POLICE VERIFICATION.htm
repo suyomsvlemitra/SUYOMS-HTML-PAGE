@@ -435,22 +435,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
               <div id="dynamic-space-holder" style="height: 0px;"></div>
 
-              <div class="text-center leading-snug mb-4">
-                <h2 class="text-[20px] font-bold mb-1">प्रतिज्ञापत्र</h2>
-                <p class="text-[15px]"><span id="view-place-top">पाचोरा</span></p>
-                <p class="text-[15px] mb-2">तारीख: <span id="view-date"></span></p>
-                <p class="text-[17px] font-bold">मे.कार्यकारी दंडाधिकारी सो. <span id="view-place-officer">पाचोरा</span></p>
-                <p class="text-[17px] font-bold">यांच्या सेवेशी</p>
+              <div class="leading-snug mb-4">
+                <h2 class="text-center text-[20px] font-bold underline underline-offset-4 mb-3">प्रतिज्ञापत्र</h2>
+                <div class="text-right text-[15px] mb-3 pr-2">
+                  <p><span id="view-place-top">पाचोरा</span></p>
+                  <p>तारीख: <span id="view-date"></span></p>
+                </div>
+                <div class="text-center">
+                  <p class="text-[17px] font-bold">मे.कार्यकारी दंडाधिकारी सो. <span id="view-place-officer">पाचोरा</span></p>
+                  <p class="text-[17px] font-bold">यांच्या सेवेशी</p>
+                </div>
               </div>
 
-              <div class="space-y-1.5 mb-5 text-[14px]">
-                <div class="flex items-baseline justify-between gap-4">
-                  <span id="view-applicant-line" class="flex-1 tracking-tight">------------------------------------------------------------------</span>
-                  <span class="shrink-0 w-16 text-left">लिहुन</span>
+              <div class="flex items-center gap-3 mb-5 text-[14px]">
+                <div class="flex-1 space-y-2">
+                  <div id="view-applicant-line" class="tracking-tight">------------------------------------------------------------------</div>
+                  <div id="view-address-line" class="tracking-tight">------------------------------------------------------------------</div>
                 </div>
-                <div class="flex items-baseline justify-between gap-4">
-                  <span id="view-address-line" class="flex-1 tracking-tight">------------------------------------------------------------------</span>
-                  <span class="shrink-0 w-16 text-left">देणार</span>
+                <div class="shrink-0 flex items-center gap-3 pr-8">
+                  <svg width="16" height="52" viewBox="0 0 16 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M2 2 C8 2 8 10 8 16 L8 21 C8 25 12 26 14 26 C12 26 8 27 8 31 L8 36 C8 42 8 50 2 50" stroke="#000000" stroke-width="1.2" stroke-linecap="round"></path>
+                  </svg>
+                  <div class="space-y-2 text-left">
+                    <div>लिहुन</div>
+                    <div>देणार</div>
+                  </div>
                 </div>
               </div>
 
@@ -873,9 +882,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">\n' +
 '  <w:body>\n' +
 blankSpaceXml +
-'    <w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="40"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:b/><w:sz w:val="36"/><w:szCs w:val="36"/></w:rPr><w:t>प्रतिज्ञापत्र</w:t></w:r></w:p>\n' +
-`    <w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="40"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:sz w:val="28"/><w:szCs w:val="28"/></w:rPr><w:t>${escXml(data.place)}</w:t></w:r></w:p>\n` +
-`    <w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="80"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:sz w:val="28"/><w:szCs w:val="28"/></w:rPr><w:t>तारीख: ${escXml(data.date)}</w:t></w:r></w:p>\n` +
+'    <w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="40"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:b/><w:u w:val="single"/><w:sz w:val="36"/><w:szCs w:val="36"/></w:rPr><w:t>प्रतिज्ञापत्र</w:t></w:r></w:p>\n' +
+`    <w:p><w:pPr><w:jc w:val="right"/><w:spacing w:after="40"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:sz w:val="28"/><w:szCs w:val="28"/></w:rPr><w:t>${escXml(data.place)}</w:t></w:r></w:p>\n` +
+`    <w:p><w:pPr><w:jc w:val="right"/><w:spacing w:after="80"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:sz w:val="28"/><w:szCs w:val="28"/></w:rPr><w:t>तारीख: ${escXml(data.date)}</w:t></w:r></w:p>\n` +
 `    <w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="40"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:b/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t>मे.कार्यकारी दंडाधिकारी सो. ${escXml(data.place)}</w:t></w:r></w:p>\n` +
 '    <w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="160"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:b/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t>यांच्या सेवेशी</w:t></w:r></w:p>\n' +
 `    <w:p><w:pPr><w:spacing w:after="60"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:sz w:val="26"/><w:szCs w:val="26"/></w:rPr><w:t xml:space="preserve">${escXml(data.applicant)}          लिहुन</w:t></w:r></w:p>\n` +
