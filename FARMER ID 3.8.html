@@ -1,11 +1,4 @@
-
-
-
-
-
-<!DOCTYPE html>
-<html lang="mr">
-<head>
+<!DOCTYPE html><html lang="mr"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AgriStack Premium Farmer Smart Card Generator HD</title>
@@ -20,8 +13,83 @@
         
         body, button, input, select, textarea { 
             font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif !important; 
-            background-color: #f5f3ff; 
-            color: #1e1b4b; 
+        }
+
+        body {
+            background-color: #FFFDF7;
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%236E1018' stroke-width='1' opacity='0.045'%3E%3Cpolygon points='70,18 96,44 70,70 44,44'/%3E%3Cpolygon points='70,28 86,44 70,60 54,44'/%3E%3Ccircle cx='70' cy='44' r='3' fill='%236E1018'/%3E%3Ccircle cx='22' cy='105' r='2.2' fill='%23C81018'/%3E%3Cpath d='M14,118 L22,108 L30,118 M110,118 L118,108 L126,118'/%3E%3C/g%3E%3C/svg%3E"),
+                linear-gradient(180deg, #FFFDF7 0%, #FBF0D9 60%, #F7E5C0 100%);
+            background-repeat: repeat, no-repeat;
+            background-size: 140px 140px, 100% 100%;
+            color: #3B160E;
+        }
+
+        .suy-header-bar {
+            background: linear-gradient(135deg, #6E1018 0%, #8A151E 55%, #4E0A10 100%);
+            border-bottom: 3px solid #FFD426;
+            box-shadow: 0 8px 24px rgba(78, 10, 16, 0.22);
+            position: relative;
+        }
+
+        .suy-header-bar::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 7px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='10' viewBox='0 0 28 10'%3E%3Cpolygon points='0,10 7,1 14,10' fill='%23FFD426' fill-opacity='0.85'/%3E%3Ccircle cx='21' cy='5.5' r='1.8' fill='%23FFFDF7' fill-opacity='0.85'/%3E%3C/svg%3E");
+            background-repeat: repeat-x;
+            pointer-events: none;
+        }
+
+        .suy-panel {
+            background-color: rgba(255, 253, 247, 0.96);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8'%3E%3Cpolygon points='0,8 6,1 12,8' fill='%236E1018' fill-opacity='0.18'/%3E%3Ccircle cx='18' cy='4.5' r='1.3' fill='%23C81018' fill-opacity='0.18'/%3E%3C/svg%3E");
+            background-position: top left;
+            background-repeat: repeat-x;
+            border: 1.5px solid #E8C68E;
+            box-shadow: 0 10px 28px rgba(110, 16, 24, 0.10);
+        }
+
+        .suy-btn-primary {
+            background: linear-gradient(135deg, #C81018 0%, #6E1018 100%);
+            color: #FFFFFF;
+            border: 1px solid #FFD426;
+            box-shadow: 0 4px 12px rgba(110, 16, 24, 0.22);
+            transition: all 0.22s ease;
+        }
+
+        .suy-btn-primary:hover {
+            background: linear-gradient(135deg, #14532D 0%, #166534 100%);
+            color: #FFD426;
+        }
+
+        .suy-btn-maroon {
+            background: linear-gradient(135deg, #6E1018 0%, #4E0A10 100%);
+            color: #FFFFFF;
+            border: 1px solid #E8C68E;
+            box-shadow: 0 4px 12px rgba(78, 10, 16, 0.20);
+            transition: all 0.22s ease;
+        }
+
+        .suy-btn-maroon:hover {
+            background: linear-gradient(135deg, #8A151E 0%, #6E1018 100%);
+            color: #FFD426;
+        }
+
+        .suy-btn-outline {
+            background: #FFF9EC;
+            border: 2px solid #8A151E;
+            color: #6E1018;
+            transition: all 0.22s ease;
+        }
+
+        .suy-btn-outline:hover {
+            background: #6E1018;
+            color: #FFD426;
+            border-color: #FFD426;
         }
         
         .canvas-card {
@@ -40,13 +108,13 @@
         }
 
         ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #f3e8ff; }
-        ::-webkit-scrollbar-thumb { background: #c084fc; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #9333ea; }
+        ::-webkit-scrollbar-track { background: #FBF0D9; }
+        ::-webkit-scrollbar-thumb { background: #8A151E; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #6E1018; }
 
         @media print {
             .no-print { display: none !important; }
-            body { background: white !important; }
+            body { background: white !important; background-image: none !important; }
             .print-area { display: flex !important; gap: 10mm; justify-content: center; padding-top: 15mm; }
             canvas { 
                 width: 95mm !important;
@@ -77,123 +145,123 @@
 
     
 </head>
-<body class="min-h-screen pb-12">
+<body class="min-h-[1024px] pb-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
     <!-- Header Banner -->
-    <header class="max-w-7xl mx-auto bg-white border-b-4 border-purple-600 text-slate-800 p-4 rounded-b-2xl shadow-md mb-6 flex justify-between items-center no-print">
-        <h1 class="text-xl font-extrabold flex items-center gap-2 text-purple-800 tracking-wide">
-            <i class="fas fa-id-card text-fuchsia-600 text-2xl"></i> AgriStack Smart Farmer ID (HD 8K Enhanced)
+    <header class="max-w-7xl mx-auto suy-header-bar text-white px-4 py-4 sm:px-6 rounded-b-2xl mb-6 flex flex-wrap gap-3 justify-between items-center no-print">
+        <h1 class="text-lg sm:text-xl font-extrabold flex items-center gap-2.5 text-[#FFFDF7] tracking-wide pt-1">
+            <i class="fas fa-id-card text-[#FFD426] text-2xl"></i> AgriStack Smart Farmer ID (HD 8K Enhanced)
         </h1>
-        <span class="bg-gradient-to-r from-purple-700 to-fuchsia-600 text-white px-4 py-1.5 text-xs rounded-full font-bold shadow-lg uppercase tracking-wider">
+        <span class="bg-[#4E0A10] border border-[#FFD426] text-[#FFD426] px-4 py-1.5 text-xs rounded-full font-bold shadow-lg uppercase tracking-wider">
             SUYOMS VLE 3.9 HD
         </span>
     </header>
 
-    <main class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 no-print px-4">
+    <main class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 no-print px-3 sm:px-4">
 
         <!-- Input Form Panel -->
-        <div class="lg:col-span-6 bg-white border border-purple-100 p-6 rounded-2xl shadow-lg shadow-purple-200/50 space-y-4 relative overflow-hidden">
+        <div class="lg:col-span-6 suy-panel p-4 sm:p-6 rounded-2xl space-y-4 relative overflow-hidden">
             
-            <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-purple-500 to-fuchsia-500"></div>
+            <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-[#6E1018] via-[#FFD426] to-[#8A151E]"></div>
 
-            <h2 class="text-sm font-bold text-purple-800 uppercase tracking-wider border-b border-purple-100 pb-2 flex items-center gap-2">
-                <i class="fas fa-user-pen text-fuchsia-500"></i> शेतकरी माहिती संपादन (Farmer Details)
+            <h2 class="text-sm font-bold text-[#6E1018] uppercase tracking-wider border-b border-[#E8C68E] pb-2 flex items-center gap-2 pt-1">
+                <i class="fas fa-user-pen text-[#C81018]"></i> शेतकरी माहिती संपादन (Farmer Details)
             </h2>
 
             <!-- Photo Upload -->
-            <div class="flex items-center gap-4 bg-purple-50/50 p-3 rounded-xl border border-purple-200">
-                <div class="w-14 h-16 bg-white border border-purple-300 rounded-lg flex items-center justify-center overflow-hidden shadow-sm">
+            <div class="flex items-center gap-4 bg-[#FFF9EC] p-3 rounded-xl border border-[#E8C68E]">
+                <div class="w-14 h-16 bg-white border border-[#E8C68E] rounded-lg flex items-center justify-center overflow-hidden shadow-sm shrink-0">
                     <img id="form-photo-img" class="w-full h-full object-cover hidden">
-                    <i id="form-photo-icon" class="fas fa-user text-purple-300 text-2xl"></i>
+                    <i id="form-photo-icon" class="fas fa-user text-[#C81018]/40 text-2xl"></i>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-purple-900 mb-1">शेतकऱ्याचा फोटो बदला</label>
+                    <label class="block text-xs font-semibold text-[#3B160E] mb-1">शेतकऱ्याचा फोटो बदला</label>
                     <input type="file" id="photo-file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
-                    <button type="button" onclick="document.getElementById('photo-file').click()" class="bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold px-4 py-1.5 rounded-lg shadow-md transition-colors duration-200">
+                    <button type="button" onclick="document.getElementById(&#39;photo-file&#39;).click()" class="suy-btn-primary text-xs font-semibold px-4 py-1.5 rounded-lg">
                         <i class="fas fa-camera mr-1"></i> फोटो अपलोड करा
                     </button>
                 </div>
             </div>
 
             <!-- Basic Details Grid -->
-            <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div>
-                    <label class="text-purple-800 font-semibold">Farmer ID*</label>
-                    <input type="text" id="in-farmer-id" value="9876 5432 1010" class="w-full p-2 bg-white border border-purple-200 rounded-lg text-slate-800 mt-1 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition-all shadow-sm" oninput="renderCards()">
+                    <label class="text-[#6E1018] font-semibold">Farmer ID*</label>
+                    <input type="text" id="in-farmer-id" value="9876 5432 1010" class="w-full p-2 bg-[#FFFDF7] border border-[#E8C68E] rounded-lg text-[#3B160E] mt-1 focus:border-[#8A151E] focus:ring-2 focus:ring-[#E8C68E]/60 outline-none transition-all shadow-sm" oninput="renderCards()">
                 </div>
                 <div>
-                    <label class="text-purple-800 font-semibold">नाव (मराठी)*</label>
-                    <input type="text" id="in-name-hn" value="रमेश बाबुराव पाटील" class="w-full p-2 bg-white border border-purple-200 rounded-lg text-slate-800 mt-1 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition-all shadow-sm" oninput="renderCards()">
+                    <label class="text-[#6E1018] font-semibold">नाव (मराठी)*</label>
+                    <input type="text" id="in-name-hn" value="रमेश बाबुराव पाटील" class="w-full p-2 bg-[#FFFDF7] border border-[#E8C68E] rounded-lg text-[#3B160E] mt-1 focus:border-[#8A151E] focus:ring-2 focus:ring-[#E8C68E]/60 outline-none transition-all shadow-sm" oninput="renderCards()">
                 </div>
                 <div>
-                    <label class="text-purple-800 font-semibold">Name (English)*</label>
-                    <input type="text" id="in-name-en" value="Ramesh Baburao Patil" class="w-full p-2 bg-white border border-purple-200 rounded-lg text-slate-800 mt-1 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition-all shadow-sm" oninput="renderCards()">
+                    <label class="text-[#6E1018] font-semibold">Name (English)*</label>
+                    <input type="text" id="in-name-en" value="Ramesh Baburao Patil" class="w-full p-2 bg-[#FFFDF7] border border-[#E8C68E] rounded-lg text-[#3B160E] mt-1 focus:border-[#8A151E] focus:ring-2 focus:ring-[#E8C68E]/60 outline-none transition-all shadow-sm" oninput="renderCards()">
                 </div>
                 <div>
-                    <label class="text-purple-800 font-semibold">लिंग (Gender)*</label>
-                    <select id="in-gender" class="w-full p-2 bg-white border border-purple-200 rounded-lg text-slate-800 mt-1 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition-all shadow-sm cursor-pointer" onchange="renderCards()">
+                    <label class="text-[#6E1018] font-semibold">लिंग (Gender)*</label>
+                    <select id="in-gender" class="w-full p-2 bg-[#FFFDF7] border border-[#E8C68E] rounded-lg text-[#3B160E] mt-1 focus:border-[#8A151E] focus:ring-2 focus:ring-[#E8C68E]/60 outline-none transition-all shadow-sm cursor-pointer" onchange="renderCards()">
                         <option value="Male" selected>Male</option>
                         <option value="Female">Female</option>
                     </select>
                 </div>
                 
                 <div>
-                    <label class="text-purple-800 font-semibold">जन्म तारीख (DOB)*</label>
-                    <input type="date" id="in-dob" value="1980-08-15" class="w-full p-2 bg-white border border-purple-200 rounded-lg text-slate-800 mt-1 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition-all shadow-sm cursor-pointer" onchange="renderCards()">
+                    <label class="text-[#6E1018] font-semibold">जन्म तारीख (DOB)*</label>
+                    <input type="date" id="in-dob" value="1980-08-15" class="w-full p-2 bg-[#FFFDF7] border border-[#E8C68E] rounded-lg text-[#3B160E] mt-1 focus:border-[#8A151E] focus:ring-2 focus:ring-[#E8C68E]/60 outline-none transition-all shadow-sm cursor-pointer" onchange="renderCards()">
                 </div>
                 
                 <div>
-                    <label class="text-purple-800 font-semibold">क्षेत्र (Area)*</label>
-                    <select id="in-area-type" class="w-full p-2 bg-white border border-purple-200 rounded-lg text-slate-800 mt-1 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition-all shadow-sm cursor-pointer" onchange="renderCards()">
+                    <label class="text-[#6E1018] font-semibold">क्षेत्र (Area)*</label>
+                    <select id="in-area-type" class="w-full p-2 bg-[#FFFDF7] border border-[#E8C68E] rounded-lg text-[#3B160E] mt-1 focus:border-[#8A151E] focus:ring-2 focus:ring-[#E8C68E]/60 outline-none transition-all shadow-sm cursor-pointer" onchange="renderCards()">
                         <option value="Rural" selected>Rural (ग्रामीण)</option>
                         <option value="Urban">Urban (शहरी)</option>
                     </select>
                 </div>
                 
                 <div>
-                    <label class="text-purple-800 font-semibold">आधार क्रमांक*</label>
-                    <input type="text" id="in-aadhaar" value="[Aadhaar Redacted]" class="w-full p-2 bg-white border border-purple-200 rounded-lg text-slate-800 mt-1 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition-all shadow-sm" oninput="renderCards()">
+                    <label class="text-[#6E1018] font-semibold">आधार क्रमांक*</label>
+                    <input type="text" id="in-aadhaar" value="[Aadhaar Redacted]" class="w-full p-2 bg-[#FFFDF7] border border-[#E8C68E] rounded-lg text-[#3B160E] mt-1 focus:border-[#8A151E] focus:ring-2 focus:ring-[#E8C68E]/60 outline-none transition-all shadow-sm" oninput="renderCards()">
                 </div>
 
                 <!-- नवीन मोबाईल नंबर इनपुट फील्ड -->
                 <div>
-                    <label class="text-purple-800 font-semibold">मोबाईल नंबर (Mobile)*</label>
-                    <input type="text" id="in-mobile" value="9876543210" class="w-full p-2 bg-white border border-purple-200 rounded-lg text-slate-800 mt-1 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition-all shadow-sm" oninput="renderCards()">
+                    <label class="text-[#6E1018] font-semibold">मोबाईल नंबर (Mobile)*</label>
+                    <input type="text" id="in-mobile" value="9876543210" class="w-full p-2 bg-[#FFFDF7] border border-[#E8C68E] rounded-lg text-[#3B160E] mt-1 focus:border-[#8A151E] focus:ring-2 focus:ring-[#E8C68E]/60 outline-none transition-all shadow-sm" oninput="renderCards()">
                 </div>
                 
                 <div>
-                    <label class="text-purple-800 font-semibold flex justify-between">
-                        Approval Date* <span class="text-[9px] text-fuchsia-600">(Auto)</span>
+                    <label class="text-[#6E1018] font-semibold flex justify-between">
+                        Approval Date* <span class="text-[9px] text-[#14532D] font-bold">(Auto)</span>
                     </label>
-                    <input type="text" id="in-approval-date" class="w-full p-2 bg-purple-50 border border-purple-200 rounded-lg text-slate-800 mt-1 focus:border-purple-500 outline-none shadow-sm" oninput="renderCards()">
+                    <input type="text" id="in-approval-date" class="w-full p-2 bg-[#FFF9EC] border border-[#E8C68E] rounded-lg text-[#3B160E] mt-1 focus:border-[#8A151E] outline-none shadow-sm" oninput="renderCards()">
                 </div>
 
-                <div class="col-span-2">
-                    <label class="text-purple-800 font-semibold flex justify-between">
-                        Download Date* <span class="text-[9px] text-fuchsia-600">(Auto)</span>
+                <div class="sm:col-span-2">
+                    <label class="text-[#6E1018] font-semibold flex justify-between">
+                        Download Date* <span class="text-[9px] text-[#14532D] font-bold">(Auto)</span>
                     </label>
-                    <input type="text" id="in-download-date" class="w-full p-2 bg-purple-50 border border-purple-200 rounded-lg text-slate-800 mt-1 focus:border-purple-500 outline-none shadow-sm" oninput="renderCards()">
+                    <input type="text" id="in-download-date" class="w-full p-2 bg-[#FFF9EC] border border-[#E8C68E] rounded-lg text-[#3B160E] mt-1 focus:border-[#8A151E] outline-none shadow-sm" oninput="renderCards()">
                 </div>
 
-                <div class="col-span-2">
-                    <label class="text-purple-800 font-semibold">संपूर्ण पत्ता (Full Address)*</label>
-                    <textarea id="in-address" rows="2" class="w-full p-2 bg-white border border-purple-200 rounded-lg text-slate-800 mt-1 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition-all shadow-sm resize-none" oninput="renderCards()">A/P. Pachora, Tal. Pachora, Dist. Jalgaon - 424201</textarea>
+                <div class="sm:col-span-2">
+                    <label class="text-[#6E1018] font-semibold">संपूर्ण पत्ता (Full Address)*</label>
+                    <textarea id="in-address" rows="2" class="w-full p-2 bg-[#FFFDF7] border border-[#E8C68E] rounded-lg text-[#3B160E] mt-1 focus:border-[#8A151E] focus:ring-2 focus:ring-[#E8C68E]/60 outline-none transition-all shadow-sm resize-none" oninput="renderCards()">A/P. Pachora, Tal. Pachora, Dist. Jalgaon - 424201</textarea>
                 </div>
             </div>
 
             <!-- Land Details Table Input -->
             <div class="pt-2">
                 <div class="flex justify-between items-center mb-2">
-                    <span class="text-xs font-bold text-purple-800 flex items-center gap-1">
-                        <i class="fas fa-table text-fuchsia-500"></i> जमीन धारणा तपशील
+                    <span class="text-xs font-bold text-[#6E1018] flex items-center gap-1">
+                        <i class="fas fa-table text-[#C81018]"></i> जमीन धारणा तपशील
                     </span>
-                    <button type="button" onclick="addLandRow()" class="bg-purple-700 hover:bg-purple-800 text-white text-[10px] font-bold px-3 py-1.5 rounded-md shadow-md transition-colors">
+                    <button type="button" onclick="addLandRow()" class="suy-btn-primary text-[10px] font-bold px-3 py-1.5 rounded-md">
                         <i class="fas fa-plus"></i> Row जोडा
                     </button>
                 </div>
-                <div class="overflow-x-auto border border-purple-200 rounded-xl shadow-sm">
-                    <table class="w-full text-[10px] text-left text-slate-700">
-                        <thead class="bg-purple-100 text-purple-900 font-bold border-b border-purple-200">
+                <div class="overflow-x-auto border border-[#E8C68E] rounded-xl shadow-sm bg-white">
+                    <table class="w-full min-w-[520px] text-[10px] text-left text-[#3B160E]">
+                        <thead class="bg-[#FDF2DF] text-[#6E1018] font-bold border-b border-[#E8C68E]">
                             <tr>
                                 <th class="p-2">State</th>
                                 <th class="p-2">Dist</th>
@@ -215,42 +283,42 @@
         <!-- Live Canvas Preview Section -->
         <div class="lg:col-span-6 space-y-6 flex flex-col items-center">
             
-            <div class="bg-white border border-purple-100 p-6 rounded-2xl shadow-lg shadow-purple-200/50 w-full flex flex-col items-center gap-5 relative overflow-hidden">
+            <div class="suy-panel p-4 sm:p-6 rounded-2xl w-full flex flex-col items-center gap-5 relative overflow-hidden">
                 
-                <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-fuchsia-500 to-purple-500"></div>
+                <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-[#8A151E] via-[#FFD426] to-[#6E1018]"></div>
 
-                <h2 class="text-sm font-bold text-purple-800 uppercase tracking-wider self-start border-b border-purple-100 w-full pb-2 flex items-center justify-between">
-                    <span><i class="fas fa-eye text-fuchsia-500 mr-1"></i> Live Card Preview (HD Render)</span>
-                    <span class="text-[10px] bg-purple-100 text-purple-800 border border-purple-300 px-2.5 py-0.5 rounded-full font-bold shadow-sm">Ultra HD 600 DPI</span>
+                <h2 class="text-sm font-bold text-[#6E1018] uppercase tracking-wider self-start border-b border-[#E8C68E] w-full pb-2 flex flex-wrap gap-2 items-center justify-between pt-1">
+                    <span><i class="fas fa-eye text-[#C81018] mr-1"></i> Live Card Preview (HD Render)</span>
+                    <span class="text-[10px] bg-[#14532D] text-[#FFD426] border border-[#FFD426] px-2.5 py-0.5 rounded-full font-bold shadow-sm">Ultra HD 600 DPI</span>
                 </h2>
 
                 <!-- Live HD Canvases -->
-                <div class="space-y-6 flex flex-col items-center w-full bg-slate-50 py-4 rounded-xl border border-purple-50">
-                    <div>
-                        <span class="text-xs font-bold text-purple-900 mb-2 block text-center">Front Side (समोरील बाजू)</span>
+                <div class="space-y-6 flex flex-col items-center w-full bg-[#FFF9EC] py-4 px-3 rounded-xl border border-[#E8C68E]">
+                    <div class="w-full flex flex-col items-center">
+                        <span class="text-xs font-bold text-[#6E1018] mb-2 block text-center">Front Side (समोरील बाजू)</span>
                         <canvas id="canvas-front" width="2022" height="1276" class="canvas-card"></canvas>
                     </div>
-                    <div>
-                        <span class="text-xs font-bold text-purple-900 mb-2 block text-center">Back Side (मागील बाजू)</span>
+                    <div class="w-full flex flex-col items-center">
+                        <span class="text-xs font-bold text-[#6E1018] mb-2 block text-center">Back Side (मागील बाजू)</span>
                         <canvas id="canvas-back" width="2022" height="1276" class="canvas-card"></canvas>
                     </div>
                 </div>
 
                 <!-- Action Download Buttons -->
                 <div class="w-full space-y-3 pt-2">
-                    <div class="grid grid-cols-2 gap-3">
-                        <button onclick="window.print()" class="bg-purple-700 hover:bg-purple-800 text-white font-bold py-2.5 rounded-xl shadow-lg shadow-purple-200 flex items-center justify-center gap-2 text-xs transition-all">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button onclick="window.print()" class="suy-btn-maroon font-bold py-2.5 rounded-xl flex items-center justify-center gap-2 text-xs">
                             <i class="fas fa-print text-sm"></i> Print Coming Soon...
                         </button>
-                        <button onclick="downloadPDF()" class="bg-gradient-to-r from-fuchsia-600 to-purple-600 hover:from-fuchsia-700 hover:to-purple-700 text-white font-bold py-2.5 rounded-xl shadow-lg shadow-purple-200 flex items-center justify-center gap-2 text-xs transition-all">
+                        <button onclick="downloadPDF()" class="suy-btn-primary font-bold py-2.5 rounded-xl flex items-center justify-center gap-2 text-xs">
                             <i class="fas fa-file-pdf text-sm"></i> Download HD PDF
                         </button>
                     </div>
-                    <div class="grid grid-cols-2 gap-3">
-                        <button onclick="downloadImage('canvas-front', 'AgriStack_Card_Front_HD.png')" class="bg-white border-2 border-purple-600 text-purple-700 hover:bg-purple-50 font-bold py-2 rounded-xl text-xs flex items-center justify-center gap-2 transition-colors shadow-sm">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button onclick="downloadImage(&#39;canvas-front&#39;, &#39;AgriStack_Card_Front_HD.png&#39;)" class="suy-btn-outline font-bold py-2 rounded-xl text-xs flex items-center justify-center gap-2 shadow-sm">
                             <i class="fas fa-image"></i> Front HD Image
                         </button>
-                        <button onclick="downloadImage('canvas-back', 'AgriStack_Card_Back_HD.png')" class="bg-white border-2 border-purple-600 text-purple-700 hover:bg-purple-50 font-bold py-2 rounded-xl text-xs flex items-center justify-center gap-2 transition-colors shadow-sm">
+                        <button onclick="downloadImage(&#39;canvas-back&#39;, &#39;AgriStack_Card_Back_HD.png&#39;)" class="suy-btn-outline font-bold py-2 rounded-xl text-xs flex items-center justify-center gap-2 shadow-sm">
                             <i class="fas fa-image"></i> Back HD Image
                         </button>
                     </div>
@@ -696,16 +764,16 @@
             container.innerHTML = '';
             landData.forEach((item, index) => {
                 const tr = document.createElement('tr');
-                tr.className = "border-b border-purple-100 text-[10px] hover:bg-purple-50 transition-colors";
+                tr.className = "border-b border-[#E8C68E]/60 text-[10px] hover:bg-[#FFF9EC] transition-colors";
                 tr.innerHTML = `
-                    <td class="p-1"><input type="text" value="${item.state}" oninput="updateLandData(${index}, 'state', this.value)" class="w-full bg-white border border-purple-200 p-1 rounded text-slate-800 focus:border-purple-500 outline-none"></td>
-                    <td class="p-1"><input type="text" value="${item.dist}" oninput="updateLandData(${index}, 'dist', this.value)" class="w-full bg-white border border-purple-200 p-1 rounded text-slate-800 focus:border-purple-500 outline-none"></td>
-                    <td class="p-1"><input type="text" value="${item.subDist}" oninput="updateLandData(${index}, 'subDist', this.value)" class="w-full bg-white border border-purple-200 p-1 rounded text-slate-800 focus:border-purple-500 outline-none"></td>
-                    <td class="p-1"><input type="text" value="${item.village}" oninput="updateLandData(${index}, 'village', this.value)" class="w-full bg-white border border-purple-200 p-1 rounded text-slate-800 focus:border-purple-500 outline-none"></td>
-                    <td class="p-1"><input type="text" value="${item.sno}" oninput="updateLandData(${index}, 'sno', this.value)" class="w-full bg-white border border-purple-200 p-1 rounded text-slate-800 focus:border-purple-500 outline-none"></td>
-                    <td class="p-1"><input type="text" value="${item.ss}" oninput="updateLandData(${index}, 'ss', this.value)" class="w-full bg-white border border-purple-200 p-1 rounded text-slate-800 focus:border-purple-500 outline-none"></td>
-                    <td class="p-1"><input type="text" value="${item.area}" oninput="updateLandData(${index}, 'area', this.value)" class="w-full bg-white border border-purple-200 p-1 rounded text-slate-800 focus:border-purple-500 outline-none"></td>
-                    <td class="p-1 text-center"><button onclick="removeLandRow(${index})" class="text-red-500 hover:text-red-700 font-bold bg-red-50 hover:bg-red-100 p-1.5 rounded transition-colors"><i class="fas fa-trash-alt"></i></button></td>
+                    <td class="p-1"><input type="text" value="${item.state}" oninput="updateLandData(${index}, 'state', this.value)" class="w-full bg-[#FFFDF7] border border-[#E8C68E] p-1 rounded text-[#3B160E] focus:border-[#8A151E] outline-none"></td>
+                    <td class="p-1"><input type="text" value="${item.dist}" oninput="updateLandData(${index}, 'dist', this.value)" class="w-full bg-[#FFFDF7] border border-[#E8C68E] p-1 rounded text-[#3B160E] focus:border-[#8A151E] outline-none"></td>
+                    <td class="p-1"><input type="text" value="${item.subDist}" oninput="updateLandData(${index}, 'subDist', this.value)" class="w-full bg-[#FFFDF7] border border-[#E8C68E] p-1 rounded text-[#3B160E] focus:border-[#8A151E] outline-none"></td>
+                    <td class="p-1"><input type="text" value="${item.village}" oninput="updateLandData(${index}, 'village', this.value)" class="w-full bg-[#FFFDF7] border border-[#E8C68E] p-1 rounded text-[#3B160E] focus:border-[#8A151E] outline-none"></td>
+                    <td class="p-1"><input type="text" value="${item.sno}" oninput="updateLandData(${index}, 'sno', this.value)" class="w-full bg-[#FFFDF7] border border-[#E8C68E] p-1 rounded text-[#3B160E] focus:border-[#8A151E] outline-none"></td>
+                    <td class="p-1"><input type="text" value="${item.ss}" oninput="updateLandData(${index}, 'ss', this.value)" class="w-full bg-[#FFFDF7] border border-[#E8C68E] p-1 rounded text-[#3B160E] focus:border-[#8A151E] outline-none"></td>
+                    <td class="p-1"><input type="text" value="${item.area}" oninput="updateLandData(${index}, 'area', this.value)" class="w-full bg-[#FFFDF7] border border-[#E8C68E] p-1 rounded text-[#3B160E] focus:border-[#8A151E] outline-none"></td>
+                    <td class="p-1 text-center"><button onclick="removeLandRow(${index})" class="text-[#C81018] hover:text-[#6E1018] font-bold bg-[#FDF2DF] hover:bg-[#F7E5C0] p-1.5 rounded transition-colors"><i class="fas fa-trash-alt"></i></button></td>
                 `;
                 container.appendChild(tr);
             });
@@ -773,5 +841,6 @@
             loadAssets();
         });
     </script>
-</body>
-</html>
+
+
+</body></html>
