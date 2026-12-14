@@ -1,846 +1,1364 @@
 <!DOCTYPE html><html lang="mr"><head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AgriStack Premium Farmer Smart Card Generator HD</title>
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgriStack Premium Farmer Smart Card Generator HD</title>
 
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap');
-        
-        body, button, input, select, textarea { 
-            font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif !important; 
-        }
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<!-- PDF Auto Fill: PDF.js + Tesseract OCR (English + Marathi) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.0.4/dist/tesseract.min.js"></script>
 
-        body {
-            background-color: #FFFDF7;
-            background-image:
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%236E1018' stroke-width='1' opacity='0.045'%3E%3Cpolygon points='70,18 96,44 70,70 44,44'/%3E%3Cpolygon points='70,28 86,44 70,60 54,44'/%3E%3Ccircle cx='70' cy='44' r='3' fill='%236E1018'/%3E%3Ccircle cx='22' cy='105' r='2.2' fill='%23C81018'/%3E%3Cpath d='M14,118 L22,108 L30,118 M110,118 L118,108 L126,118'/%3E%3C/g%3E%3C/svg%3E"),
-                linear-gradient(180deg, #FFFDF7 0%, #FBF0D9 60%, #F7E5C0 100%);
-            background-repeat: repeat, no-repeat;
-            background-size: 140px 140px, 100% 100%;
-            color: #3B160E;
-        }
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap');
 
-        .suy-header-bar {
-            background: linear-gradient(135deg, #6E1018 0%, #8A151E 55%, #4E0A10 100%);
-            border-bottom: 3px solid #FFD426;
-            box-shadow: 0 8px 24px rgba(78, 10, 16, 0.22);
-            position: relative;
-        }
+body, button, input, select, textarea {
+  font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif !important;
+}
 
-        .suy-header-bar::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 7px;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='10' viewBox='0 0 28 10'%3E%3Cpolygon points='0,10 7,1 14,10' fill='%23FFD426' fill-opacity='0.85'/%3E%3Ccircle cx='21' cy='5.5' r='1.8' fill='%23FFFDF7' fill-opacity='0.85'/%3E%3C/svg%3E");
-            background-repeat: repeat-x;
-            pointer-events: none;
-        }
+body {
+  background-color: #FFFDF7;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%236E1018' stroke-width='1' opacity='0.045'%3E%3Cpolygon points='70,18 96,44 70,70 44,44'/%3E%3Cpolygon points='70,28 86,44 70,60 54,44'/%3E%3Ccircle cx='70' cy='44' r='3' fill='%236E1018'/%3E%3Ccircle cx='22' cy='105' r='2.2' fill='%23C81018'/%3E%3Cpath d='M14,118 L22,108 L30,118 M110,118 L118,108 L126,118'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(180deg, #FFFDF7 0%, #FBF0D9 60%, #F7E5C0 100%);
+  background-repeat: repeat, no-repeat;
+  background-size: 140px 140px, 100% 100%;
+  color: #3B160E;
+}
 
-        .suy-panel {
-            background-color: rgba(255, 253, 247, 0.96);
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8'%3E%3Cpolygon points='0,8 6,1 12,8' fill='%236E1018' fill-opacity='0.18'/%3E%3Ccircle cx='18' cy='4.5' r='1.3' fill='%23C81018' fill-opacity='0.18'/%3E%3C/svg%3E");
-            background-position: top left;
-            background-repeat: repeat-x;
-            border: 1.5px solid #E8C68E;
-            box-shadow: 0 10px 28px rgba(110, 16, 24, 0.10);
-        }
+.suy-header-bar {
+  background: linear-gradient(135deg, #6E1018 0%, #8A151E 55%, #4E0A10 100%);
+  border-bottom: 3px solid #FFD426;
+  box-shadow: 0 8px 24px rgba(78, 10, 16, 0.22);
+  position: relative;
+}
 
-        .suy-btn-primary {
-            background: linear-gradient(135deg, #C81018 0%, #6E1018 100%);
-            color: #FFFFFF;
-            border: 1px solid #FFD426;
-            box-shadow: 0 4px 12px rgba(110, 16, 24, 0.22);
-            transition: all 0.22s ease;
-        }
+.suy-header-bar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='10' viewBox='0 0 28 10'%3E%3Cpolygon points='0,10 7,1 14,10' fill='%23FFD426' fill-opacity='0.85'/%3E%3Ccircle cx='21' cy='5.5' r='1.8' fill='%23FFFDF7' fill-opacity='0.85'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  pointer-events: none;
+}
 
-        .suy-btn-primary:hover {
-            background: linear-gradient(135deg, #14532D 0%, #166534 100%);
-            color: #FFD426;
-        }
+.suy-panel {
+  background-color: rgba(255, 253, 247, 0.96);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8'%3E%3Cpolygon points='0,8 6,1 12,8' fill='%236E1018' fill-opacity='0.18'/%3E%3Ccircle cx='18' cy='4.5' r='1.3' fill='%23C81018' fill-opacity='0.18'/%3E%3C/svg%3E");
+  background-position: top left;
+  background-repeat: repeat-x;
+  border: 1.5px solid #E8C68E;
+  box-shadow: 0 10px 28px rgba(110, 16, 24, 0.10);
+}
 
-        .suy-btn-maroon {
-            background: linear-gradient(135deg, #6E1018 0%, #4E0A10 100%);
-            color: #FFFFFF;
-            border: 1px solid #E8C68E;
-            box-shadow: 0 4px 12px rgba(78, 10, 16, 0.20);
-            transition: all 0.22s ease;
-        }
+.suy-btn-primary {
+  background: linear-gradient(135deg, #C81018 0%, #6E1018 100%);
+  color: #FFFFFF;
+  border: 1px solid #FFD426;
+  box-shadow: 0 4px 12px rgba(110, 16, 24, 0.22);
+  transition: all 0.22s ease;
+}
 
-        .suy-btn-maroon:hover {
-            background: linear-gradient(135deg, #8A151E 0%, #6E1018 100%);
-            color: #FFD426;
-        }
+.suy-btn-primary:hover {
+  background: linear-gradient(135deg, #14532D 0%, #166534 100%);
+  color: #FFD426;
+}
 
-        .suy-btn-outline {
-            background: #FFF9EC;
-            border: 2px solid #8A151E;
-            color: #6E1018;
-            transition: all 0.22s ease;
-        }
+.suy-btn-maroon {
+  background: linear-gradient(135deg, #6E1018 0%, #4E0A10 100%);
+  color: #FFFFFF;
+  border: 1px solid #E8C68E;
+  box-shadow: 0 4px 12px rgba(78, 10, 16, 0.20);
+  transition: all 0.22s ease;
+}
 
-        .suy-btn-outline:hover {
-            background: #6E1018;
-            color: #FFD426;
-            border-color: #FFD426;
-        }
-        
-        .canvas-card {
-            width: 100%;
-            max-width: 540px;
-            height: auto;
-            border-radius: 12px;
-            box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.35), 0 4px 10px -2px rgba(0, 0, 0, 0.25);
-            background-color: #ffffff;
-            border: none !important;
-            transition: all 0.3s ease;
-        }
+.suy-btn-maroon:hover {
+  background: linear-gradient(135deg, #8A151E 0%, #6E1018 100%);
+  color: #FFD426;
+}
 
-        .canvas-card:hover {
-            box-shadow: 0 15px 30px -3px rgba(0, 0, 0, 0.45), 0 6px 12px -2px rgba(0, 0, 0, 0.3);
-        }
+.suy-btn-outline {
+  background: #FFF9EC;
+  border: 2px solid #8A151E;
+  color: #6E1018;
+  transition: all 0.22s ease;
+}
 
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #FBF0D9; }
-        ::-webkit-scrollbar-thumb { background: #8A151E; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #6E1018; }
+.suy-btn-outline:hover {
+  background: #6E1018;
+  color: #FFD426;
+  border-color: #FFD426;
+}
 
-        @media print {
-            .no-print { display: none !important; }
-            body { background: white !important; background-image: none !important; }
-            .print-area { display: flex !important; gap: 10mm; justify-content: center; padding-top: 15mm; }
-            canvas { 
-                width: 95mm !important;
-                height: 60mm !important; 
-                image-rendering: -webkit-optimize-contrast;
-                image-rendering: crisp-edges;
-            }
-        }
-    </style>
+.canvas-card {
+  width: 100%;
+  max-width: 540px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.35), 0 4px 10px -2px rgba(0, 0, 0, 0.25);
+  background-color: #ffffff;
+  border: none !important;
+  transition: all 0.3s ease;
+}
 
-    <script>
-  // राईट क्लिक डिसेबल करणे
-  document.addEventListener('contextmenu', function(e) {
-    e.preventDefault();
-    alert('या वेबसाईटवर राईट क्लिक करण्याची परवानगी नाही!'); // हवं असल्यास हा मेसेज काढू शकता
-  });
+.canvas-card:hover {
+  box-shadow: 0 15px 30px -3px rgba(0, 0, 0, 0.45), 0 6px 12px -2px rgba(0, 0, 0, 0.3);
+}
 
-  // डेव्हलपर टूल्स आणि शॉर्टकट कीज ब्लॉक करणे (F12, Ctrl+U, Ctrl+Shift+I, इत्यादी)
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'F12' || 
-        (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) || 
-        (e.ctrlKey && e.key === 'U')) {
-      e.preventDefault();
-      return false;
-    }
-  });
-</script>
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #FBF0D9; }
+::-webkit-scrollbar-thumb { background: #8A151E; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #6E1018; }
 
-    
+.pdf-upload-box {
+  background: linear-gradient(135deg, #FFF7E2 0%, #FBE8C2 100%);
+  border: 1.5px dashed #C81018;
+  border-radius: 14px;
+  padding: 12px;
+}
+.pdf-progress {
+  height: 7px;
+  background: #F6E6C8;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+.pdf-progress > div {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #6E1018, #C81018, #FFD426);
+  transition: width .25s ease;
+}
+.pdf-status {
+  min-height: 18px;
+  font-size: 10px;
+  margin-top: 6px;
+  color: #6E1018;
+  font-weight: 500;
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white !important; background-image: none !important; }
+  .print-area { display: flex !important; gap: 10mm; justify-content: center; padding-top: 15mm; }
+  canvas {
+    width: 95mm !important;
+    height: 60mm !important;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}
+</style>
 </head>
 <body class="min-h-[1024px] pb-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-    <!-- Header Banner -->
-    <header class="max-w-7xl mx-auto suy-header-bar text-white px-4 py-4 sm:px-6 rounded-b-2xl mb-6 flex flex-wrap gap-3 justify-between items-center no-print">
-        <h1 class="text-lg sm:text-xl font-extrabold flex items-center gap-2.5 text-[#FFFDF7] tracking-wide pt-1">
-            <i class="fas fa-id-card text-[#FFD426] text-2xl"></i> AgriStack Smart Farmer ID (HD 8K Enhanced)
-        </h1>
-        <span class="bg-[#4E0A10] border border-[#FFD426] text-[#FFD426] px-4 py-1.5 text-xs rounded-full font-bold shadow-lg uppercase tracking-wider">
-            SUYOMS VLE 3.9 HD
-        </span>
-    </header>
+<!-- Header Banner -->
+<header class="max-w-7xl mx-auto suy-header-bar text-white px-4 py-4 sm:px-6 rounded-b-2xl mb-6 flex flex-wrap gap-3 justify-between items-center no-print">
+  <h1 class="text-lg sm:text-xl font-extrabold flex items-center gap-2.5 text-[#FFFDF7] tracking-wide pt-1">
+    <i class="fas fa-id-card text-[#FFD426] text-2xl"></i> AgriStack Smart Farmer ID (HD 8K Enhanced)
+  </h1>
+  <span class="bg-[#4E0A10] border border-[#FFD426] text-[#FFD426] px-4 py-1.5 text-xs rounded-full font-bold shadow-lg uppercase tracking-wider">
+    SUYOMS VLE 3.8 HD
+  </span>
+</header>
 
-    <main class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 no-print px-3 sm:px-4">
+<main class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 no-print px-3 sm:px-4">
 
-        <!-- Input Form Panel -->
-        <div class="lg:col-span-6 suy-panel p-4 sm:p-6 rounded-2xl space-y-4 relative overflow-hidden">
-            
-            <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-[#6E1018] via-[#FFD426] to-[#8A151E]"></div>
+<!-- Input Form Panel -->
+<div class="lg:col-span-6 suy-panel p-4 sm:p-6 rounded-2xl space-y-4 relative overflow-hidden">
 
-            <h2 class="text-sm font-bold text-[#6E1018] uppercase tracking-wider border-b border-[#E8C68E] pb-2 flex items-center gap-2 pt-1">
-                <i class="fas fa-user-pen text-[#C81018]"></i> शेतकरी माहिती संपादन (Farmer Details)
-            </h2>
+  <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-[#6E1018] via-[#FFD426] to-[#8A151E]"></div>
 
-            <!-- Photo Upload -->
-            <div class="flex items-center gap-4 bg-[#FFF9EC] p-3 rounded-xl border border-[#E8C68E]">
-                <div class="w-14 h-16 bg-white border border-[#E8C68E] rounded-lg flex items-center justify-center overflow-hidden shadow-sm shrink-0">
-                    <img id="form-photo-img" class="w-full h-full object-cover hidden">
-                    <i id="form-photo-icon" class="fas fa-user text-[#C81018]/40 text-2xl"></i>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-[#3B160E] mb-1">शेतकऱ्याचा फोटो बदला</label>
-                    <input type="file" id="photo-file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
-                    <button type="button" onclick="document.getElementById(&#39;photo-file&#39;).click()" class="suy-btn-primary text-xs font-semibold px-4 py-1.5 rounded-lg">
-                        <i class="fas fa-camera mr-1"></i> फोटो अपलोड करा
-                    </button>
-                </div>
-            </div>
+  <h2 class="text-sm font-bold text-[#6E1018] uppercase tracking-wider border-b border-[#E8C68E] pb-2 flex items-center gap-2 pt-1">
+    <i class="fas fa-user-pen text-[#C81018]"></i> शेतकरी माहिती संपादन (Farmer Details)
+  </h2>
 
-            <!-- Basic Details Grid -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div>
-                    <label class="text-[#6E1018] font-semibold">Farmer ID*</label>
-                    <input type="text" id="in-farmer-id" value="9876 5432 1010" class="w-full p-2 bg-[#FFFDF7] border border-[#E8C68E] rounded-lg text-[#3B160E] mt-1 focus:border-[#8A151E] focus:ring-2 focus:ring-[#E8C68E]/60 outline-none transition-all shadow-sm" oninput="renderCards()">
-                </div>
-                <div>
-                    <label class="text-[#6E1018] font-semibold">नाव (मराठी)*</label>
-                    <input type="text" id="in-name-hn" value="रमेश बाबुराव पाटील" class="w-full p-2 bg-[#FFFDF7] border border-[#E8C68E] rounded-lg text-[#3B160E] mt-1 focus:border-[#8A151E] focus:ring-2 focus:ring-[#E8C68E]/60 outline-none transition-all shadow-sm" oninput="renderCards()">
-                </div>
-                <div>
-                    <label class="text-[#6E1018] font-semibold">Name (English)*</label>
-                    <input type="text" id="in-name-en" value="Ramesh Baburao Patil" class="w-full p-2 bg-[#FFFDF7] border border-[#E8C68E] rounded-lg text-[#3B160E] mt-1 focus:border-[#8A151E] focus:ring-2 focus:ring-[#E8C68E]/60 outline-none transition-all shadow-sm" oninput="renderCards()">
-                </div>
-                <div>
-                    <label class="text-[#6E1018] font-semibold">लिंग (Gender)*</label>
-                    <select id="in-gender" class="w-full p-2 bg-[#FFFDF7] border border-[#E8C68E] rounded-lg text-[#3B160E] mt-1 focus:border-[#8A151E] focus:ring-2 focus:ring-[#E8C68E]/60 outline-none transition-all shadow-sm cursor-pointer" onchange="renderCards()">
-                        <option value="Male" selected>Male</option>
-                        <option value="Female">Female</option>
-                    </select>
-                </div>
-                
-                <div>
-                    <label class="text-[#6E1018] font-semibold">जन्म तारीख (DOB)*</label>
-                    <input type="date" id="in-dob" value="1980-08-15" class="w-full p-2 bg-[#FFFDF7] border border-[#E8C68E] rounded-lg text-[#3B160E] mt-1 focus:border-[#8A151E] focus:ring-2 focus:ring-[#E8C68E]/60 outline-none transition-all shadow-sm cursor-pointer" onchange="renderCards()">
-                </div>
-                
-                <div>
-                    <label class="text-[#6E1018] font-semibold">क्षेत्र (Area)*</label>
-                    <select id="in-area-type" class="w-full p-2 bg-[#FFFDF7] border border-[#E8C68E] rounded-lg text-[#3B160E] mt-1 focus:border-[#8A151E] focus:ring-2 focus:ring-[#E8C68E]/60 outline-none transition-all shadow-sm cursor-pointer" onchange="renderCards()">
-                        <option value="Rural" selected>Rural (ग्रामीण)</option>
-                        <option value="Urban">Urban (शहरी)</option>
-                    </select>
-                </div>
-                
-                <div>
-                    <label class="text-[#6E1018] font-semibold">आधार क्रमांक*</label>
-                    <input type="text" id="in-aadhaar" value="[Aadhaar Redacted]" class="w-full p-2 bg-[#FFFDF7] border border-[#E8C68E] rounded-lg text-[#3B160E] mt-1 focus:border-[#8A151E] focus:ring-2 focus:ring-[#E8C68E]/60 outline-none transition-all shadow-sm" oninput="renderCards()">
-                </div>
-
-                <!-- नवीन मोबाईल नंबर इनपुट फील्ड -->
-                <div>
-                    <label class="text-[#6E1018] font-semibold">मोबाईल नंबर (Mobile)*</label>
-                    <input type="text" id="in-mobile" value="9876543210" class="w-full p-2 bg-[#FFFDF7] border border-[#E8C68E] rounded-lg text-[#3B160E] mt-1 focus:border-[#8A151E] focus:ring-2 focus:ring-[#E8C68E]/60 outline-none transition-all shadow-sm" oninput="renderCards()">
-                </div>
-                
-                <div>
-                    <label class="text-[#6E1018] font-semibold flex justify-between">
-                        Approval Date* <span class="text-[9px] text-[#14532D] font-bold">(Auto)</span>
-                    </label>
-                    <input type="text" id="in-approval-date" class="w-full p-2 bg-[#FFF9EC] border border-[#E8C68E] rounded-lg text-[#3B160E] mt-1 focus:border-[#8A151E] outline-none shadow-sm" oninput="renderCards()">
-                </div>
-
-                <div class="sm:col-span-2">
-                    <label class="text-[#6E1018] font-semibold flex justify-between">
-                        Download Date* <span class="text-[9px] text-[#14532D] font-bold">(Auto)</span>
-                    </label>
-                    <input type="text" id="in-download-date" class="w-full p-2 bg-[#FFF9EC] border border-[#E8C68E] rounded-lg text-[#3B160E] mt-1 focus:border-[#8A151E] outline-none shadow-sm" oninput="renderCards()">
-                </div>
-
-                <div class="sm:col-span-2">
-                    <label class="text-[#6E1018] font-semibold">संपूर्ण पत्ता (Full Address)*</label>
-                    <textarea id="in-address" rows="2" class="w-full p-2 bg-[#FFFDF7] border border-[#E8C68E] rounded-lg text-[#3B160E] mt-1 focus:border-[#8A151E] focus:ring-2 focus:ring-[#E8C68E]/60 outline-none transition-all shadow-sm resize-none" oninput="renderCards()">A/P. Pachora, Tal. Pachora, Dist. Jalgaon - 424201</textarea>
-                </div>
-            </div>
-
-            <!-- Land Details Table Input -->
-            <div class="pt-2">
-                <div class="flex justify-between items-center mb-2">
-                    <span class="text-xs font-bold text-[#6E1018] flex items-center gap-1">
-                        <i class="fas fa-table text-[#C81018]"></i> जमीन धारणा तपशील
-                    </span>
-                    <button type="button" onclick="addLandRow()" class="suy-btn-primary text-[10px] font-bold px-3 py-1.5 rounded-md">
-                        <i class="fas fa-plus"></i> Row जोडा
-                    </button>
-                </div>
-                <div class="overflow-x-auto border border-[#E8C68E] rounded-xl shadow-sm bg-white">
-                    <table class="w-full min-w-[520px] text-[10px] text-left text-[#3B160E]">
-                        <thead class="bg-[#FDF2DF] text-[#6E1018] font-bold border-b border-[#E8C68E]">
-                            <tr>
-                                <th class="p-2">State</th>
-                                <th class="p-2">Dist</th>
-                                <th class="p-2">Sub Dist</th>
-                                <th class="p-2">Village</th>
-                                <th class="p-2">S.No</th>
-                                <th class="p-2">Khata</th>
-                                <th class="p-2">Area</th>
-                                <th class="p-2 text-center"><i class="fas fa-cog"></i></th>
-                            </tr>
-                        </thead>
-                        <tbody id="land-rows-container"></tbody>
-                    </table>
-                </div>
-            </div>
-
+  <!-- PDF Auto Fill Upload - added without changing existing fields -->
+  <div class="pdf-upload-box">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="min-w-0 flex-1">
+        <div class="text-xs font-bold text-[#6E1018] flex items-center gap-2">
+          <i class="fas fa-file-pdf text-[#C81018]"></i>
+          Farmer Registration PDF Auto Fill
         </div>
-
-        <!-- Live Canvas Preview Section -->
-        <div class="lg:col-span-6 space-y-6 flex flex-col items-center">
-            
-            <div class="suy-panel p-4 sm:p-6 rounded-2xl w-full flex flex-col items-center gap-5 relative overflow-hidden">
-                
-                <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-[#8A151E] via-[#FFD426] to-[#6E1018]"></div>
-
-                <h2 class="text-sm font-bold text-[#6E1018] uppercase tracking-wider self-start border-b border-[#E8C68E] w-full pb-2 flex flex-wrap gap-2 items-center justify-between pt-1">
-                    <span><i class="fas fa-eye text-[#C81018] mr-1"></i> Live Card Preview (HD Render)</span>
-                    <span class="text-[10px] bg-[#14532D] text-[#FFD426] border border-[#FFD426] px-2.5 py-0.5 rounded-full font-bold shadow-sm">Ultra HD 600 DPI</span>
-                </h2>
-
-                <!-- Live HD Canvases -->
-                <div class="space-y-6 flex flex-col items-center w-full bg-[#FFF9EC] py-4 px-3 rounded-xl border border-[#E8C68E]">
-                    <div class="w-full flex flex-col items-center">
-                        <span class="text-xs font-bold text-[#6E1018] mb-2 block text-center">Front Side (समोरील बाजू)</span>
-                        <canvas id="canvas-front" width="2022" height="1276" class="canvas-card"></canvas>
-                    </div>
-                    <div class="w-full flex flex-col items-center">
-                        <span class="text-xs font-bold text-[#6E1018] mb-2 block text-center">Back Side (मागील बाजू)</span>
-                        <canvas id="canvas-back" width="2022" height="1276" class="canvas-card"></canvas>
-                    </div>
-                </div>
-
-                <!-- Action Download Buttons -->
-                <div class="w-full space-y-3 pt-2">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <button onclick="window.print()" class="suy-btn-maroon font-bold py-2.5 rounded-xl flex items-center justify-center gap-2 text-xs">
-                            <i class="fas fa-print text-sm"></i> Print Coming Soon...
-                        </button>
-                        <button onclick="downloadPDF()" class="suy-btn-primary font-bold py-2.5 rounded-xl flex items-center justify-center gap-2 text-xs">
-                            <i class="fas fa-file-pdf text-sm"></i> Download HD PDF
-                        </button>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <button onclick="downloadImage(&#39;canvas-front&#39;, &#39;AgriStack_Card_Front_HD.png&#39;)" class="suy-btn-outline font-bold py-2 rounded-xl text-xs flex items-center justify-center gap-2 shadow-sm">
-                            <i class="fas fa-image"></i> Front HD Image
-                        </button>
-                        <button onclick="downloadImage(&#39;canvas-back&#39;, &#39;AgriStack_Card_Back_HD.png&#39;)" class="suy-btn-outline font-bold py-2 rounded-xl text-xs flex items-center justify-center gap-2 shadow-sm">
-                            <i class="fas fa-image"></i> Back HD Image
-                        </button>
-                    </div>
-                </div>
-            </div>
-
+        <div class="text-[10px] text-[#6E4730] mt-1">
+          PDF upload केल्यानंतर Farmer Details, Contact Details आणि Land Details मधील उपलब्ध माहिती आपोआप भरली जाईल.
         </div>
-
-    </main>
-
-    <script>
-        let userPhotoImg = null;
-        let assets = {};
-
-        const FONT_DEVANAGARI = "'Noto Sans Devanagari', 'Arial', sans-serif";
-        const FONT_SERIF = "'Times New Roman', 'Georgia', serif";
-        const FONT_AWESOME = '"Font Awesome 6 Free", "FontAwesome"';
-
-        const S = 2.0;
-
-        function decodeText(text) {
-            const txt = document.createElement('textarea');
-            txt.innerHTML = text;
-            return txt.value;
-        }
-
-        const assetUrls = {
-            bgFront: "https://cdn.jsdelivr.net/gh/suyomsvlemitra/AI-Images@Suyoms-images/Frint_site_image-transformed.png",
-            bgBack: "https://cdn.jsdelivr.net/gh/suyomsvlemitra/AI-Images@Suyoms-images/Back_Side-transformed.png",
-            agriLogo: "https://cdn.jsdelivr.net/gh/suyomsvlemitra/AI-Images@Suyoms-images/agri_stack_logo copy.png",
-            mhGovLogo: "https://cdn.jsdelivr.net/gh/suyomsvlemitra/AI-Images@Suyoms-images/mh gov logo.PNG",
-            ashokStambh: "https://cdn.jsdelivr.net/gh/suyomsvlemitra/AI-Images@Suyoms-images/566566.png"
-        };
-
-        let landData = [
-            { state: 'MH', dist: 'Jalgaon', subDist: 'Pachora', village: 'Pachora', sno: '102', ss: '4', area: '0.500' }
-        ];
-
-        function loadAssets(callback) {
-            let loaded = 0;
-            const keys = Object.keys(assetUrls);
-            
-            keys.forEach(key => {
-                const img = new Image();
-                img.crossOrigin = "Anonymous";
-                img.src = assetUrls[key];
-                
-                img.onload = () => {
-                    assets[key] = img;
-                    loaded++;
-                    renderCards();
-                    if (loaded === keys.length && callback) callback();
-                };
-                
-                img.onerror = () => {
-                    loaded++;
-                    renderCards();
-                    if (loaded === keys.length && callback) callback();
-                };
-            });
-        }
-
-        function drawRoundedCardBorder(ctx, w, h, radius) {
-            ctx.beginPath();
-            ctx.moveTo(radius, 0);
-            ctx.lineTo(w - radius, 0);
-            ctx.quadraticCurveTo(w, 0, w, radius);
-            ctx.lineTo(w, h - radius);
-            ctx.quadraticCurveTo(w, h, w - radius, h);
-            ctx.lineTo(radius, h);
-            ctx.quadraticCurveTo(0, h, 0, h - radius);
-            ctx.lineTo(0, radius);
-            ctx.quadraticCurveTo(0, 0, radius, 0);
-            ctx.closePath();
-        }
-
-        function drawDottedCropBorder(ctx, w, h) {
-            ctx.save();
-            ctx.setLineDash([16 * S, 16 * S]);
-            ctx.strokeStyle = "#000000";
-            ctx.lineWidth = 1.5 * S;
-            drawRoundedCardBorder(ctx, w, h, 28 * S);
-            ctx.stroke();
-            ctx.restore();
-        }
-
-        function renderCards() {
-            renderFrontCard();
-            renderBackCard();
-        }
-
-        function drawRoundedRectPath(ctx, x, y, width, height, radius) {
-            ctx.beginPath();
-            ctx.moveTo(x + radius, y);
-            ctx.lineTo(x + width - radius, y);
-            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
-            ctx.lineTo(x + width, y + height - radius);
-            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
-            ctx.lineTo(x + radius, y + height);
-            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
-            ctx.lineTo(x, y + radius);
-            ctx.quadraticCurveTo(x, y, x + radius, y);
-            ctx.closePath();
-        }
-
-        function formatDOBForCard(dateString) {
-            if (!dateString) return "";
-            if (dateString.includes("-")) {
-                const parts = dateString.split("-");
-                if (parts.length === 3) return `${parts[2]}/${parts[1]}/${parts[0]}`;
-            }
-            return dateString;
-        }
-
-        function renderFrontCard() {
-            const canvas = document.getElementById('canvas-front');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            const w = canvas.width;
-            const h = canvas.height;
-
-            ctx.clearRect(0, 0, w, h);
-
-            ctx.save();
-            drawRoundedCardBorder(ctx, w, h, 28 * S);
-            ctx.clip();
-
-            ctx.fillStyle = "#ffffff";
-            ctx.fillRect(0, 0, w, h);
-
-            if (assets.bgFront) {
-                ctx.save();
-                ctx.globalAlpha = 0.28;
-                ctx.drawImage(assets.bgFront, 0, 0, w, h);
-                ctx.restore();
-            }
-
-            if (assets.agriLogo) ctx.drawImage(assets.agriLogo, 30 * S, 25 * S, 125 * S, 55 * S);
-            if (assets.ashokStambh) ctx.drawImage(assets.ashokStambh, 895 * S, 15 * S, 60 * S, 80 * S);
-
-            ctx.fillStyle = "#c2410c";
-            ctx.font = `bold ${30 * S}px ${FONT_DEVANAGARI}`;
-            ctx.textAlign = "center";
-            ctx.fillText(decodeText("भारत सरकार"), w / 2, 42 * S);
-
-            ctx.fillStyle = "#044e1b";
-            ctx.font = `800 ${40 * S}px ${FONT_SERIF}`;
-            ctx.fillText("Government of India", w / 2, 84 * S);
-
-            ctx.strokeStyle = "#000000";
-            ctx.lineWidth = 2.5 * S;
-            ctx.beginPath();
-            ctx.moveTo(10 * S, 105 * S);
-            ctx.lineTo(w - 10 * S, 105 * S);
-            ctx.stroke();
-
-            ctx.save();
-            ctx.translate(22 * S, 330 * S);
-            ctx.rotate(-Math.PI / 2);
-            ctx.fillStyle = "#000000";
-            ctx.font = `bold ${22 * S}px ${FONT_SERIF}`;
-            ctx.textAlign = "center";
-            const appDate = document.getElementById('in-approval-date').value;
-            ctx.fillText(`Approval Date : ${appDate}`, 0, 0);
-            ctx.restore();
-
-            const px = 50 * S, py = 145 * S, pw = 220 * S, ph = 275 * S, borderRadius = 12 * S;
-
-            ctx.save();
-            ctx.save();
-            drawRoundedRectPath(ctx, px, py, pw, ph, borderRadius);
-            ctx.clip();
-
-            if (userPhotoImg) {
-                ctx.drawImage(userPhotoImg, px, py, pw, ph);
-            } else {
-                ctx.fillStyle = "#e2e8f0";
-                ctx.fillRect(px, py, pw, ph);
-                ctx.fillStyle = "#64748b";
-                ctx.font = `bold ${24 * S}px ${FONT_SERIF}`;
-                ctx.textAlign = "center";
-                ctx.fillText("PHOTO", px + (pw / 2), py + (ph / 2));
-            }
-            ctx.restore();
-
-            ctx.strokeStyle = "#475569";
-            ctx.lineWidth = 2 * S;         
-            drawRoundedRectPath(ctx, px, py, pw, ph, borderRadius);
-            ctx.stroke();
-            ctx.restore();
-
-            ctx.textAlign = "left";
-            const txLabel = 295 * S;
-            const txValue = 460 * S;
-            let ty = 175 * S; // थोडे वर सरकवले जेवढे फिल्ड्स वाढले त्यानुसार
-            const lineGap = 37 * S; // अंतर थोडे कमी केले जेवढे कार्डवर बसू शकेल
-
-            const nameHn = decodeText(document.getElementById('in-name-hn').value);
-            const nameEn = document.getElementById('in-name-en').value;
-            const gender = document.getElementById('in-gender').value;
-            const rawDob = document.getElementById('in-dob').value;
-            const dob = formatDOBForCard(rawDob);
-            const areaType = document.getElementById('in-area-type').value;
-            const aadhaar = document.getElementById('in-aadhaar').value;
-            const mobile = document.getElementById('in-mobile').value; // मोबाईल नंबर व्हॅल्यू
-            const farmerId = document.getElementById('in-farmer-id').value;
-
-            // मोबाईल नंबर फील्ड लिस्टमध्ये समाविष्ट केले आहे
-            const fields = [
-                { label: decodeText("नाव"), val: nameHn, fontLabel: `bold ${26 * S}px ${FONT_DEVANAGARI}`, fontVal: `bold ${26 * S}px ${FONT_DEVANAGARI}` },
-                { label: "Name", val: nameEn, fontLabel: `bold ${25 * S}px ${FONT_SERIF}`, fontVal: `bold ${25 * S}px ${FONT_SERIF}` },
-                { label: "Gender", val: gender, fontLabel: `bold ${24 * S}px ${FONT_SERIF}`, fontVal: `bold ${24 * S}px ${FONT_SERIF}` },
-                { label: "DOB", val: dob, fontLabel: `bold ${24 * S}px ${FONT_SERIF}`, fontVal: `bold ${24 * S}px ${FONT_SERIF}` },
-                { label: "Area", val: areaType, fontLabel: `bold ${24 * S}px ${FONT_SERIF}`, fontVal: `bold ${24 * S}px ${FONT_SERIF}` },
-                { label: "Aadhaar", val: aadhaar, fontLabel: `bold ${24 * S}px ${FONT_SERIF}`, fontVal: `bold ${24 * S}px ${FONT_SERIF}` },
-                { label: "Mobile", val: mobile, fontLabel: `bold ${24 * S}px ${FONT_SERIF}`, fontVal: `bold ${24 * S}px ${FONT_SERIF}` }
-            ];
-
-            fields.forEach(f => {
-                ctx.fillStyle = "#000000";
-                ctx.font = f.fontLabel;
-                ctx.fillText(f.label, txLabel, ty);
-
-                ctx.font = f.fontVal;
-                ctx.fillText(f.val, txValue, ty);
-                ty += lineGap;
-            });
-
-            try {
-                const qx = 730 * S, qy = 280 * S, qw = 220 * S, qh = 220 * S;
-                const qrCanvas = document.createElement('canvas');
-                
-                const qrDataText = `Farmer ID: ${farmerId}\nनाव (मराठी): ${nameHn}\nName (English): ${nameEn}\nलिंग (Gender): ${gender}\nजन्म तारीख (DOB): ${dob}\nक्षेत्र (Area): ${areaType}\nआधार: ${aadhaar}\nमोबाईल: ${mobile}\nसंपूर्ण पत्ता (Full Address): ${document.getElementById('in-address').value}`;
-                
-                new QRious({
-                    element: qrCanvas,
-                    size: 440,
-                    value: qrDataText,
-                    level: 'H'
-                });
-                ctx.drawImage(qrCanvas, qx, qy, qw, qh);
-                ctx.strokeStyle = "#000000";
-                ctx.lineWidth = 1.5 * S;
-                ctx.strokeRect(qx, qy, qw, qh);
-            } catch (e) {
-                console.warn("QR Error:", e);
-            }
-
-            ctx.fillStyle = "#044e1b";
-            ctx.font = `900 ${42 * S}px ${FONT_SERIF}`;
-            ctx.textAlign = "center";
-            ctx.fillText(`Farmer ID : ${farmerId}`, w / 2, h - (90 * S));
-
-            ctx.strokeStyle = "#b45309";
-            ctx.lineWidth = 6 * S;
-            ctx.beginPath();
-            ctx.moveTo(10 * S, h - (68 * S));
-            ctx.lineTo(w - (10 * S), h - (68 * S));
-            ctx.stroke();
-
-            ctx.fillStyle = "#000000";
-            ctx.font = `bold ${30 * S}px ${FONT_SERIF}`;
-            ctx.textAlign = "center";
-            ctx.fillText("Maharashtra Farmer Registry", w / 2, h - (20 * S));
-
-            ctx.restore();
-            drawDottedCropBorder(ctx, w, h);
-        }
-
-        function renderBackCard() {
-            const canvas = document.getElementById('canvas-back');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            const w = canvas.width;
-            const h = canvas.height;
-
-            ctx.clearRect(0, 0, w, h);
-
-            ctx.save();
-            drawRoundedCardBorder(ctx, w, h, 28 * S);
-            ctx.clip();
-
-            ctx.fillStyle = "#ffffff";
-            ctx.fillRect(0, 0, w, h);
-
-            if (assets.bgBack) {
-                ctx.save();
-                ctx.globalAlpha = 0.28;
-                ctx.drawImage(assets.bgBack, 0, 0, w, h);
-                ctx.restore();
-            }
-
-            if (assets.agriLogo) ctx.drawImage(assets.agriLogo, 30 * S, 25 * S, 125 * S, 55 * S);
-            if (assets.mhGovLogo) ctx.drawImage(assets.mhGovLogo, 885 * S, 15 * S, 75 * S, 75 * S);
-
-            ctx.fillStyle = "#c2410c";
-            ctx.font = `bold ${28 * S}px ${FONT_DEVANAGARI}`;
-            ctx.textAlign = "center";
-            ctx.fillText(decodeText("कृषी व शेतकरी कल्याण मंत्रालय"), w / 2, 42 * S);
-
-            ctx.fillStyle = "#044e1b";
-            ctx.font = `800 ${34 * S}px ${FONT_SERIF}`;
-            ctx.fillText("Ministry of Agri & Farmers Welfare", w / 2, 80 * S);
-
-            ctx.strokeStyle = "#000000";
-            ctx.lineWidth = 2.5 * S;
-            ctx.beginPath();
-            ctx.moveTo(10 * S, 105 * S);
-            ctx.lineTo(w - (10 * S), 105 * S);
-            ctx.stroke();
-
-            ctx.save();
-            ctx.translate(22 * S, 330 * S);
-            ctx.rotate(-Math.PI / 2);
-            ctx.fillStyle = "#000000";
-            ctx.font = `bold ${22 * S}px ${FONT_SERIF}`;
-            ctx.textAlign = "center";
-            const downDate = document.getElementById('in-download-date').value;
-            ctx.fillText(`Download Date : ${downDate}`, 0, 0);
-            ctx.restore();
-
-            const address = decodeText(document.getElementById('in-address').value);
-            ctx.textAlign = "left";
-            ctx.font = `bold ${26 * S}px ${FONT_SERIF}`;
-            ctx.fillStyle = "#000000";
-            ctx.fillText("Address:", 60 * S, 138 * S);
-
-            ctx.font = `bold ${24 * S}px ${FONT_SERIF}`;
-            ctx.fillText(address, 60 * S, 168 * S);
-
-            const startX = 50 * S;
-            let startY = 205 * S;
-            const tableW = 910 * S;
-            const rowH = 52 * S;
-
-            ctx.strokeStyle = "#000000";
-            ctx.lineWidth = 2 * S;
-
-            const cols = [
-                { title: "State", width: 100 * S },
-                { title: "District", width: 140 * S },
-                { title: "Sub Dist", width: 150 * S },
-                { title: "Village", width: 180 * S },
-                { title: "S.No", width: 110 * S },
-                { title: "Khata", width: 110 * S },
-                { title: "Area (Ha)", width: 120 * S }
-            ];
-
-            ctx.fillStyle = "#a7f3d0";
-            ctx.fillRect(startX, startY, tableW, rowH);
-            ctx.strokeRect(startX, startY, tableW, rowH);
-
-            ctx.font = `bold ${24 * S}px ${FONT_SERIF}`;
-            ctx.fillStyle = "#064e3b";
-            let curX = startX;
-
-            cols.forEach((col) => {
-                ctx.textAlign = "center";
-                ctx.fillText(col.title, curX + (col.width / 2), startY + (33 * S));
-                curX += col.width;
-            });
-
-            curX = startX;
-            cols.forEach((col) => {
-                ctx.strokeRect(curX, startY, col.width, rowH);
-                curX += col.width;
-            });
-
-            startY += rowH;
-            ctx.font = `bold ${24 * S}px ${FONT_SERIF}`;
-
-            landData.forEach((row) => {
-                const vals = [row.state, row.dist, row.subDist, row.village, row.sno, row.ss, row.area];
-                let cX = startX;
-
-                vals.forEach((val, cIdx) => {
-                    ctx.fillStyle = "#ffffff";
-                    ctx.fillRect(cX, startY, cols[cIdx].width, rowH);
-                    ctx.strokeRect(cX, startY, cols[cIdx].width, rowH);
-
-                    ctx.textAlign = "center";
-                    ctx.fillStyle = "#000000";
-                    ctx.fillText(val || '-', cX + (cols[cIdx].width / 2), startY + (33 * S));
-                    cX += cols[cIdx].width;
-                });
-                startY += rowH;
-            });
-
-            ctx.fillStyle = "#b91c1c";
-            ctx.font = `bold ${20 * S}px ${FONT_DEVANAGARI}`;
-            ctx.textAlign = "center";
-            ctx.fillText(decodeText("* टीप: हे कार्ड केवळ वैयक्तिक वापरासाठी आहे; हे सरकारी कार्ड नाही."), w / 2, 552 * S);
-
-            ctx.strokeStyle = "#b45309";
-            ctx.lineWidth = 6 * S;
-            ctx.beginPath();
-            ctx.moveTo(10 * S, h - (68 * S));
-            ctx.lineTo(w - (10 * S), h - (68 * S));
-            ctx.stroke();
-
-            ctx.fillStyle = "#000000";
-            ctx.font = `900 ${25 * S}px ${FONT_AWESOME}`;
-            ctx.textAlign = "left";
-            ctx.fillText("\uf095", 50 * S, h - (20 * S));
-            
-            ctx.font = `bold ${26 * S}px ${FONT_SERIF}`;
-            ctx.fillText("020 25712712", 85 * S, h - (20 * S));
-
-            ctx.font = `900 ${25 * S}px ${FONT_AWESOME}`;
-            ctx.textAlign = "right";
-            ctx.fillText("\uf0ac", 650 * S, h - (20 * S));
-
-            ctx.font = `bold ${26 * S}px ${FONT_SERIF}`;
-            ctx.textAlign = "right";
-            ctx.fillText("www.mhfr.agristack.gov.in", 960 * S, h - (20 * S));
-
-            ctx.restore();
-            drawDottedCropBorder(ctx, w, h);
-        }
-
-        function handlePhotoUpload(e) {
-            const file = e.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(evt) {
-                    const img = new Image();
-                    img.onload = function() {
-                        userPhotoImg = img;
-                        document.getElementById('form-photo-img').src = evt.target.result;
-                        document.getElementById('form-photo-img').classList.remove('hidden');
-                        document.getElementById('form-photo-icon').classList.add('hidden');
-                        renderCards();
-                    };
-                    img.src = evt.target.result;
-                };
-                reader.readAsDataURL(file);
-            }
-        }
-
-        function renderLandInputs() {
-            const container = document.getElementById('land-rows-container');
-            if (!container) return;
-            container.innerHTML = '';
-            landData.forEach((item, index) => {
-                const tr = document.createElement('tr');
-                tr.className = "border-b border-[#E8C68E]/60 text-[10px] hover:bg-[#FFF9EC] transition-colors";
-                tr.innerHTML = `
-                    <td class="p-1"><input type="text" value="${item.state}" oninput="updateLandData(${index}, 'state', this.value)" class="w-full bg-[#FFFDF7] border border-[#E8C68E] p-1 rounded text-[#3B160E] focus:border-[#8A151E] outline-none"></td>
-                    <td class="p-1"><input type="text" value="${item.dist}" oninput="updateLandData(${index}, 'dist', this.value)" class="w-full bg-[#FFFDF7] border border-[#E8C68E] p-1 rounded text-[#3B160E] focus:border-[#8A151E] outline-none"></td>
-                    <td class="p-1"><input type="text" value="${item.subDist}" oninput="updateLandData(${index}, 'subDist', this.value)" class="w-full bg-[#FFFDF7] border border-[#E8C68E] p-1 rounded text-[#3B160E] focus:border-[#8A151E] outline-none"></td>
-                    <td class="p-1"><input type="text" value="${item.village}" oninput="updateLandData(${index}, 'village', this.value)" class="w-full bg-[#FFFDF7] border border-[#E8C68E] p-1 rounded text-[#3B160E] focus:border-[#8A151E] outline-none"></td>
-                    <td class="p-1"><input type="text" value="${item.sno}" oninput="updateLandData(${index}, 'sno', this.value)" class="w-full bg-[#FFFDF7] border border-[#E8C68E] p-1 rounded text-[#3B160E] focus:border-[#8A151E] outline-none"></td>
-                    <td class="p-1"><input type="text" value="${item.ss}" oninput="updateLandData(${index}, 'ss', this.value)" class="w-full bg-[#FFFDF7] border border-[#E8C68E] p-1 rounded text-[#3B160E] focus:border-[#8A151E] outline-none"></td>
-                    <td class="p-1"><input type="text" value="${item.area}" oninput="updateLandData(${index}, 'area', this.value)" class="w-full bg-[#FFFDF7] border border-[#E8C68E] p-1 rounded text-[#3B160E] focus:border-[#8A151E] outline-none"></td>
-                    <td class="p-1 text-center"><button onclick="removeLandRow(${index})" class="text-[#C81018] hover:text-[#6E1018] font-bold bg-[#FDF2DF] hover:bg-[#F7E5C0] p-1.5 rounded transition-colors"><i class="fas fa-trash-alt"></i></button></td>
-                `;
-                container.appendChild(tr);
-            });
-            renderCards();
-        }
-
-        function addLandRow() {
-            landData.push({ state: 'MH', dist: '', subDist: '', village: '', sno: '', ss: '', area: '' });
-            renderLandInputs();
-        }
-
-        function removeLandRow(i) {
-            landData.splice(i, 1);
-            renderLandInputs();
-        }
-
-        function updateLandData(i, key, val) {
-            landData[i][key] = val;
-            renderCards();
-        }
-
-        function downloadImage(canvasId, filename) {
-            const canvas = document.getElementById(canvasId);
-            const link = document.createElement('a');
-            link.download = filename;
-            link.href = canvas.toDataURL('image/png', 1.0);
-            link.click();
-        }
-
-        function downloadPDF() {
-            const { jsPDF } = window.jspdf;
-            const pdf = new jsPDF({
-                orientation: 'portrait',
-                unit: 'mm',
-                format: 'a4',
-                compress: true
-            });
-
-            const frontCanvas = document.getElementById('canvas-front');
-            const backCanvas = document.getElementById('canvas-back');
-
-            const imgFront = frontCanvas.toDataURL('image/png', 1.0);
-            const imgBack = backCanvas.toDataURL('image/png', 1.0);
-
-            pdf.addImage(imgFront, 'PNG', 12, 20, 90, 56.8, undefined, 'FAST');
-            pdf.addImage(imgBack, 'PNG', 108, 20, 90, 56.8, undefined, 'FAST');
-
-            pdf.save('AgriStack_Smart_Card_Ultra_HD.pdf');
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            const today = new Date();
-            const dd = String(today.getDate()).padStart(2, '0');
-            const mm = String(today.getMonth() + 1).padStart(2, '0');
-            const yyyy = today.getFullYear();
-            const formattedDate = dd + '/' + mm + '/' + yyyy;
-            
-            document.getElementById('in-approval-date').value = formattedDate;
-            document.getElementById('in-download-date').value = formattedDate;
-
-            renderLandInputs();
-            document.fonts.ready.then(() => {
-                renderCards();
-            });
-            loadAssets();
-        });
-    </script>
+      </div>
+      <label for="pdf-file" class="shrink-0 cursor-pointer suy-btn-primary text-xs font-bold px-4 py-2 rounded-lg">
+        <i class="fas fa-upload mr-1"></i> PDF Upload
+      </label>
+      <input type="file" id="pdf-file" accept="application/pdf,.pdf" class="hidden" onchange="handlePDFUpload(event)">
+    </div>
+    <div class="pdf-progress"><div id="pdf-progress-bar"></div></div>
+    <div id="pdf-status" class="pdf-status">PDF निवडा — OCR Auto Fill तयार आहे.</div>
+  </div>
+
+  <!-- Photo Upload -->
+  <div class="flex items-center gap-4 bg-[#FFF9EC] p-3 rounded-xl border border-[#E8C68E]">
+    <div class="w-14 h-16 bg-white border border-[#E8C68E] rounded-lg flex items-center justify-center overflow-hidden shadow-sm shrink-0">
+      <img id="form-photo-img" class="w-full h-full object-cover hidden">
+      <i id="form-photo-icon" class="fas fa-user text-[#C81018]/40 text-2xl"></i>
+    </div>
+    <div>
+      <label class="block text-xs font-semibold text-[#3B160E] mb-1">शेतकऱ्याचा फोटो बदला</label>
+      <input type="file" id="photo-file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+      <button type="button" onclick="document.getElementById(&#39;photo-file&#39;).click()" class="suy-btn-primary text-xs font-semibold px-4 py-1.5 rounded-lg">
+        <i class="fas fa-camera mr-1"></i> फोटो अपलोड करा
+      </button>
+    </div>
+  </div>
+
+  <!-- Basic Details Grid -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+    <div>
+      <label class="text-[#6E1018] font-semibold">Farmer ID*</label>
+      <input type="text" id="in-farmer-id" value="9876 5432 1010" class="w-full p-2 bg-[#FFFDF7] border border-[#E8C68E] rounded-lg text-[#3B160E] mt-1 focus:border-[#8A151E] focus:ring-2 focus:ring-[#E8C68E]/60 outline-none transition-all shadow-sm" oninput="renderCards()">
+    </div>
+    <div>
+      <label class="text-[#6E1018] font-semibold">नाव (मराठी)*</label>
+      <input type="text" id="in-name-hn" value="रमेश बाबुराव पाटील" class="w-full p-2 bg-[#FFFDF7] border border-[#E8C68E] rounded-lg text-[#3B160E] mt-1 focus:border-[#8A151E] focus:ring-2 focus:ring-[#E8C68E]/60 outline-none transition-all shadow-sm" oninput="renderCards()">
+    </div>
+    <div>
+      <label class="text-[#6E1018] font-semibold">Name (English)*</label>
+      <input type="text" id="in-name-en" value="Ramesh Baburao Patil" class="w-full p-2 bg-[#FFFDF7] border border-[#E8C68E] rounded-lg text-[#3B160E] mt-1 focus:border-[#8A151E] focus:ring-2 focus:ring-[#E8C68E]/60 outline-none transition-all shadow-sm" oninput="renderCards()">
+    </div>
+    <div>
+      <label class="text-[#6E1018] font-semibold">लिंग (Gender)*</label>
+      <select id="in-gender" class="w-full p-2 bg-[#FFFDF7] border border-[#E8C68E] rounded-lg text-[#3B160E] mt-1 focus:border-[#8A151E] focus:ring-2 focus:ring-[#E8C68E]/60 outline-none transition-all shadow-sm cursor-pointer" onchange="renderCards()">
+        <option value="Male" selected>Male</option>
+        <option value="Female">Female</option>
+      </select>
+    </div>
+
+    <div>
+      <label class="text-[#6E1018] font-semibold">जन्म तारीख (DOB)*</label>
+      <input type="date" id="in-dob" value="1980-08-15" class="w-full p-2 bg-[#FFFDF7] border border-[#E8C68E] rounded-lg text-[#3B160E] mt-1 focus:border-[#8A151E] focus:ring-2 focus:ring-[#E8C68E]/60 outline-none transition-all shadow-sm cursor-pointer" onchange="renderCards()">
+    </div>
+
+    <div>
+      <label class="text-[#6E1018] font-semibold">क्षेत्र (Area)*</label>
+      <select id="in-area-type" class="w-full p-2 bg-[#FFFDF7] border border-[#E8C68E] rounded-lg text-[#3B160E] mt-1 focus:border-[#8A151E] focus:ring-2 focus:ring-[#E8C68E]/60 outline-none transition-all shadow-sm cursor-pointer" onchange="renderCards()">
+        <option value="Rural" selected>Rural (ग्रामीण)</option>
+        <option value="Urban">Urban (शहरी)</option>
+      </select>
+    </div>
+
+    <div>
+      <label class="text-[#6E1018] font-semibold">आधार क्रमांक*</label>
+      <input type="text" id="in-aadhaar" value="[Aadhaar Redacted]" class="w-full p-2 bg-[#FFFDF7] border border-[#E8C68E] rounded-lg text-[#3B160E] mt-1 focus:border-[#8A151E] focus:ring-2 focus:ring-[#E8C68E]/60 outline-none transition-all shadow-sm" oninput="renderCards()">
+    </div>
+
+    <!-- नवीन मोबाईल नंबर इनपुट फील्ड -->
+    <div>
+      <label class="text-[#6E1018] font-semibold">मोबाईल नंबर (Mobile)*</label>
+      <input type="text" id="in-mobile" value="9876543210" class="w-full p-2 bg-[#FFFDF7] border border-[#E8C68E] rounded-lg text-[#3B160E] mt-1 focus:border-[#8A151E] focus:ring-2 focus:ring-[#E8C68E]/60 outline-none transition-all shadow-sm" oninput="renderCards()">
+    </div>
+
+    <div>
+      <label class="text-[#6E1018] font-semibold flex justify-between">
+        Approval Date* <span class="text-[9px] text-[#14532D] font-bold">(Auto)</span>
+      </label>
+      <input type="text" id="in-approval-date" class="w-full p-2 bg-[#FFF9EC] border border-[#E8C68E] rounded-lg text-[#3B160E] mt-1 focus:border-[#8A151E] outline-none shadow-sm" oninput="renderCards()">
+    </div>
+
+    <div class="sm:col-span-2">
+      <label class="text-[#6E1018] font-semibold flex justify-between">
+        Download Date* <span class="text-[9px] text-[#14532D] font-bold">(Auto)</span>
+      </label>
+      <input type="text" id="in-download-date" class="w-full p-2 bg-[#FFF9EC] border border-[#E8C68E] rounded-lg text-[#3B160E] mt-1 focus:border-[#8A151E] outline-none shadow-sm" oninput="renderCards()">
+    </div>
+
+    <div class="sm:col-span-2">
+      <label class="text-[#6E1018] font-semibold">संपूर्ण पत्ता (Full Address)*</label>
+      <textarea id="in-address" rows="2" class="w-full p-2 bg-[#FFFDF7] border border-[#E8C68E] rounded-lg text-[#3B160E] mt-1 focus:border-[#8A151E] focus:ring-2 focus:ring-[#E8C68E]/60 outline-none transition-all shadow-sm resize-none" oninput="renderCards()">A/P. Pachora, Tal. Pachora, Dist. Jalgaon - 424201</textarea>
+    </div>
+  </div>
+
+  <!-- Land Details Table Input -->
+  <div class="pt-2">
+    <div class="flex justify-between items-center mb-2">
+      <span class="text-xs font-bold text-[#6E1018] flex items-center gap-1">
+        <i class="fas fa-table text-[#C81018]"></i> जमीन धारणा तपशील
+      </span>
+      <button type="button" onclick="addLandRow()" class="suy-btn-primary text-[10px] font-bold px-3 py-1.5 rounded-md">
+        <i class="fas fa-plus"></i> Row जोडा
+      </button>
+    </div>
+    <div class="overflow-x-auto border border-[#E8C68E] rounded-xl shadow-sm bg-white">
+      <table class="w-full min-w-[520px] text-[10px] text-left text-[#3B160E]">
+        <thead class="bg-[#FDF2DF] text-[#6E1018] font-bold border-b border-[#E8C68E]">
+          <tr>
+            <th class="p-2">State</th>
+            <th class="p-2">Dist</th>
+            <th class="p-2">Sub Dist</th>
+            <th class="p-2">Village</th>
+            <th class="p-2">S No.</th>
+            <th class="p-2">Khata -</th>
+            <th class="p-2">Area</th>
+            <th class="p-2 text-center"><i class="fas fa-cog"></i></th>
+          </tr>
+        </thead>
+        <tbody id="land-rows-container"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- Live Canvas Preview Section -->
+<div class="lg:col-span-6 space-y-6 flex flex-col items-center">
+
+  <div class="suy-panel p-4 sm:p-6 rounded-2xl w-full flex flex-col items-center gap-5 relative overflow-hidden">
+
+    <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-[#8A151E] via-[#FFD426] to-[#6E1018]"></div>
+
+    <h2 class="text-sm font-bold text-[#6E1018] uppercase tracking-wider self-start border-b border-[#E8C68E] w-full pb-2 flex flex-wrap gap-2 items-center justify-between pt-1">
+      <span><i class="fas fa-eye text-[#C81018] mr-1"></i> Live Card Preview (HD Render)</span>
+      <span class="text-[10px] bg-[#14532D] text-[#FFD426] border border-[#FFD426] px-2.5 py-0.5 rounded-full font-bold shadow-sm">Ultra HD 600 DPI</span>
+    </h2>
+
+    <!-- Live HD Canvases -->
+    <div class="space-y-6 flex flex-col items-center w-full bg-[#FFF9EC] py-4 px-3 rounded-xl border border-[#E8C68E]">
+      <div class="w-full flex flex-col items-center">
+        <span class="text-xs font-bold text-[#6E1018] mb-2 block text-center">Front Side (समोरील बाजू)</span>
+        <canvas id="canvas-front" width="2022" height="1276" class="canvas-card"></canvas>
+      </div>
+      <div class="w-full flex flex-col items-center">
+        <span class="text-xs font-bold text-[#6E1018] mb-2 block text-center">Back Side (मागील बाजू)</span>
+        <canvas id="canvas-back" width="2022" height="1276" class="canvas-card"></canvas>
+      </div>
+    </div>
+
+    <!-- Action Download Buttons -->
+    <div class="w-full space-y-3 pt-2">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button onclick="download4x6PDF()" class="suy-btn-maroon font-bold py-2.5 rounded-xl flex items-center justify-center gap-2 text-xs">
+          <i class="fas fa-file-pdf text-sm"></i> 4×6 PDF डाउनलोड
+        </button>
+        <button onclick="downloadPDF()" class="suy-btn-primary font-bold py-2.5 rounded-xl flex items-center justify-center gap-2 text-xs">
+          <i class="fas fa-file-pdf text-sm"></i> HD PDF डाउनलोड
+        </button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button onclick="downloadImage(&#39;canvas-front&#39;, &#39;AgriStack_Card_Front_HD.png&#39;)" class="suy-btn-outline font-bold py-2 rounded-xl text-xs flex items-center justify-center gap-2 shadow-sm">
+          <i class="fas fa-image"></i> Front HD Image
+        </button>
+        <button onclick="downloadImage(&#39;canvas-back&#39;, &#39;AgriStack_Card_Back_HD.png&#39;)" class="suy-btn-outline font-bold py-2 rounded-xl text-xs flex items-center justify-center gap-2 shadow-sm">
+          <i class="fas fa-image"></i> Back HD Image
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</main>
+
+<script>
+let userPhotoImg = null;
+let assets = {};
+
+const FONT_DEVANAGARI = "'Noto Sans Devanagari', 'Arial', sans-serif";
+const FONT_SERIF = "'Times New Roman', 'Georgia', serif";
+const FONT_AWESOME = '"Font Awesome 6 Free", "FontAwesome"';
+
+const S = 2.0;
+
+function decodeText(text) {
+const txt = document.createElement('textarea');
+txt.innerHTML = text;
+return txt.value;
+}
+
+const assetUrls = {
+bgFront: "https://cdn.jsdelivr.net/gh/suyomsvlemitra/AI-Images@Suyoms-images/Frint_site_image-transformed.png",
+bgBack: "https://cdn.jsdelivr.net/gh/suyomsvlemitra/AI-Images@Suyoms-images/Back_Side-transformed.png",
+agriLogo: "https://cdn.jsdelivr.net/gh/suyomsvlemitra/AI-Images@Suyoms-images/agri_stack_logo copy.png",
+mhGovLogo: "https://cdn.jsdelivr.net/gh/suyomsvlemitra/AI-Images@Suyoms-images/mh gov logo copy.png",
+ashokStambh: "https://cdn.jsdelivr.net/gh/suyomsvlemitra/AI-Images@Suyoms-images/56656.png"
+};
+
+let landData = [
+{ state: 'MH', dist: 'Jalgaon', subDist: 'Pachora', village: 'Pachora', sno: '102', ss: '4', khata: '', area: '0.500' }
+];
+
+function loadAssets(callback) {
+let loaded = 0;
+const keys = Object.keys(assetUrls);
+
+keys.forEach(key => {
+const img = new Image();
+img.crossOrigin = "Anonymous";
+img.src = assetUrls[key];
+
+img.onload = () => {
+assets[key] = img;
+loaded++;
+renderCards();
+if (loaded === keys.length && callback) callback();
+};
+
+img.onerror = () => {
+loaded++;
+renderCards();
+if (loaded === keys.length && callback) callback();
+};
+});
+}
+
+function drawRoundedCardBorder(ctx, w, h, radius) {
+ctx.beginPath();
+ctx.moveTo(radius, 0);
+ctx.lineTo(w - radius, 0);
+ctx.quadraticCurveTo(w, 0, w, radius);
+ctx.lineTo(w, h - radius);
+ctx.quadraticCurveTo(w, h, w - radius, h);
+ctx.lineTo(radius, h);
+ctx.quadraticCurveTo(0, h, 0, h - radius);
+ctx.lineTo(0, radius);
+ctx.quadraticCurveTo(0, 0, radius, 0);
+ctx.closePath();
+}
+
+function drawDottedCropBorder(ctx, w, h) {
+ctx.save();
+ctx.setLineDash([16 * S, 16 * S]);
+ctx.strokeStyle = "#000000";
+ctx.lineWidth = 1.5 * S;
+drawRoundedCardBorder(ctx, w, h, 28 * S);
+ctx.stroke();
+ctx.restore();
+}
+
+function renderCards() {
+renderFrontCard();
+renderBackCard();
+}
+
+function drawRoundedRectPath(ctx, x, y, width, height, radius) {
+ctx.beginPath();
+ctx.moveTo(x + radius, y);
+ctx.lineTo(x + width - radius, y);
+ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+ctx.lineTo(x + width, y + height - radius);
+ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+ctx.lineTo(x + radius, y + height);
+ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+ctx.lineTo(x, y + radius);
+ctx.quadraticCurveTo(x, y, x + radius, y);
+ctx.closePath();
+}
+
+function formatDOBForCard(dateString) {
+if (!dateString) return "";
+if (dateString.includes("-")) {
+const parts = dateString.split("-");
+if (parts.length === 3) return `${parts[2]}/${parts[1]}/${parts[0]}`;
+}
+return dateString;
+}
+
+function renderFrontCard() {
+const canvas = document.getElementById('canvas-front');
+if (!canvas) return;
+const ctx = canvas.getContext('2d');
+const w = canvas.width;
+const h = canvas.height;
+
+ctx.clearRect(0, 0, w, h);
+
+ctx.save();
+drawRoundedCardBorder(ctx, w, h, 28 * S);
+ctx.clip();
+
+ctx.fillStyle = "#ffffff";
+ctx.fillRect(0, 0, w, h);
+
+if (assets.bgFront) {
+ctx.save();
+ctx.globalAlpha = 0.28;
+ctx.drawImage(assets.bgFront, 0, 0, w, h);
+ctx.restore();
+}
+
+if (assets.agriLogo) ctx.drawImage(assets.agriLogo, 30 * S, 25 * S, 125 * S, 55 * S);
+if (assets.ashokStambh) ctx.drawImage(assets.ashokStambh, 895 * S, 15 * S, 60 * S, 80 * S);
+
+ctx.fillStyle = "#c2410c";
+ctx.font = `bold ${30 * S}px ${FONT_DEVANAGARI}`;
+ctx.textAlign = "center";
+ctx.fillText(decodeText("शेतकरी वैयक्तिक ओळखपत्र"), w / 2, 42 * S);
+
+ctx.fillStyle = "#044e1b";
+ctx.font = `800 ${40 * S}px ${FONT_SERIF}`;
+ctx.fillText("Farmer Personal Identity Card", w / 2, 84 * S);
+
+ctx.strokeStyle = "#000000";
+ctx.lineWidth = 2.5 * S;
+ctx.beginPath();
+ctx.moveTo(10 * S, 105 * S);
+ctx.lineTo(w - 10 * S, 105 * S);
+ctx.stroke();
+
+ctx.save();
+ctx.translate(22 * S, 330 * S);
+ctx.rotate(-Math.PI / 2);
+ctx.fillStyle = "#000000";
+ctx.font = `bold ${22 * S}px ${FONT_SERIF}`;
+ctx.textAlign = "center";
+const appDate = document.getElementById('in-approval-date').value;
+ctx.fillText(`Approval Date : ${appDate}`, 0, 0);
+ctx.restore();
+
+const px = 50 * S, py = 145 * S, pw = 220 * S, ph = 275 * S, borderRadius = 12 * S;
+
+ctx.save();
+ctx.save();
+drawRoundedRectPath(ctx, px, py, pw, ph, borderRadius);
+ctx.clip();
+
+if (userPhotoImg) {
+ctx.drawImage(userPhotoImg, px, py, pw, ph);
+} else {
+ctx.fillStyle = "#e2e8f0";
+ctx.fillRect(px, py, pw, ph);
+ctx.fillStyle = "#64748b";
+ctx.font = `bold ${24 * S}px ${FONT_SERIF}`;
+ctx.textAlign = "center";
+ctx.fillText("PHOTO", px + (pw / 2), py + (ph / 2));
+}
+ctx.restore();
+
+ctx.strokeStyle = "#475569";
+ctx.lineWidth = 2 * S;
+drawRoundedRectPath(ctx, px, py, pw, ph, borderRadius);
+ctx.stroke();
+ctx.restore();
+
+ctx.textAlign = "left";
+const txLabel = 295 * S;
+const txValue = 460 * S;
+let ty = 175 * S; // थोडे वर सरकवले जेवढे फिल्ड्स वाढले त्यानुसार
+const lineGap = 37 * S; // अंतर थोडे कमी केले जेवढे कार्डवर बसू शकेल
+
+const nameHn = decodeText(document.getElementById('in-name-hn').value);
+const nameEn = document.getElementById('in-name-en').value;
+const gender = document.getElementById('in-gender').value;
+const rawDob = document.getElementById('in-dob').value;
+const dob = formatDOBForCard(rawDob);
+const areaType = document.getElementById('in-area-type').value;
+const aadhaar = document.getElementById('in-aadhaar').value;
+const mobile = document.getElementById('in-mobile').value; // मोबाईल नंबर व्हॅल्यू
+const farmerId = document.getElementById('in-farmer-id').value;
+
+// मोबाईल नंबर फील्ड लिस्टमध्ये समाविष्ट केले आहे
+const fields = [
+{ label: decodeText("नाव"), val: nameHn, fontLabel: `bold ${26 * S}px ${FONT_DEVANAGARI}`, fontVal: `bold ${26 * S}px ${FONT_DEVANAGARI}` },
+{ label: "Name", val: nameEn, fontLabel: `bold ${25 * S}px ${FONT_SERIF}`, fontVal: `bold ${25 * S}px ${FONT_SERIF}` },
+{ label: "Gender", val: gender, fontLabel: `bold ${24 * S}px ${FONT_SERIF}`, fontVal: `bold ${24 * S}px ${FONT_SERIF}` },
+{ label: "DOB", val: dob, fontLabel: `bold ${24 * S}px ${FONT_SERIF}`, fontVal: `bold ${24 * S}px ${FONT_SERIF}` },
+{ label: "Area", val: areaType, fontLabel: `bold ${24 * S}px ${FONT_SERIF}`, fontVal: `bold ${24 * S}px ${FONT_SERIF}` },
+{ label: "Aadhaar", val: aadhaar, fontLabel: `bold ${24 * S}px ${FONT_SERIF}`, fontVal: `bold ${24 * S}px ${FONT_SERIF}` },
+{ label: "Mobile", val: mobile, fontLabel: `bold ${24 * S}px ${FONT_SERIF}`, fontVal: `bold ${24 * S}px ${FONT_SERIF}` }
+];
+
+fields.forEach(f => {
+ctx.fillStyle = "#000000";
+ctx.font = f.fontLabel;
+ctx.fillText(f.label, txLabel, ty);
+
+ctx.font = f.fontVal;
+ctx.fillText(f.val, txValue, ty);
+ty += lineGap;
+});
+
+try {
+const qx = 730 * S, qy = 280 * S, qw = 220 * S, qh = 220 * S;
+const qrCanvas = document.createElement('canvas');
+
+const qrDataText = `Farmer ID: ${farmerId}
+नाव (मराठी): ${nameHn}
+Name (English): ${nameEn}
+लिंग (Gender): ${gender}
+जन्म तारीख (DOB): ${dob}
+क्षेत्र (Area): ${areaType}
+आधार: ${aadhaar}
+मोबाईल: ${mobile}
+संपूर्ण पत्ता (Full Address): ${document.getElementById('in-address').value}
+Enrollment No: ${pdfExtraData.enrollmentNo || ''}
+Caste Category: ${pdfExtraData.casteCategory || ''}
+Age: ${pdfExtraData.age || ''}
+Identifier (English): ${pdfExtraData.identifierEn || ''}
+Identifier (Local): ${pdfExtraData.identifierLocal || ''}
+Email: ${pdfExtraData.email || ''}
+Address (Local): ${pdfExtraData.addressLocal || ''}
+Farmer Type: ${pdfExtraData.farmerType || ''}
+Occupation: ${pdfExtraData.occupation || ''}
+Caste Certificate: ${pdfExtraData.casteCertificate || ''}
+PAN: ${pdfExtraData.pan || ''}
+Minority Religion: ${pdfExtraData.minorityReligion || ''}
+KCC Number: ${pdfExtraData.kccNumber || ''}
+KCC Amount: ${pdfExtraData.kccAmount || ''}
+KCC Bank: ${pdfExtraData.kccBank || ''}
+Bank Name: ${pdfExtraData.bankName || ''}
+Branch Code: ${pdfExtraData.branchCode || ''}
+IFSC: ${pdfExtraData.ifsc || ''}
+Bank Account: ${pdfExtraData.accountNumber || ''}
+Disabilities: ${pdfExtraData.disabilities || ''}
+Consent Date: ${pdfExtraData.consentDate || ''}`;
+
+new QRious({
+element: qrCanvas,
+size: 440,
+value: qrDataText,
+level: 'H'
+});
+ctx.drawImage(qrCanvas, qx, qy, qw, qh);
+ctx.strokeStyle = "#000000";
+ctx.lineWidth = 1.5 * S;
+ctx.strokeRect(qx, qy, qw, qh);
+} catch (e) {
+console.warn("QR Error:", e);
+}
+
+ctx.fillStyle = "#044e1b";
+ctx.font = `900 ${42 * S}px ${FONT_SERIF}`;
+ctx.textAlign = "center";
+ctx.fillText(`Farmer ID : ${farmerId}`, w / 2, h - (90 * S));
+
+ctx.strokeStyle = "#b45309";
+ctx.lineWidth = 6 * S;
+ctx.beginPath();
+ctx.moveTo(10 * S, h - (68 * S));
+ctx.lineTo(w - (10 * S), h - (68 * S));
+ctx.stroke();
+
+ctx.fillStyle = "#000000";
+ctx.font = `bold ${30 * S}px ${FONT_SERIF}`;
+ctx.textAlign = "center";
+ctx.fillText("Maharashtra Farmer Registry", w / 2, h - (20 * S));
+
+ctx.restore();
+drawDottedCropBorder(ctx, w, h);
+}
+
+function renderBackCard() {
+const canvas = document.getElementById('canvas-back');
+if (!canvas) return;
+const ctx = canvas.getContext('2d');
+const w = canvas.width;
+const h = canvas.height;
+
+ctx.clearRect(0, 0, w, h);
+
+ctx.save();
+drawRoundedCardBorder(ctx, w, h, 28 * S);
+ctx.clip();
+
+ctx.fillStyle = "#ffffff";
+ctx.fillRect(0, 0, w, h);
+
+if (assets.bgBack) {
+ctx.save();
+ctx.globalAlpha = 0.28;
+ctx.drawImage(assets.bgBack, 0, 0, w, h);
+ctx.restore();
+}
+
+if (assets.agriLogo) ctx.drawImage(assets.agriLogo, 30 * S, 25 * S, 125 * S, 55 * S);
+if (assets.mhGovLogo) ctx.drawImage(assets.mhGovLogo, 885 * S, 15 * S, 75 * S, 75 * S);
+
+ctx.fillStyle = "#c2410c";
+ctx.font = `bold ${28 * S}px ${FONT_DEVANAGARI}`;
+ctx.textAlign = "center";
+ctx.fillText(decodeText("शेतीची माहित"), w / 2, 42 * S);
+
+ctx.fillStyle = "#044e1b";
+ctx.font = `800 ${34 * S}px ${FONT_SERIF}`;
+ctx.fillText("Information about agriculture", w / 2, 80 * S);
+
+ctx.strokeStyle = "#000000";
+ctx.lineWidth = 2.5 * S;
+ctx.beginPath();
+ctx.moveTo(10 * S, 105 * S);
+ctx.lineTo(w - (10 * S), 105 * S);
+ctx.stroke();
+
+ctx.save();
+ctx.translate(22 * S, 330 * S);
+ctx.rotate(-Math.PI / 2);
+ctx.fillStyle = "#000000";
+ctx.font = `bold ${22 * S}px ${FONT_SERIF}`;
+ctx.textAlign = "center";
+const downDate = document.getElementById('in-download-date').value;
+ctx.fillText(`Download Date : ${downDate}`, 0, 0);
+ctx.restore();
+
+const address = decodeText(document.getElementById('in-address').value);
+ctx.textAlign = "left";
+ctx.font = `bold ${26 * S}px ${FONT_SERIF}`;
+ctx.fillStyle = "#000000";
+ctx.fillText("Address:", 60 * S, 138 * S);
+
+ctx.font = `bold ${24 * S}px ${FONT_SERIF}`;
+ctx.fillText(address, 60 * S, 168 * S);
+
+const startX = 50 * S;
+let startY = 205 * S;
+const tableW = 910 * S;
+const rowH = 52 * S;
+
+ctx.strokeStyle = "#000000";
+ctx.lineWidth = 2 * S;
+
+const cols = [
+{ title: "State", width: 100 * S },
+{ title: "District", width: 140 * S },
+{ title: "Sub Dist", width: 150 * S },
+{ title: "Village", width: 180 * S },
+{ title: "S No.", width: 150 * S },
+{ title: "Khata -", width: 80 * S },
+{ title: "Area (Ha)", width: 110 * S }
+];
+
+ctx.fillStyle = "#a7f3d0";
+ctx.fillRect(startX, startY, tableW, rowH);
+ctx.strokeRect(startX, startY, tableW, rowH);
+
+ctx.font = `bold ${24 * S}px ${FONT_SERIF}`;
+ctx.fillStyle = "#064e3b";
+let curX = startX;
+
+cols.forEach((col) => {
+ctx.textAlign = "center";
+ctx.fillText(col.title, curX + (col.width / 2), startY + (33 * S));
+curX += col.width;
+});
+
+curX = startX;
+cols.forEach((col) => {
+ctx.strokeRect(curX, startY, col.width, rowH);
+curX += col.width;
+});
+
+startY += rowH;
+ctx.font = `bold ${24 * S}px ${FONT_SERIF}`;
+
+landData.forEach((row) => {
+const vals = [row.state, row.dist, row.subDist, row.village, [row.sno, row.ss].filter(v => String(v || "").trim()).join(" / "), row.khata || "-", row.area];
+let cX = startX;
+
+vals.forEach((val, cIdx) => {
+ctx.fillStyle = "#ffffff";
+ctx.fillRect(cX, startY, cols[cIdx].width, rowH);
+ctx.strokeRect(cX, startY, cols[cIdx].width, rowH);
+
+ctx.textAlign = "center";
+ctx.fillStyle = "#000000";
+ctx.fillText(val || '-', cX + (cols[cIdx].width / 2), startY + (33 * S));
+cX += cols[cIdx].width;
+});
+startY += rowH;
+});
+
+ctx.fillStyle = "#b91c1c";
+ctx.font = `bold ${20 * S}px ${FONT_DEVANAGARI}`;
+ctx.textAlign = "center";
+ctx.fillText(decodeText("* टीप: हे कार्ड केवळ वैयक्तिक वापरासाठी आहे; हे सरकारी / शासकीय कार्ड नाही."), w / 2, 550 * S);
+
+ctx.font = `bold ${19 * S}px ${FONT_SERIF}`;
+
+
+ctx.strokeStyle = "#b45309";
+ctx.lineWidth = 6 * S;
+ctx.beginPath();
+ctx.moveTo(10 * S, h - (68 * S));
+ctx.lineTo(w - (10 * S), h - (68 * S));
+ctx.stroke();
+
+ctx.fillStyle = "#000000";
+ctx.font = `900 ${25 * S}px ${FONT_AWESOME}`;
+ctx.textAlign = "left";
+ctx.fillText("\uf095", 50 * S, h - (20 * S));
+
+ctx.font = `bold ${26 * S}px ${FONT_SERIF}`;
+ctx.fillText("020 25712712", 85 * S, h - (20 * S));
+
+ctx.font = `900 ${25 * S}px ${FONT_AWESOME}`;
+ctx.textAlign = "right";
+ctx.fillText("\uf0ac", 650 * S, h - (20 * S));
+
+ctx.font = `bold ${26 * S}px ${FONT_SERIF}`;
+ctx.textAlign = "right";
+ctx.fillText("www.mhfr.agristack.gov.in", 960 * S, h - (20 * S));
+
+ctx.restore();
+drawDottedCropBorder(ctx, w, h);
+}
+
+/* =========================================================
+PDF AUTO-FILL ENGINE
+- Reads PDF with PDF.js
+- Uses embedded PDF text when available
+- Falls back to Tesseract OCR for scanned/image PDFs
+- Auto-fills existing form fields + land table
+========================================================= */
+
+let pdfExtraData = {
+enrollmentNo: "",
+casteCategory: "",
+age: "",
+identifierEn: "",
+identifierLocal: "",
+email: "",
+addressLocal: "",
+farmerType: "",
+occupation: "",
+casteCertificate: "",
+pan: "",
+minorityReligion: "",
+kccNumber: "",
+kccAmount: "",
+kccBank: "",
+bankName: "",
+branchCode: "",
+ifsc: "",
+accountNumber: "",
+disabilities: "",
+consentDate: ""
+};
+
+function setPDFStatus(message, progress = null, error = false) {
+const el = document.getElementById('pdf-status');
+const bar = document.getElementById('pdf-progress-bar');
+if (el) {
+el.textContent = message;
+el.style.color = error ? '#C81018' : '#6E1018';
+}
+if (bar && progress !== null) {
+bar.style.width = Math.max(0, Math.min(100, progress)) + '%';
+}
+}
+
+function cleanOCRText(text) {
+return (text || "")
+.replace(/\r/g, "")
+.replace(/[\u00a0]/g, " ")
+.replace(/[ \t]+/g, " ")
+.replace(/\n{3,}/g, "\n\n")
+.trim();
+}
+
+function cleanEnglishName(value) {
+return String(value || "").replace(/[|¦]/g, "I").replace(/\s+/g, " ").replace(/^[^A-Za-z]+|[^A-Za-z.' -]+$/g, "").trim();
+}
+function getFarmerEnglishName() {
+const input = document.getElementById("in-name-en");
+return cleanEnglishName(input ? input.value : "") || "Farmer";
+}
+function safeFileName(value) {
+return cleanEnglishName(value).replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "") || "Farmer";
+}
+
+function firstMatch(text, patterns) {
+for (const pattern of patterns) {
+const m = text.match(pattern);
+if (m && m[1]) return m[1].trim();
+}
+return "";
+}
+
+function normalizeDateForInput(value) {
+if (!value) return "";
+const s = String(value).trim();
+let m = s.match(/^(\d{4})[\/.\-](\d{1,2})[\/.\-](\d{1,2})$/);
+if (m) return `${m[1]}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')}`;
+m = s.match(/(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})/);
+if (!m) return "";
+return `${m[3]}-${String(m[2]).padStart(2, '0')}-${String(m[1]).padStart(2, '0')}`;
+}
+
+function normalizeDisplayDate(value) {
+if (!value) return "";
+const m = value.match(/(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})/);
+return m ? `${String(m[1]).padStart(2,'0')}/${String(m[2]).padStart(2,'0')}/${m[3]}` : value;
+}
+
+function extractBetweenLabel(text, label, nextLabels) {
+const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const next = nextLabels.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+const re = new RegExp(escaped + '\\s*[:\\-]?\\s*(.*?)\\s*(?=' + next + '|$)', 'is');
+const m = text.match(re);
+return m ? m[1].replace(/\s+/g, ' ').trim() : "";
+}
+
+function parseFarmerPDF(textPages) {
+ const pages = (textPages || []).map(t => String(t || "").replace(/\u00a0/g," ").replace(/[ \t]+/g," ").replace(/\n+/g," ").trim());
+ const all = pages.join(" \n "), p1 = pages[0] || "", p2 = pages.slice(1).join(" ");
+ const data = {};
+ const pick = (patterns, text=all) => firstMatch(text, patterns);
+ data.enrollmentNo = pick([/(?:Farmer\s+enrollment\s+(?:number|no\.?)|Enrollment\s+(?:Number|No\.?))\s*[:\-]?\s*([A-Za-z0-9_\/\-]+)/i]);
+ data.farmerId = pick([/(?:Farmer\s*ID|Farmer\s*Id\s*Number)\s*[:\-]?\s*([0-9]{6,20})/i]);
+ data.nameEn = cleanEnglishName(pick([/(?:Farmer\s+Name\s+as\s+per\s+Aadhaar\s+in\s+English|Farmer\s+Name)\s*[:\-]?\s*(.+?)(?=\s+Farmer['’]?s?\s+Name\s+in\s+Local|\s+Gender\b|$)/i]));
+ data.nameLocal = pick([/Farmer['’]?s?\s+Name\s+in\s+Local\s+Language\s*[:\-]?\s*(.+?)(?=\s+Gender\b|$)/i]);
+ data.gender = pick([/\bGender\s*[:\-]?\s*(Female|Male|Other|स्त्री|पुरुष|महिला|इतर)\b/i]);
+ data.dob = pick([/(?:Date\s+of\s+Birth|DOB|Birth\s+Date)\s*[:\-]?\s*((?:\d{1,4})[\/.\-]\d{1,2}[\/.\-]\d{1,4})/i]);
+ data.casteCategory = pick([/Caste\s+Category\s*[:\-]?\s*([A-Za-z]+)/i]);
+ data.age = pick([/\bAge\s*[:\-]?\s*(\d{1,3})\b/i]);
+ data.identifierEn = extractBetweenLabel(all,"Identifier Name In English",["Identifier Name in Local Language","Mobile Number","Contact Details"]);
+ data.identifierLocal = extractBetweenLabel(all,"Identifier Name in Local Language",["Contact Details","Mobile Number","Address","Farmer Bank"]);
+ data.mobile = pick([/(?:Mobile\s+Number|Mobile|Phone)\s*[:\-]?\s*([6-9]\d{9})/i]);
+ data.email = pick([/(?:Email\s+Address|Email)\s*[:\-]?\s*([A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,})/i]);
+ data.addressEn = extractBetweenLabel(p2 || all,"Address In English",["Address In Local Language","Farmer type","Farmer Type","Land Ownership Details"]);
+ data.addressLocal = extractBetweenLabel(p2 || all,"Address In Local Language",["Farmer type","Farmer Type","Occupations","Land Ownership Details"]);
+ data.farmerType = pick([/Farmer\s+type\s*[:\-]?\s*(Rural|Urban|[A-Za-z]+)/i],p2 || all);
+ data.occupation = extractBetweenLabel(p2 || all,"Occupations",["Land Ownership Details","Annexure"]);
+ data.casteCertificate = extractBetweenLabel(all,"Farmer Caste Certificate Number/ID",["Farmer Pan Number","Minority Religion"]);
+ data.pan = extractBetweenLabel(all,"Farmer Pan Number",["Minority Religion","Kisan Credit Card Number"]);
+ data.minorityReligion = extractBetweenLabel(all,"Minority Religion",["Kisan Credit Card Number","Kisan Credit Card Amount"]);
+ data.kccNumber = extractBetweenLabel(all,"Kisan Credit Card Number (KCC)",["Kisan Credit Card Amount","Kisan Credit Card Bank Name"]);
+ data.kccAmount = extractBetweenLabel(all,"Kisan Credit Card Amount",["Kisan Credit Card Bank Name","Bank Name"]);
+ data.kccBank = extractBetweenLabel(all,"Kisan Credit Card Bank Name",["Bank Name","Bank Branch Code"]);
+ data.bankName = extractBetweenLabel(all,"Bank Name",["Bank Branch Code","IFSC Code"]);
+ data.branchCode = extractBetweenLabel(all,"Bank Branch Code",["IFSC Code","Bank Account Number"]);
+ data.ifsc = extractBetweenLabel(all,"IFSC Code",["Bank Account Number","Farmer Disabilities"]);
+ data.accountNumber = extractBetweenLabel(all,"Bank Account Number",["Farmer Disabilities"]);
+ data.disabilities = extractBetweenLabel(all,"Farmer Disabilities",["Consent Date","Date"]);
+ data.consentDate = pick([/(?:Consent\s+Date|Date)\s*[:\-]?\s*(\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{4})/i]);
+ for (const k of Object.keys(data)) if (typeof data[k] === "string") data[k] = data[k].replace(/\s{2,}/g," ").replace(/^[\s:;\-|]+|[\s:;\-|]+$/g,"").trim();
+ return data;
+}
+function setInputValue(id, value, trigger = true) {
+const el = document.getElementById(id);
+if (!el || value === undefined || value === null || value === "") return false;
+el.value = value;
+if (trigger) el.dispatchEvent(new Event('input', { bubbles: true }));
+return true;
+}
+
+function applyExtractedFarmerData(data) {
+let changed = 0;
+
+if (data.farmerId) changed += setInputValue('in-farmer-id', data.farmerId) ? 1 : 0;
+if (data.nameEn) changed += setInputValue('in-name-en', data.nameEn) ? 1 : 0;
+if (data.nameLocal) changed += setInputValue('in-name-hn', data.nameLocal) ? 1 : 0;
+if (data.mobile) changed += setInputValue('in-mobile', data.mobile) ? 1 : 0;
+
+if (data.gender) {
+const gender = /female|woman|स्त्री|महिला/i.test(data.gender) ? 'Female' : 'Male';
+const el = document.getElementById('in-gender');
+if (el) {
+el.value = gender;
+el.dispatchEvent(new Event('change', { bubbles: true }));
+changed++;
+}
+}
+
+if (data.dob) {
+const dob = normalizeDateForInput(data.dob);
+if (dob) {
+changed += setInputValue('in-dob', dob) ? 1 : 0;
+}
+}
+
+// The supplied card has Rural/Urban, while the registration PDF does not
+// explicitly provide that field. Keep the current value unless a clear
+// urban/rural value is present in the PDF.
+if (data.areaType) changed += setInputValue('in-area-type', data.areaType) ? 1 : 0;
+
+if (data.addressEn) changed += setInputValue('in-address', data.addressEn) ? 1 : 0;
+
+const consentDate = normalizeDisplayDate(data.consentDate);
+if (consentDate) {
+changed += setInputValue('in-approval-date', consentDate) ? 1 : 0;
+changed += setInputValue('in-download-date', consentDate) ? 1 : 0;
+}
+
+// Keep all additional PDF fields available to the QR and future use.
+pdfExtraData = {
+enrollmentNo: data.enrollmentNo || "",
+casteCategory: data.casteCategory || "",
+age: data.age || "",
+identifierEn: data.identifierEn || "",
+identifierLocal: data.identifierLocal || "",
+email: data.email || "",
+addressLocal: data.addressLocal || "",
+farmerType: data.farmerType || "",
+occupation: data.occupation || "",
+casteCertificate: data.casteCertificate || "",
+pan: data.pan || "",
+minorityReligion: data.minorityReligion || "",
+kccNumber: data.kccNumber || "",
+kccAmount: data.kccAmount || "",
+kccBank: data.kccBank || "",
+bankName: data.bankName || "",
+branchCode: data.branchCode || "",
+ifsc: data.ifsc || "",
+accountNumber: data.accountNumber || "",
+disabilities: data.disabilities || "",
+consentDate: data.consentDate || ""
+};
+
+if (data.farmerId || data.nameEn || data.nameLocal || data.mobile || data.addressEn) {
+renderCards();
+}
+
+return changed;
+}
+
+function parseLandFromOCR(text) {
+  // Isolated parser for Land Ownership Details only; other features remain untouched.
+  const raw = String(text || '').replace(/\u00a0/g, ' ');
+  const start = raw.search(/Land\s+Ownership\s+Details/i);
+  let section = start >= 0 ? raw.slice(start + 'Land Ownership Details'.length) : raw;
+  const end = section.search(/Consent\s+by\s+Farmer|Annexure/i);
+  if (end >= 0) section = section.slice(0, end);
+  const flat = section.replace(/MAHARA\s*[_|¦-]?\s*SHTRA/gi, ' MAHARASHTRA ')
+    .replace(/MAHARAS\s*HTRA/gi, ' MAHARASHTRA ')
+    .replace(/[|¦_]/g, ' ').replace(/[\t\r]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const districts = 'DHULE|JALGAON|NASHIK|NANDURBAR|PUNE|AKOLA|BULDHANA|AMRAVATI|AHILYANAGAR|CHHATRAPATI\\s+SAMBHAJINAGAR';
+  const marker = new RegExp('\\b(' + districts + ')\\b', 'ig');
+  const matches = [...flat.matchAll(marker)];
+  const rows = [];
+  const clean = v => String(v || '').replace(/\s+/g, ' ').replace(/^[\s:;,]+|[\s:;,]+$/g, '').trim();
+  for (let i = 0; i < matches.length && rows.length < 5; i++) {
+    const m = matches[i];
+    const chunk = flat.slice(m.index, i + 1 < matches.length ? matches[i + 1].index : flat.length);
+    const row = chunk.match(new RegExp('^(' + districts + ')\\s+([A-Za-z][A-Za-z.\\-]{1,30})\\s+([A-Za-z][A-Za-z-]{2,})\\s+(\\d{1,6})\\s+([0-9]{1,4}(?:\\s*\\/\\s*[\\p{L}\\p{N}*-]+)?|[*-])[\\s\\S]{0,350}?(\\d{1,3}\\.\\d{3,6})', 'iu'));
+    if (!row) continue;
+    const subDist = clean(row[2]);
+    const villagePrefix = clean(row[3]);
+    const sno = clean(row[4]);
+    const ss = clean(row[5]).replace(/\s*\/\s*/g, '/');
+    const area = clean(row[6]);
+    // OCR can split a village cell across columns: "Chhadw" appears before S No.,
+    // while "el (korde)" appears after the area. Rejoin these fragments per row.
+    const suffix = chunk.match(/\b(el)\b[\s\S]{0,120}?\(\s*(korde)\s*\)/i) || chunk.match(/\b([A-Za-z]{1,12})\s*\(\s*([A-Za-z]{2,})\s*\)/i);
+    const village = suffix ? clean(villagePrefix + suffix[1] + ' (' + suffix[2] + ')') : villagePrefix;
+    rows.push({ state: 'MAHARASHTRA', dist: clean(m[1]), subDist, village, sno, ss, area });
+  }
+  return rows.slice(0, 5);
+}
+
+function applyLandFromPDF(textPages) {
+const p2 = (textPages || []).slice(1).join("\n") || (textPages || []).join("\n");
+const land = parseLandFromOCR(p2) ;
+
+// Targeted parsing for the supplied Farmer Registry layout.
+if (!land.length) {
+const m = p2.match(
+/(?:MAHARAS\s*HTRA|MAHARASHTRA|MH)\s+(DHULE|JALGAON|NASHIK|NANDURBAR|PUNE|AKOLA|BULDHANA|AMRAVATI|AHILYANAGAR)\s+([A-Za-z][A-Za-z.'()-]*)\s+([A-Za-z][A-Za-z.'() -]+?)\s+(\d{1,6})\s+([*\-0-9A-Za-z/ब-ह़-ॿ]+)[\s\S]{0,180}?(\d+\.\d{3,})/is
+);
+if (m) {
+land.push({
+state: 'MAHARASHTRA',
+dist: m[1] || '',
+subDist: m[2] || '',
+village: m[3] || '',
+sno: m[4] || '',
+ss: m[5] || '',
+area: m[6] || ''
+});
+}
+}
+
+if (land.length) {
+landData = land.slice(0, 5).map(r => ({
+state: r.state || 'MH',
+dist: r.dist || '',
+subDist: r.subDist || '',
+village: r.village || '',
+sno: r.sno || '',
+ss: r.ss || '',
+khata: r.khata || '',
+area: r.area || ''
+}));
+renderLandInputs();
+return true;
+}
+return false;
+}
+
+async function getPDFPageCanvas(page, scale = 1.7) {
+const viewport = page.getViewport({ scale });
+const canvas = document.createElement('canvas');
+canvas.width = Math.ceil(viewport.width);
+canvas.height = Math.ceil(viewport.height);
+const ctx = canvas.getContext('2d', { willReadFrequently: true });
+await page.render({ canvasContext: ctx, viewport }).promise;
+return canvas;
+}
+
+async function extractPDFTextLayer(page) {
+try {
+const content = await page.getTextContent();
+return content.items.map(item => item.str).join(' ').trim();
+} catch (e) {
+return "";
+}
+}
+
+async function cropFarmerPhotoFromFirstPage(canvas) {
+// The supplied Farmer Registration PDF places the photo at the top-right.
+// Crop proportionally so the feature also works if page resolution changes.
+try {
+const sx = Math.floor(canvas.width * 0.886);
+const sy = Math.floor(canvas.height * 0.199);
+const sw = Math.floor(canvas.width * 0.083);
+const sh = Math.floor(canvas.height * 0.148);
+
+const crop = document.createElement('canvas');
+crop.width = Math.max(120, sw);
+crop.height = Math.max(150, sh);
+const c = crop.getContext('2d');
+c.drawImage(canvas, sx, sy, sw, sh, 0, 0, crop.width, crop.height);
+
+const img = new Image();
+img.onload = () => {
+userPhotoImg = img;
+const preview = document.getElementById('form-photo-img');
+const icon = document.getElementById('form-photo-icon');
+if (preview) {
+preview.src = crop.toDataURL('image/jpeg', 0.95);
+preview.classList.remove('hidden');
+}
+if (icon) icon.classList.add('hidden');
+renderCards();
+};
+img.src = crop.toDataURL('image/jpeg', 0.95);
+} catch (e) {
+console.warn("PDF photo crop failed:", e);
+}
+}
+
+async function handlePDFUpload(e) {
+const file = e.target.files && e.target.files[0];
+if (!file) return;
+
+if (!/\.pdf$/i.test(file.name) && file.type !== 'application/pdf') {
+setPDFStatus("कृपया फक्त PDF file upload करा.", 0, true);
+return;
+}
+
+try {
+if (!window.pdfjsLib) throw new Error("PDF.js load झालेले नाही.");
+if (!window.Tesseract) throw new Error("OCR library load झालेले नाही.");
+
+setPDFStatus("PDF वाचत आहे...", 5);
+
+const buffer = await file.arrayBuffer();
+const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
+const totalPages = pdf.numPages;
+const textPages = [];
+let firstCanvas = null;
+let hasUsefulText = false;
+
+// First try native PDF text. This is faster for digital PDFs.
+for (let p = 1; p <= totalPages; p++) {
+const page = await pdf.getPage(p);
+const t = await extractPDFTextLayer(page);
+textPages.push(t);
+if (t && t.length > 80) hasUsefulText = true;
+setPDFStatus(`PDF text तपासत आहे... Page ${p}/${totalPages}`, 5 + Math.round((p / totalPages) * 15));
+}
+
+// Always render the first page for the farmer photo.
+firstCanvas = await getPDFPageCanvas(await pdf.getPage(1), 2.0);
+await cropFarmerPhotoFromFirstPage(firstCanvas);
+
+// OCR also runs when a PDF has only a partial text layer.
+const nativeData = parseFarmerPDF(textPages);
+const needsOCR = !hasUsefulText || !(nativeData.farmerId && nativeData.nameEn && nativeData.dob && nativeData.gender);
+if (needsOCR) {
+const worker = await Tesseract.createWorker("eng+mar", 1, {
+logger: m => {
+if (m && typeof m.progress === 'number') {
+const base = 20 + Math.round((m.progress || 0) * 65);
+setPDFStatus(`OCR चालू आहे... ${Math.round((m.progress || 0) * 100)}%`, base);
+}
+}
+});
+
+try {
+for (let p = 1; p <= totalPages; p++) {
+const page = await pdf.getPage(p);
+const canvas = p === 1 ? firstCanvas : await getPDFPageCanvas(page, 2.0);
+setPDFStatus(`OCR चालू आहे... Page ${p}/${totalPages}`, 20 + Math.round((p / totalPages) * 65));
+const result = await worker.recognize(canvas);
+const ocrText = result && result.data ? result.data.text : "";
+const nativeText = textPages[p - 1] || "";
+if (ocrText.trim().length > nativeText.trim().length || !nativeText.trim()) textPages[p - 1] = ocrText;
+}
+} finally {
+await worker.terminate();
+}
+}
+
+setPDFStatus("माहिती शोधून Form मध्ये भरत आहे...", 88);
+const data = parseFarmerPDF(textPages);
+const changed = applyExtractedFarmerData(data);
+const landChanged = applyLandFromPDF(textPages);
+
+// Keep OCR output accessible in QR without changing the visual card layout.
+window.lastPDFExtractedText = cleanOCRText(textPages.join("\n"));
+
+renderCards();
+
+const found = [];
+if (data.enrollmentNo) found.push("Enrollment");
+if (data.farmerId) found.push("Farmer ID");
+if (data.nameEn || data.nameLocal) found.push("Name");
+if (data.gender) found.push("Gender");
+if (data.dob) found.push("DOB");
+if (data.mobile) found.push("Mobile");
+if (data.addressEn) found.push("Address");
+if (landChanged) found.push("Land");
+
+if (found.length) {
+setPDFStatus(`✓ Auto Fill पूर्ण — ${found.join(", ")} भरले. OCR मधील इतर माहिती QR data मध्येही ठेवली आहे.`, 100);
+} else {
+setPDFStatus("PDF वाचला पण आवश्यक field ओळखता आले नाहीत. Clear/print PDF किंवा उच्च-गुणवत्तेचा scan वापरा.", 100, true);
+}
+
+} catch (err) {
+console.error("PDF Auto Fill Error:", err);
+setPDFStatus("PDF Auto Fill मध्ये error: " + (err.message || err), 0, true);
+}
+}
+
+function handlePhotoUpload(e) {
+const file = e.target.files[0];
+if (file) {
+const reader = new FileReader();
+reader.onload = function(evt) {
+const img = new Image();
+img.onload = function() {
+userPhotoImg = img;
+document.getElementById('form-photo-img').src = evt.target.result;
+document.getElementById('form-photo-img').classList.remove('hidden');
+document.getElementById('form-photo-icon').classList.add('hidden');
+renderCards();
+};
+img.src = evt.target.result;
+};
+reader.readAsDataURL(file);
+}
+}
+
+function renderLandInputs() {
+const container = document.getElementById('land-rows-container');
+if (!container) return;
+container.innerHTML = '';
+landData.forEach((item, index) => {
+const tr = document.createElement('tr');
+tr.className = "border-b border-[#E8C68E]/60 text-[10px] hover:bg-[#FFF9EC] transition-colors";
+tr.innerHTML = `
+<td class="p-1"><input type="text" value="${item.state}" oninput="updateLandData(${index}, 'state', this.value)" class="w-full bg-[#FFFDF7] border border-[#E8C68E] p-1 rounded text-[#3B160E] focus:border-[#8A151E] outline-none"></td>
+<td class="p-1"><input type="text" value="${item.dist}" oninput="updateLandData(${index}, 'dist', this.value)" class="w-full bg-[#FFFDF7] border border-[#E8C68E] p-1 rounded text-[#3B160E] focus:border-[#8A151E] outline-none"></td>
+<td class="p-1"><input type="text" value="${item.subDist}" oninput="updateLandData(${index}, 'subDist', this.value)" class="w-full bg-[#FFFDF7] border border-[#E8C68E] p-1 rounded text-[#3B160E] focus:border-[#8A151E] outline-none"></td>
+<td class="p-1"><input type="text" value="${item.village}" oninput="updateLandData(${index}, 'village', this.value)" class="w-full bg-[#FFFDF7] border border-[#E8C68E] p-1 rounded text-[#3B160E] focus:border-[#8A151E] outline-none"></td>
+<td class="p-1"><div class="flex gap-1"><input aria-label="S No." placeholder="S No." type="text" value="${item.sno}" oninput="updateLandData(${index}, 'sno', this.value)" class="w-1/2 min-w-0 bg-[#FFFDF7] border border-[#E8C68E] p-1 rounded text-[#3B160E] focus:border-[#8A151E] outline-none"><span>/</span><input aria-label="S/S No." placeholder="S/S No." type="text" value="${item.ss}" oninput="updateLandData(${index}, 'ss', this.value)" class="w-1/2 min-w-0 bg-[#FFFDF7] border border-[#E8C68E] p-1 rounded text-[#3B160E] focus:border-[#8A151E] outline-none"></div></td>
+<td class="p-1"><input aria-label="Khata Number" placeholder="Khata No." type="text" value="${item.khata || ''}" oninput="updateLandData(${index}, 'khata', this.value)" class="w-full bg-[#FFFDF7] border border-[#E8C68E] p-1 rounded text-[#3B160E] focus:border-[#8A151E] outline-none"></td>
+<td class="p-1"><input type="text" value="${item.area}" oninput="updateLandData(${index}, 'area', this.value)" class="w-full bg-[#FFFDF7] border border-[#E8C68E] p-1 rounded text-[#3B160E] focus:border-[#8A151E] outline-none"></td>
+<td class="p-1 text-center"><button onclick="removeLandRow(${index})" class="text-[#C81018] hover:text-[#6E1018] font-bold bg-[#FDF2DF] hover:bg-[#F7E5C0] p-1.5 rounded transition-colors"><i class="fas fa-trash-alt"></i></button></td>
+`;
+container.appendChild(tr);
+});
+renderCards();
+}
+
+function addLandRow() {
+if (landData.length >= 5) { alert('जास्तीत जास्त 5 जमीन नोंदी जोडता येतील.'); return; }
+landData.push({ state: 'MH', dist: '', subDist: '', village: '', sno: '', ss: '', area: '' });
+renderLandInputs();
+}
+
+function removeLandRow(i) {
+landData.splice(i, 1);
+renderLandInputs();
+}
+
+function updateLandData(i, key, val) {
+landData[i][key] = val;
+renderCards();
+}
+
+function downloadImage(canvasId, filename) {
+const canvas = document.getElementById(canvasId);
+const link = document.createElement('a');
+const side = /back/i.test(filename) ? 'Back' : 'Front';
+link.download = safeFileName(getFarmerEnglishName()) + '_Farmer_Smart_Card_' + side + '_HD.png';
+link.href = canvas.toDataURL('image/png', 1.0);
+link.click();
+}
+
+async function preparePDFCanvas() {
+  try {
+    await document.fonts.load("700 28px 'Noto Sans Devanagari'");
+    await document.fonts.load("700 28px Poppins");
+    await document.fonts.ready;
+  } catch (e) {
+    console.warn("Font loading notice:", e);
+  }
+  renderCards();
+}
+
+// 4×6 inch PDF: front and back on ONE page, stacked vertically.
+async function download4x6PDF() {
+  const { jsPDF } = window.jspdf;
+  await preparePDFCanvas();
+  const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: [101.6, 152.4], compress: true });
+  const frontCanvas = document.getElementById('canvas-front');
+  const backCanvas = document.getElementById('canvas-back');
+  const cardW = 90;
+  const cardH = 58;
+  const gap = 4;
+  const x = (101.6 - cardW) / 2;
+  const totalH = cardH * 2 + gap;
+  const y = (152.4 - totalH) / 2;
+  pdf.addImage(frontCanvas.toDataURL('image/png', 1.0), 'PNG', x, y, cardW, cardH, undefined, 'FAST');
+  pdf.addImage(backCanvas.toDataURL('image/png', 1.0), 'PNG', x, y + cardH + gap, cardW, cardH, undefined, 'FAST');
+  pdf.save(safeFileName(getFarmerEnglishName()) + '_Farmer_Smart_Card_4x6.pdf');
+}
+
+// HD PDF: keep A4 paper and both card sides on the same page; only reduce top blank space.
+async function downloadPDF() {
+  const { jsPDF } = window.jspdf;
+  await preparePDFCanvas();
+  const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
+  const frontCanvas = document.getElementById('canvas-front');
+  const backCanvas = document.getElementById('canvas-back');
+  const imgFront = frontCanvas.toDataURL('image/png', 1.0);
+  const imgBack = backCanvas.toDataURL('image/png', 1.0);
+  // Original A4 layout and card size retained; top position moved from 20 mm to 5 mm.
+  pdf.addImage(imgFront, 'PNG', 12, 5, 90, 58, undefined, 'FAST');
+  pdf.addImage(imgBack, 'PNG', 108, 5, 90, 58, undefined, 'FAST');
+  pdf.save(safeFileName(getFarmerEnglishName()) + '_Farmer_Smart_Card_HD.pdf');
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+const today = new Date();
+const dd = String(today.getDate()).padStart(2, '0');
+const mm = String(today.getMonth() + 1).padStart(2, '0');
+const yyyy = today.getFullYear();
+const formattedDate = dd + '/' + mm + '/' + yyyy;
+
+document.getElementById('in-approval-date').value = formattedDate;
+document.getElementById('in-download-date').value = formattedDate;
+
+renderLandInputs();
+document.fonts.ready.then(() => {
+renderCards();
+});
+loadAssets();
+});
+</script>
 
 
 </body></html>
