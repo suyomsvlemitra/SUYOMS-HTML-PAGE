@@ -1,0 +1,1374 @@
+<!DOCTYPE html><html lang="mr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>रहिवासी स्वयंघोषणापत्र (Residence Self-Declaration) जनरेटर</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#6E1018',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9E141C',
+        'light-on-primary-container': '#FFD426',
+        'light-secondary': '#8F1520',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F5E6C8',
+        'light-on-secondary-container': '#4E0A10',
+        'light-tertiary': '#C81018',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-surface': '#FBF0D9',
+        'light-surface-dim': '#EAD9B8',
+        'light-surface-bright': '#FFFDF7',
+        'light-surface-container-lowest': '#FFFDF7',
+        'light-surface-container-low': '#FFF9EC',
+        'light-surface-container': '#F5E6C8',
+        'light-surface-container-high': '#EFE0BE',
+        'light-surface-container-highest': '#E6D2A8',
+        'light-on-surface': '#2D0C0F',
+        'light-on-surface-variant': '#5C4043',
+        'light-outline': '#B8893A',
+        'light-outline-variant': '#E2B86B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'title': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'body': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'label': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+        'document-body': ['14px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'panel-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Noto+Serif+Devanagari:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <style>
+    body {
+      background-color: #FBF0D9 !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 6 L58 32 L32 58 L6 32 Z' fill='none' stroke='%236E1018' stroke-width='1.1' stroke-opacity='0.06'/%3E%3Ccircle cx='32' cy='32' r='2.5' fill='%23C81018' fill-opacity='0.06'/%3E%3C/svg%3E") !important;
+    }
+    header.bg-light-primary {
+      background: linear-gradient(135deg, #4E0A10 0%, #6E1018 55%, #8F1520 100%) !important;
+      border-bottom: 2px solid #E2B86B !important;
+      position: relative;
+    }
+    header.bg-light-primary::before {
+      content: "";
+      display: block;
+      height: 10px;
+      background-color: #4E0A10;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='10' viewBox='0 0 22 10'%3E%3Cpolygon points='11,1 21,9 1,9' fill='%23FFD426'/%3E%3Ccircle cx='11' cy='6.5' r='1.2' fill='%234E0A10'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      border-bottom: 1.5px solid #E2B86B;
+    }
+    header.bg-light-primary p.text-light-secondary-container {
+      color: #FFD426 !important;
+    }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    #print-area,
+    #print-area * {
+      font-family: 'Noto Serif Devanagari', 'Noto Sans Devanagari', serif;
+    }
+
+    #print-area {
+      transform-origin: top center;
+      transition: transform 0.2s ease;
+      color: #000000;
+      border: 2px solid #000000;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 8mm;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        overflow: visible !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      header,
+      #form-panel,
+      #preview-toolbar,
+      #toast-banner,
+      #camera-modal,
+      #print-window-frame {
+        display: none !important;
+      }
+      main,
+      #workspace-grid,
+      #preview-panel,
+      #preview-scroll-stage {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+      }
+      #print-area {
+        position: relative !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        box-sizing: border-box !important;
+        border: 2px solid #000000 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        padding: 24px 28px !important;
+        margin: 0 auto !important;
+        transform: none !important;
+        font-size: 14px !important;
+        line-height: 1.92 !important;
+        color: #000000 !important;
+        background: #ffffff !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      #stamp-preview-zone.hidden {
+        display: none !important;
+        height: 0 !important;
+      }
+      #stamp-preview-zone:not(.hidden) {
+        display: block !important;
+        height: 190px !important;
+        min-height: 190px !important;
+        max-height: 190px !important;
+        background: transparent !important;
+        border: none !important;
+        margin-bottom: 6px !important;
+      }
+      #stamp-visual {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- TOP ROYAL PURPLE HEADER -->
+  <header class="bg-light-primary text-light-on-primary border-b border-light-primary-container shadow-sm">
+    <div class="max-w-[1440px] mx-auto px-gutter-md lg:px-gutter-lg py-gutter-md flex flex-col lg:flex-row lg:items-center lg:justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-12 h-12 rounded-md bg-light-primary-container border border-light-secondary-container/40 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[26px] text-light-on-primary-container" aria-hidden="true">description</span>
+        </div>
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-primary text-balance">
+            रहिवासी स्वयंघोषणापत्र
+          </h1>
+          <p data-design-text-token="body-sm" class="text-body-sm text-light-secondary-container">
+            स्मार्ट मराठी रहिवासी स्वयंघोषणापत्र जनरेटर • थेट प्रिंट, PDF आणि Word (.docx) सपोर्टसह
+          </p>
+        </div>
+      </div>
+
+      <!-- ACTION TOOLBAR -->
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <!-- COMPONENT: button-with-icon -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="triggerPrint()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-secondary-container hover:text-light-on-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary transition-colors duration-state-change ease-state-change shadow-sm cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">print</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">प्रिंट करा</span>
+        </button>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="triggerPDFDownload()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-secondary-container hover:text-light-on-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary transition-colors duration-state-change ease-state-change shadow-sm cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">picture_as_pdf</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">PDF डाउनलोड</span>
+        </button>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="exportToWord()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-secondary-container hover:text-light-on-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary transition-colors duration-state-change ease-state-change shadow-sm cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">article</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Word डाउनलोड</span>
+        </button>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="saveFormData()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-secondary-container hover:text-light-on-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary transition-colors duration-state-change ease-state-change shadow-sm cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">सेव्ह करा</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto p-gutter-md lg:p-gutter-lg pb-24">
+    <div id="workspace-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- LEFT COLUMN: CONTROLS & MARATHI FORM -->
+      <section id="form-panel" class="lg:col-span-5 flex flex-col gap-gutter-md">
+
+        <!-- STAMP & TOP MARGIN CARD -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">verified</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">स्टॅम्प पेपर प्रिव्ह्यू निवडा</h2>
+            </div>
+            <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">प्रिंटमध्ये मोकळी जागा राहील</span>
+          </header>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+            <button type="button" onclick="changeStamp(&#39;10&#39;, this)" class="stamp-btn py-gutter-sm px-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-sm transition-colors duration-state-change ease-state-change cursor-pointer text-center">
+              ₹१० स्टॅम्प
+            </button>
+            <button type="button" onclick="changeStamp(&#39;20&#39;, this)" class="stamp-btn py-gutter-sm px-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-sm transition-colors duration-state-change ease-state-change cursor-pointer text-center">
+              ₹२० स्टॅम्प
+            </button>
+            <button type="button" onclick="changeStamp(&#39;50&#39;, this)" class="stamp-btn py-gutter-sm px-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-sm transition-colors duration-state-change ease-state-change cursor-pointer text-center">
+              ₹५० स्टॅम्प
+            </button>
+            <button type="button" onclick="changeStamp(&#39;100&#39;, this)" class="stamp-btn py-gutter-sm px-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-sm transition-colors duration-state-change ease-state-change cursor-pointer text-center">
+              ₹१०० स्टॅम्प
+            </button>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+            <button type="button" onclick="changeStamp(&#39;none&#39;, null)" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-sm transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">layers_clear</span>
+              <span>कोरा कागद (स्टॅम्पशिवाय)</span>
+            </button>
+
+            <div class="flex items-center gap-gutter-sm flex-1 sm:max-w-[230px]">
+              <span class="material-symbols-outlined text-[18px] text-light-primary shrink-0" aria-hidden="true">vertical_align_top</span>
+              <label for="input-top-space" class="text-label-sm font-label text-light-on-surface-variant shrink-0">वरील जागा:</label>
+              <input type="range" id="input-top-space" min="0" max="240" value="0" class="w-full accent-light-primary cursor-pointer">
+              <span id="space-val" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums shrink-0">0 px</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- APPLICANT DETAILS FORM CARD -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+            <div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">अर्जदाराची माहिती भरा</h2>
+              <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">इंग्रजीत टाईप करून Space दाबल्यास मराठीत रूपांतर होईल</p>
+            </div>
+            <label class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container cursor-pointer shrink-0">
+              <input type="checkbox" id="toggle-phonetic" checked class="rounded text-light-primary focus:ring-light-primary">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">translate</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">मराठी टायपिंग</span>
+            </label>
+          </header>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-sm">
+            <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="sm:col-span-4 flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">आदरार्थी</span>
+              <select id="input-title" class="w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+                <option value="श्री.">श्री.</option>
+                <option value="श्रीम.">श्रीम.</option>
+              </select>
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="sm:col-span-8 flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">अर्जदाराचे पूर्ण नाव</span>
+              <input type="text" id="input-applicant-name" value placeholder="उदा. योगेश शंकर पिंपळे" class="marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-sm">
+            <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="sm:col-span-4 flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">नाते</span>
+              <select id="input-relation" class="w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+                <option value="यांचा मुलगा">यांचा मुलगा</option>
+                <option value="यांची मुलगी">यांची मुलगी</option>
+                <option value="यांची पत्नी">यांची पत्नी</option>
+              </select>
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="sm:col-span-8 flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">वडिलांचे / पतीचे नाव</span>
+              <input type="text" id="input-father-name" value placeholder="उदा. शंकर पिंपळे" class="marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+            </label>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">वय (वर्षे)</span>
+              <input type="text" id="input-age" value placeholder="उदा. २५" class="marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">व्यवसाय</span>
+              <input type="text" id="input-occupation" value placeholder="उदा. शेतकरी / विद्यार्थी" class="marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+            </label>
+          </div>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">आधार कार्ड क्रमांक (असल्यास)</span>
+            <input type="text" id="input-aadhaar" value placeholder="उदा. १२३४ ५६७८ ९०१२" class="marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">राहणार</span>
+              <input type="text" id="input-residence" value placeholder="गाव / शहर" class="marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">तालुका (ता.)</span>
+              <input type="text" id="input-taluka" value placeholder="पाचोरा" class="marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">जिल्हा (जि.)</span>
+              <input type="text" id="input-dist" value placeholder="जळगांव" class="marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+            <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">रहिवासी प्रकार</span>
+              <select id="input-res-type" class="w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+                <option value="कायम">कायम</option>
+                <option value="तात्पुरता">तात्पुरता</option>
+                <option value="कायम/तात्पुरता">कायम/तात्पुरता</option>
+              </select>
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">ठिकाण</span>
+              <input type="text" id="input-place" value placeholder="उदा. पाचोरा" class="marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">दिनांक</span>
+              <input type="text" id="input-date" value placeholder="उदा. २२/०७/२०२६" class="marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+            </label>
+          </div>
+
+          <!-- PASSPORT PHOTO UPLOAD & LIVE CAMERA -->
+          <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">अर्जदाराचा पासपोर्ट फोटो (अपलोड किंवा लाइव्ह कॅमेरा)</span>
+            <div class="flex items-center gap-gutter-sm p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant">
+              <div id="form-photo-thumb" class="w-[60px] h-[72px] rounded border border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-center overflow-hidden shrink-0">
+                <span id="form-photo-thumb-icon" class="material-symbols-outlined text-[24px] text-light-on-surface-variant" aria-hidden="true">account_box</span>
+                <img id="form-photo-thumb-img" src alt="पासपोर्ट फोटो प्रिव्ह्यू" class="hidden w-full h-full object-cover">
+              </div>
+
+              <div class="flex-1 flex flex-wrap items-center gap-gutter-xs">
+                <input type="file" id="input-photo-file" accept="image/*" class="hidden">
+                <input type="file" id="input-camera-fallback" accept="image/*" capture="user" class="hidden">
+
+                <button type="button" onclick="document.getElementById(&#39;input-photo-file&#39;).click()" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-sm transition-colors duration-state-change ease-state-change cursor-pointer">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">upload_file</span>
+                  <span>फोटो अपलोड करा</span>
+                </button>
+
+                <button type="button" onclick="openCameraModal()" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-sm transition-colors duration-state-change ease-state-change cursor-pointer">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">photo_camera</span>
+                  <span>कॅमेराने फोटो काढा</span>
+                </button>
+
+                <button type="button" id="btn-remove-photo" onclick="removeApplicantPhoto()" class="hidden inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-error-container text-light-on-error-container border border-light-error/30 hover:opacity-90 font-label text-label-sm transition-opacity duration-state-change ease-state-change cursor-pointer">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                  <span>काढा</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <footer class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="saveFormData()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change shadow-sm cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">माहिती सेव्ह करा</span>
+            </button>
+
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="resetFormFields()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">restart_alt</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">रीसेट करा</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- RIGHT COLUMN: LIVE A4 PREVIEW -->
+      <section id="preview-panel" class="lg:col-span-7 bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+        <div id="preview-toolbar" class="flex items-center justify-between gap-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded px-gutter-md py-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">preview</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">थेट A4 प्रिव्ह्यू</h2>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs">
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="zoomOut()" aria-label="झूम कमी करा" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-secondary-container hover:text-light-on-secondary-container transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+            </button>
+            <span id="zoom-text" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums px-gutter-sm">100%</span>
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="zoomIn()" aria-label="झूम वाढवा" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-secondary-container hover:text-light-on-secondary-container transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- PAPER STAGE -->
+        <div id="preview-scroll-stage" class="bg-light-surface-container-high rounded p-gutter-md overflow-auto flex justify-center items-start min-h-[780px] border border-light-outline-variant">
+          <div id="print-area" class="w-[595px] min-h-[842px] bg-white p-8 shadow-lg text-[13px] leading-relaxed text-black flex flex-col justify-between shrink-0">
+            <div>
+              <!-- INLINE SVG INDIAN E-STAMP PAPER PREVIEW (HIDDEN ON PRINT/EXPORT) -->
+              <div id="stamp-preview-zone" class="mb-3 hidden rounded border border-dashed border-slate-400 bg-slate-50 h-[190px] overflow-hidden">
+                <div id="stamp-visual" class="w-full h-full flex flex-col justify-between p-4 bg-gradient-to-br from-emerald-50 via-white to-amber-50 text-slate-800">
+                  <div class="flex items-center justify-between border-b border-slate-300 pb-2">
+                    <div class="flex items-center gap-2">
+                      <div class="w-9 h-9 rounded-full border-2 border-emerald-700 flex items-center justify-center font-bold text-emerald-800 text-xs">
+                        सत्यमेव
+                      </div>
+                      <div>
+                        <p class="text-[11px] font-bold tracking-wide text-emerald-900">महाराष्ट्र शासन • भारतीय मुद्रांक शुल्क</p>
+                        <p class="text-[10px] text-slate-600">INDIA NON JUDICIAL • GOVERNMENT OF MAHARASHTRA</p>
+                      </div>
+                    </div>
+                    <div class="px-3 py-1 rounded bg-emerald-700 text-white font-bold text-sm" id="stamp-amount-badge">
+                      ₹१०
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between text-[11px] text-slate-600 py-2">
+                    <span>ई-स्टॅम्प नमुना प्रिव्ह्यू (फक्त स्क्रीनवर दिसण्यासाठी)</span>
+                    <span class="font-semibold text-emerald-800">गैर-न्यायिक मुद्रांक</span>
+                  </div>
+                  <div class="border-t border-slate-300 pt-2 text-center text-[10px] text-slate-500">
+                    प्रिंट किंवा PDF काढताना ही जागा कोरी राहील जेणेकरून मूळ स्टॅम्प पेपरवर थेट प्रिंट करता येईल.
+                  </div>
+                </div>
+              </div>
+
+              <div id="dynamic-space-holder" style="height: 0px;"></div>
+
+              <div class="border-b-[3px] border-black pb-1.5 mb-6 text-[12px]">
+                <p>शासन निर्णय क्रमांक : आरटीएस-२०१८/प्र.क्र.१४५/आस्था.५, दिनांक १३ फेब्रु , २०१९</p>
+              </div>
+
+              <div class="flex items-center justify-between gap-4 mb-10">
+                <div class="w-[100px] shrink-0"></div>
+                <div class="flex-1 text-center space-y-2">
+                  <h2 class="text-[16px] font-bold underline underline-offset-4">रहिवासी स्वयंघोषणापत्र</h2>
+                  <h3 class="text-[15px] font-bold underline underline-offset-4">Residence Self-Declaration</h3>
+                </div>
+                <div id="preview-photo-box" class="w-[100px] h-[120px] border border-black flex items-center justify-center text-center text-[12px] shrink-0 overflow-hidden bg-white">
+                  <span id="preview-photo-placeholder">अर्जदाराचा फोटो</span>
+                  <img id="preview-photo-img" src alt="अर्जदाराचा फोटो" class="hidden w-full h-full object-cover">
+                </div>
+              </div>
+
+              <div class="text-justify text-document-body leading-[2.05] space-y-4 text-[13.5px]">
+                <p class="indent-8">
+                  मी <span id="view-title" class="font-semibold">श्री.</span> <span id="view-applicant-name" class="font-bold">---------------------------------------------</span> <span class="font-semibold">श्री./श्रीम.</span> <span id="view-father-name" class="font-bold">---------------------------------------------</span> <span id="view-relation" class="font-semibold">यांचा मुलगा</span> वय <span id="view-age" class="font-bold">--------</span> वर्षे, आधार कार्ड क्रमांक (असल्यास)- <span id="view-aadhaar" class="font-bold">-----------------------------------</span>, व्यवसाय <span id="view-occupation" class="font-bold">----------------------</span>, राहणार <span id="view-residence" class="font-bold">-------------------------</span>, ता. <span id="view-taluka" class="font-bold">------------------------</span>, जि. <span id="view-dist" class="font-bold">------------------------</span>, महाराष्ट्र येथील <span id="view-res-type" class="font-bold">कायम</span> रहिवासी आहे.
+                </p>
+
+                <p class="indent-8">
+                  मी याद्वारे घोषित करतो/करते की, वरील सर्व माहिती माझ्या व्यक्तिगत माहिती व समजुतीनुसार खरी आहे. सदर माहिती खोटी आढळून आल्यास, भारतीय दंड संहिता अन्वये आणि / किंवा संबंधित कायद्यानुसार माझ्यावर खटला भरला जाईल व त्यानुसार मी शिक्षेस पात्र राहीन. तसेच सदर स्वयंघोषणापत्राद्वारे मला मिळालेले सर्व लाभ सर्वंकषरित्या काढून घेण्यात येतील, याची मला पूर्ण जाणीव आहे.
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-10 pt-4 text-[13.5px]">
+              <div class="flex justify-between items-start">
+                <div class="space-y-4">
+                  <p><strong>ठिकाण :</strong> <span id="view-place" class="font-bold">----------------</span></p>
+                  <p><strong>दिनांक :</strong> <span id="view-date" class="font-bold">----------------</span></p>
+                </div>
+                <div class="space-y-4 text-left min-w-[210px]">
+                  <p><strong>अर्जदाराची सही :</strong> ----------------</p>
+                  <p><strong>अर्जदाराचे नाव :</strong> <span id="view-footer-name" class="font-bold">----------------</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- LIVE CAMERA CAPTURE MODAL -->
+  <div id="camera-modal" role="dialog" aria-modal="true" aria-labelledby="camera-modal-title" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-xl overflow-hidden flex flex-col">
+      <div class="bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm flex items-center justify-between">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-light-on-primary-container" aria-hidden="true">photo_camera</span>
+          <h3 id="camera-modal-title" class="font-title text-title-md">लाइव्ह पासपोर्ट फोटो काढा</h3>
+        </div>
+        <button type="button" onclick="closeCameraModal()" aria-label="बंद करा" class="w-8 h-8 rounded flex items-center justify-center hover:bg-light-primary-container cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="p-gutter-md flex flex-col items-center gap-gutter-md">
+        <div id="camera-viewport" class="relative w-full max-w-[300px] aspect-[5/6] bg-black rounded overflow-hidden border-2 border-light-outline">
+          <video id="camera-video" autoplay playsinline muted class="w-full h-full object-cover"></video>
+          <div class="pointer-events-none absolute inset-3 border-2 border-dashed border-white/80 rounded-sm"></div>
+          <div id="camera-error-box" class="hidden absolute inset-0 bg-light-surface-container-low text-light-on-surface p-gutter-md flex flex-col items-center justify-center text-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[36px] text-light-error" aria-hidden="true">videocam_off</span>
+            <p id="camera-error-text" class="text-body-sm text-light-on-surface-variant">कॅमेरा सुरू होऊ शकला नाही. कृपया कॅमेरा परवानगी द्या किंवा डिव्हाइस कॅमेरा वापरा.</p>
+            <button type="button" onclick="document.getElementById(&#39;input-camera-fallback&#39;).click()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-sm cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">photo_camera</span>
+              <span>डिव्हाइस कॅमेरा / गॅलरी उघडा</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="text-body-sm text-light-on-surface-variant text-center">चेहरा चौकटीच्या मध्यभागी ठेवून &#34;फोटो काढा&#34; वर क्लिक करा</p>
+
+        <div class="w-full flex flex-wrap items-center justify-center gap-gutter-sm">
+          <button type="button" id="btn-switch-camera" onclick="switchCamera()" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant hover:bg-light-surface-container-high font-label text-label-sm cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">cameraswitch</span>
+            <span>कॅमेरा बदला</span>
+          </button>
+
+          <button type="button" id="btn-capture-photo" onclick="captureCameraPhoto()" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg shadow-sm cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">camera</span>
+            <span>फोटो काढा</span>
+          </button>
+
+          <button type="button" onclick="closeCameraModal()" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-high font-label text-label-sm cursor-pointer">
+            <span>रद्द करा</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-banner" role="status" aria-live="polite" class="hidden fixed bottom-6 right-6 z-50 bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm rounded-md shadow-lg border border-light-secondary-container/40 flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+    <span id="toast-message" data-design-text-token="label-lg" class="font-label text-label-lg"></span>
+  </div>
+
+  <script>
+    let currentZoom = 100;
+    const printAreaEl = document.getElementById('print-area');
+    const zoomTextEl = document.getElementById('zoom-text');
+
+    function zoomIn() { if (currentZoom < 150) { currentZoom += 10; applyZoom(); } }
+    function zoomOut() { if (currentZoom > 50) { currentZoom -= 10; applyZoom(); } }
+    function applyZoom() {
+      printAreaEl.style.transform = `scale(${currentZoom / 100})`;
+      zoomTextEl.textContent = currentZoom + '%';
+    }
+
+    const inputTopSpace = document.getElementById('input-top-space');
+    const spaceVal = document.getElementById('space-val');
+    const dynamicSpaceHolder = document.getElementById('dynamic-space-holder');
+    const stampPreviewZone = document.getElementById('stamp-preview-zone');
+    const stampAmountBadge = document.getElementById('stamp-amount-badge');
+
+    inputTopSpace.addEventListener('input', function() {
+      const val = this.value + 'px';
+      spaceVal.textContent = val;
+      dynamicSpaceHolder.style.height = val;
+    });
+
+    function toMarathiDigits(str) {
+      const map = { '0':'०','1':'१','2':'२','3':'३','4':'४','5':'५','6':'६','7':'७','8':'८','9':'९' };
+      return String(str).replace(/[0-9]/g, d => map[d]);
+    }
+
+    function changeStamp(stampType, clickedBtn) {
+      document.querySelectorAll('.stamp-btn').forEach(b => {
+        b.classList.remove('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+        b.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant');
+      });
+
+      if (stampType === 'none') {
+        stampPreviewZone.classList.add('hidden');
+        return;
+      }
+
+      stampPreviewZone.classList.remove('hidden');
+      stampAmountBadge.textContent = '₹' + toMarathiDigits(stampType);
+
+      if (clickedBtn) {
+        clickedBtn.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant');
+        clickedBtn.classList.add('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+      }
+    }
+
+    const inputTitle = document.getElementById('input-title');
+    const inputApplicantName = document.getElementById('input-applicant-name');
+    const inputRelation = document.getElementById('input-relation');
+    const inputFatherName = document.getElementById('input-father-name');
+    const inputAge = document.getElementById('input-age');
+    const inputOccupation = document.getElementById('input-occupation');
+    const inputAadhaar = document.getElementById('input-aadhaar');
+    const inputResidence = document.getElementById('input-residence');
+    const inputTaluka = document.getElementById('input-taluka');
+    const inputDist = document.getElementById('input-dist');
+    const inputResType = document.getElementById('input-res-type');
+    const inputPlace = document.getElementById('input-place');
+    const inputDate = document.getElementById('input-date');
+    const togglePhonetic = document.getElementById('toggle-phonetic');
+
+    const viewTitle = document.getElementById('view-title');
+    const viewApplicantName = document.getElementById('view-applicant-name');
+    const viewRelation = document.getElementById('view-relation');
+    const viewFatherName = document.getElementById('view-father-name');
+    const viewAge = document.getElementById('view-age');
+    const viewAadhaar = document.getElementById('view-aadhaar');
+    const viewOccupation = document.getElementById('view-occupation');
+    const viewResidence = document.getElementById('view-residence');
+    const viewTaluka = document.getElementById('view-taluka');
+    const viewDist = document.getElementById('view-dist');
+    const viewResType = document.getElementById('view-res-type');
+    const viewPlace = document.getElementById('view-place');
+    const viewDate = document.getElementById('view-date');
+    const viewFooterName = document.getElementById('view-footer-name');
+
+    /* PASSPORT PHOTO UPLOAD & LIVE CAMERA STATE */
+    let applicantPhotoDataUrl = '';
+    let cameraStream = null;
+    let cameraFacingMode = 'user';
+
+    const previewPhotoPlaceholder = document.getElementById('preview-photo-placeholder');
+    const previewPhotoImg = document.getElementById('preview-photo-img');
+    const formPhotoThumbIcon = document.getElementById('form-photo-thumb-icon');
+    const formPhotoThumbImg = document.getElementById('form-photo-thumb-img');
+    const btnRemovePhoto = document.getElementById('btn-remove-photo');
+    const inputPhotoFile = document.getElementById('input-photo-file');
+    const inputCameraFallback = document.getElementById('input-camera-fallback');
+
+    function setApplicantPhoto(dataUrl) {
+      applicantPhotoDataUrl = dataUrl || '';
+      if (applicantPhotoDataUrl) {
+        previewPhotoImg.src = applicantPhotoDataUrl;
+        previewPhotoImg.classList.remove('hidden');
+        previewPhotoPlaceholder.classList.add('hidden');
+
+        formPhotoThumbImg.src = applicantPhotoDataUrl;
+        formPhotoThumbImg.classList.remove('hidden');
+        formPhotoThumbIcon.classList.add('hidden');
+        btnRemovePhoto.classList.remove('hidden');
+      } else {
+        previewPhotoImg.src = '';
+        previewPhotoImg.classList.add('hidden');
+        previewPhotoPlaceholder.classList.remove('hidden');
+
+        formPhotoThumbImg.src = '';
+        formPhotoThumbImg.classList.add('hidden');
+        formPhotoThumbIcon.classList.remove('hidden');
+        btnRemovePhoto.classList.add('hidden');
+      }
+    }
+
+    function removeApplicantPhoto() {
+      setApplicantPhoto('');
+      inputPhotoFile.value = '';
+      inputCameraFallback.value = '';
+      showToast('पासपोर्ट फोटो काढला गेला!');
+    }
+
+    function processImageFileToPassport(file) {
+      if (!file || !file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const img = new Image();
+        img.onload = function() {
+          const targetW = 500;
+          const targetH = 600;
+          const targetRatio = targetW / targetH;
+          const srcRatio = img.width / img.height;
+
+          let sx = 0, sy = 0, sw = img.width, sh = img.height;
+          if (srcRatio > targetRatio) {
+            sw = img.height * targetRatio;
+            sx = (img.width - sw) / 2;
+          } else {
+            sh = img.width / targetRatio;
+            sy = (img.height - sh) / 2;
+          }
+
+          const canvas = document.createElement('canvas');
+          canvas.width = targetW;
+          canvas.height = targetH;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, targetW, targetH);
+          ctx.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
+          setApplicantPhoto(canvas.toDataURL('image/jpeg', 0.92));
+          showToast('पासपोर्ट फोटो जोडला गेला!');
+        };
+        img.src = evt.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    inputPhotoFile.addEventListener('change', function() {
+      if (this.files && this.files[0]) {
+        processImageFileToPassport(this.files[0]);
+      }
+    });
+
+    inputCameraFallback.addEventListener('change', function() {
+      if (this.files && this.files[0]) {
+        processImageFileToPassport(this.files[0]);
+        closeCameraModal();
+      }
+    });
+
+    function stopCameraStream() {
+      if (cameraStream) {
+        cameraStream.getTracks().forEach(track => track.stop());
+        cameraStream = null;
+      }
+      const video = document.getElementById('camera-video');
+      if (video) video.srcObject = null;
+    }
+
+    async function startCameraStream() {
+      const video = document.getElementById('camera-video');
+      const errBox = document.getElementById('camera-error-box');
+      const errText = document.getElementById('camera-error-text');
+      const captureBtn = document.getElementById('btn-capture-photo');
+
+      errBox.classList.add('hidden');
+      captureBtn.disabled = false;
+      captureBtn.classList.remove('opacity-50', 'pointer-events-none');
+      stopCameraStream();
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        errText.textContent = 'या ब्राउझरमध्ये थेट कॅमेरा उपलब्ध नाही. खालील बटणावरून डिव्हाइस कॅमेरा वापरा.';
+        errBox.classList.remove('hidden');
+        captureBtn.disabled = true;
+        captureBtn.classList.add('opacity-50', 'pointer-events-none');
+        return;
+      }
+
+      try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: cameraFacingMode }, width: { ideal: 1280 }, height: { ideal: 960 } },
+          audio: false
+        });
+        video.srcObject = cameraStream;
+        await video.play();
+      } catch (err) {
+        try {
+          cameraStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+          video.srcObject = cameraStream;
+          await video.play();
+        } catch (err2) {
+          errText.textContent = 'कॅमेरा सुरू होऊ शकला नाही किंवा परवानगी नाकारली आहे. कृपया परवानगी द्या किंवा खालील बटण वापरा.';
+          errBox.classList.remove('hidden');
+          captureBtn.disabled = true;
+          captureBtn.classList.add('opacity-50', 'pointer-events-none');
+        }
+      }
+    }
+
+    function openCameraModal() {
+      const modal = document.getElementById('camera-modal');
+      modal.classList.remove('hidden');
+      startCameraStream();
+    }
+
+    function closeCameraModal() {
+      stopCameraStream();
+      document.getElementById('camera-modal').classList.add('hidden');
+    }
+
+    function switchCamera() {
+      cameraFacingMode = cameraFacingMode === 'user' ? 'environment' : 'user';
+      startCameraStream();
+    }
+
+    function captureCameraPhoto() {
+      const video = document.getElementById('camera-video');
+      if (!video || !video.videoWidth || !video.videoHeight) {
+        showToast('कॅमेरा लोड होत आहे, कृपया थोडे थांबा.');
+        return;
+      }
+
+      const targetW = 500;
+      const targetH = 600;
+      const targetRatio = targetW / targetH;
+      const vw = video.videoWidth;
+      const vh = video.videoHeight;
+      const srcRatio = vw / vh;
+
+      let sx = 0, sy = 0, sw = vw, sh = vh;
+      if (srcRatio > targetRatio) {
+        sw = vh * targetRatio;
+        sx = (vw - sw) / 2;
+      } else {
+        sh = vw / targetRatio;
+        sy = (vh - sh) / 2;
+      }
+
+      const canvas = document.createElement('canvas');
+      canvas.width = targetW;
+      canvas.height = targetH;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(video, sx, sy, sw, sh, 0, 0, targetW, targetH);
+
+      setApplicantPhoto(canvas.toDataURL('image/jpeg', 0.92));
+      closeCameraModal();
+      showToast('लाइव्ह फोटो यशस्वीरित्या काढला गेला!');
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 2800);
+    }
+
+    function updatePreview() {
+      const fullName = inputApplicantName.value.trim();
+      viewTitle.textContent = inputTitle.value;
+      viewApplicantName.textContent = fullName || '---------------------------------------------';
+      viewFooterName.textContent = fullName || '----------------';
+      viewRelation.textContent = inputRelation.value;
+      viewFatherName.textContent = inputFatherName.value.trim() || '---------------------------------------------';
+      viewAge.textContent = inputAge.value.trim() || '--------';
+      viewAadhaar.textContent = inputAadhaar.value.trim() || '-----------------------------------';
+      viewOccupation.textContent = inputOccupation.value.trim() || '----------------------';
+      viewResidence.textContent = inputResidence.value.trim() || '-------------------------';
+      viewTaluka.textContent = inputTaluka.value.trim() || '------------------------';
+      viewDist.textContent = inputDist.value.trim() || '------------------------';
+      viewResType.textContent = inputResType.value;
+      viewPlace.textContent = inputPlace.value.trim() || '----------------';
+      viewDate.textContent = inputDate.value.trim() || '----------------';
+    }
+
+    /* सुधारित मराठी ध्वन्यात्मक (Phonetic) शब्द रूपांतरण */
+    const unicodeMap = {
+      'yogesh': 'योगेश', 'pachora': 'पाचोरा', 'shankar': 'शंकर', 'gopal': 'गोपाळ',
+      'tukaram': 'तुकाराम', 'wankhade': 'वानखडे', 'chandur': 'चांदूर', 'bazar': 'बाजार',
+      'jalgaon': 'जळगांव', 'shree': 'श्री.', 'mr': 'श्री.', 'kunbi': 'कुणबी',
+      'maratha': 'मराठा', 'mali': 'माळी', 'teli': 'तेली', 'dhangar': 'धनगर',
+      'maharashtra': 'महाराष्ट्र', 'pune': 'पुणे', 'mumbai': 'मुंबई', 'nashik': 'नाशिक',
+      'nagpur': 'नागपूर', 'solapur': 'सोलापूर', 'satara': 'सातारा', 'kolhapur': 'कोल्हापूर',
+      'sangli': 'सांगली', 'amravati': 'अमरावती', 'akola': 'अकोला', 'latur': 'लातूर',
+      'nanded': 'नांदेड', 'dhule': 'धुळे', 'nandurbar': 'नंदुरबार', 'buldhana': 'बुलढाणा',
+      'jalna': 'जालना', 'beed': 'बीड', 'parbhani': 'परभणी', 'thane': 'ठाणे',
+      'raigad': 'रायगड', 'ratnagiri': 'रत्नागिरी', 'sindhudurg': 'सिंधुदुर्ग',
+      'ram': 'राम', 'sham': 'शाम', 'ganesh': 'गणेश', 'suresh': 'सुरेश',
+      'ramesh': 'रमेश', 'mahesh': 'महेश', 'rajesh': 'राजेश', 'patil': 'पाटील',
+      'deshmukh': 'देशमुख', 'kulkarni': 'कुलकर्णी', 'joshi': 'जोशी', 'pawar': 'पवार',
+      'shinde': 'शिंदे', 'jadhav': 'जाधव', 'more': 'मोरे', 'kadam': 'कदम'
+    };
+
+    const consonants = [
+      ['ksh', 'क्ष'], ['dny', 'ज्ञ'], ['gny', 'ज्ञ'], ['chh', 'छ'],
+      ['kh', 'ख'], ['gh', 'घ'], ['ch', 'च'], ['jh', 'झ'], ['th', 'थ'],
+      ['dh', 'ध'], ['ph', 'फ'], ['bh', 'भ'], ['sh', 'श'], ['jn', 'ज्ञ'],
+      ['k', 'क'], ['g', 'ग'], ['j', 'ज'], ['t', 'त'], ['d', 'द'],
+      ['n', 'न'], ['p', 'प'], ['f', 'फ'], ['b', 'ब'], ['m', 'म'],
+      ['y', 'य'], ['r', 'र'], ['l', 'ल'], ['v', 'व'], ['w', 'व'],
+      ['s', 'स'], ['h', 'ह'], ['L', 'ळ'], ['c', 'क']
+    ];
+
+    const vowels = [
+      ['aa', 'अ', 'आ', 'ा'],
+      ['ee', 'इ', 'ई', 'ी'],
+      ['oo', 'उ', 'ऊ', 'ू'],
+      ['ai', 'ए', 'ऐ', 'ै'],
+      ['au', 'ओ', 'औ', 'ौ'],
+      ['ou', 'ओ', 'औ', 'ौ'],
+      ['a',  'अ', 'अ', ''],
+      ['i',  'इ', 'इ', 'ि'],
+      ['u',  'उ', 'उ', 'ु'],
+      ['e',  'ए', 'ए', 'े'],
+      ['o',  'ओ', 'ओ', 'ो']
+    ];
+
+    function convertPhonetic(word) {
+      if (!word || /[\u0900-\u097F]/.test(word)) return word;
+      const lower = word.toLowerCase().trim();
+      if (unicodeMap[lower]) return unicodeMap[lower];
+
+      let out = '';
+      let i = 0;
+      const len = lower.length;
+
+      while (i < len) {
+        const ch = lower[i];
+        if (/[0-9]/.test(ch)) {
+          out += toMarathiDigits(ch);
+          i++;
+          continue;
+        }
+        if (!/[a-z]/.test(ch)) {
+          out += word[i];
+          i++;
+          continue;
+        }
+
+        let matchedCons = null;
+        for (const [pat, dev] of consonants) {
+          if (lower.startsWith(pat, i)) {
+            matchedCons = [pat, dev];
+            break;
+          }
+        }
+
+        if (matchedCons) {
+          const [cPat, cDev] = matchedCons;
+          i += cPat.length;
+
+          let matchedVowel = null;
+          for (const [vPat, , , matra] of vowels) {
+            if (lower.startsWith(vPat, i)) {
+              matchedVowel = [vPat, matra];
+              break;
+            }
+          }
+
+          if (matchedVowel) {
+            out += cDev + matchedVowel[1];
+            i += matchedVowel[0].length;
+          } else if (i < len && /[a-z]/.test(lower[i])) {
+            out += cDev + '्';
+          } else {
+            out += cDev;
+          }
+          continue;
+        }
+
+        let matchedV = null;
+        for (const [vPat, , indep] of vowels) {
+          if (lower.startsWith(vPat, i)) {
+            matchedV = [vPat, indep];
+            break;
+          }
+        }
+        if (matchedV) {
+          out += matchedV[1];
+          i += matchedV[0].length;
+          continue;
+        }
+
+        out += ch;
+        i++;
+      }
+
+      return out;
+    }
+
+    document.querySelectorAll('.marathi-input').forEach(input => {
+      input.addEventListener('keydown', function(e) {
+        if (!togglePhonetic.checked) return;
+        if (e.key === ' ' || e.keyCode === 32) {
+          const words = this.value.split(' ');
+          const lastWord = words[words.length - 1];
+          if (lastWord && !/[\u0900-\u097F]/.test(lastWord)) {
+            words[words.length - 1] = convertPhonetic(lastWord);
+            this.value = words.join(' ');
+            updatePreview();
+          }
+        }
+      });
+      input.addEventListener('input', updatePreview);
+      input.addEventListener('blur', function() {
+        if (togglePhonetic.checked) {
+          const words = this.value.split(' ');
+          let changed = false;
+          const mapped = words.map(w => {
+            if (w && /[a-zA-Z]/.test(w) && !/[\u0900-\u097F]/.test(w)) {
+              changed = true;
+              return convertPhonetic(w);
+            }
+            return w;
+          });
+          if (changed) {
+            this.value = mapped.join(' ');
+          }
+        }
+        updatePreview();
+      });
+    });
+
+    document.querySelectorAll('.marathi-digits').forEach(input => {
+      input.addEventListener('input', function() {
+        if (togglePhonetic.checked) {
+          this.value = toMarathiDigits(this.value);
+        }
+        updatePreview();
+      });
+    });
+
+    /* PDF डाउनलोड */
+    function triggerPDFDownload() {
+      const printArea = document.getElementById('print-area');
+      if (!printArea) return;
+
+      const applicant = (inputApplicantName.value || 'रहिवासी_स्वयंघोषणापत्र').trim().replace(/[/\\?%*:|"<>]/g, '_');
+      const filename = 'रहिवासी_स्वयंघोषणापत्र_' + applicant + '.pdf';
+
+      const clone = printArea.cloneNode(true);
+      clone.id = 'pdf-render-clone';
+      clone.style.width = '100%';
+      clone.style.maxWidth = '100%';
+      clone.style.minHeight = '100%';
+      clone.style.height = '100%';
+      clone.style.maxHeight = '100%';
+      clone.style.boxSizing = 'border-box';
+      clone.style.padding = '28px 32px';
+      clone.style.margin = '0';
+      clone.style.border = '2px solid #000000';
+      clone.style.borderRadius = '0';
+      clone.style.boxShadow = 'none';
+      clone.style.transform = 'none';
+      clone.style.background = '#ffffff';
+      clone.style.color = '#000000';
+      clone.style.display = 'flex';
+      clone.style.flexDirection = 'column';
+      clone.style.justifyContent = 'space-between';
+      clone.style.fontFamily = "'Noto Serif Devanagari', 'Noto Sans Devanagari', serif";
+
+      const cloneStampZone = clone.querySelector('#stamp-preview-zone');
+      const cloneStampVisual = clone.querySelector('#stamp-visual');
+      const isStampActive = !stampPreviewZone.classList.contains('hidden');
+      if (cloneStampZone) {
+        if (isStampActive) {
+          cloneStampZone.classList.remove('hidden');
+          cloneStampZone.style.display = 'block';
+          cloneStampZone.style.height = '190px';
+          cloneStampZone.style.border = 'none';
+          cloneStampZone.style.background = 'transparent';
+          if (cloneStampVisual) cloneStampVisual.remove();
+        } else {
+          cloneStampZone.remove();
+        }
+      }
+
+      const wrapper = document.createElement('div');
+      wrapper.style.position = 'fixed';
+      wrapper.style.left = '0';
+      wrapper.style.top = '0';
+      wrapper.style.width = '794px';
+      wrapper.style.height = '1122px';
+      wrapper.style.padding = '22px';
+      wrapper.style.boxSizing = 'border-box';
+      wrapper.style.zIndex = '99999';
+      wrapper.style.background = '#ffffff';
+      wrapper.style.overflow = 'hidden';
+      wrapper.appendChild(clone);
+      document.body.appendChild(wrapper);
+
+      const opt = {
+        margin: [0, 0, 0, 0],
+        filename: filename,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: {
+          scale: 2,
+          useCORS: true,
+          x: 0,
+          y: 0,
+          width: 794,
+          height: 1122,
+          windowWidth: 794,
+          windowHeight: 1122,
+          scrollX: 0,
+          scrollY: 0,
+          logging: false
+        },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+
+      if (window.html2pdf) {
+        window.html2pdf().set(opt).from(wrapper).save().then(() => {
+          wrapper.remove();
+          showToast('PDF फाईल यशस्वीरित्या डाउनलोड झाली!');
+        }).catch(() => {
+          wrapper.remove();
+          triggerPrint();
+        });
+      } else {
+        wrapper.remove();
+        triggerPrint();
+      }
+    }
+
+    /* Word (.docx) डाउनलोड */
+    function exportToWord() {
+      const applicant = (inputApplicantName.value || 'रहिवासी_स्वयंघोषणापत्र').trim().replace(/[/\\?%*:|"<>]/g, '_');
+      const filename = 'रहिवासी_स्वयंघोषणापत्र_' + applicant + '.docx';
+      const isStampActive = !stampPreviewZone.classList.contains('hidden');
+      const topSpaceVal = parseInt(inputTopSpace.value, 10) || 0;
+
+      const data = {
+        title: inputTitle.value || 'श्री.',
+        applicant: inputApplicantName.value.trim() || '---------------------------------------------',
+        footerName: inputApplicantName.value.trim() || '----------------',
+        father: inputFatherName.value.trim() || '---------------------------------------------',
+        relation: inputRelation.value || 'यांचा मुलगा',
+        age: inputAge.value.trim() || '--------',
+        aadhaar: inputAadhaar.value.trim() || '-----------------------------------',
+        occ: inputOccupation.value.trim() || '----------------------',
+        res: inputResidence.value.trim() || '-------------------------',
+        tal: inputTaluka.value.trim() || '------------------------',
+        dist: inputDist.value.trim() || '------------------------',
+        resType: inputResType.value || 'कायम',
+        place: inputPlace.value.trim() || '----------------',
+        date: inputDate.value.trim() || '----------------',
+        stampSpace: isStampActive ? 2800 : 0,
+        sliderSpace: Math.round(topSpaceVal * 15),
+        photoDataUrl: applicantPhotoDataUrl || ''
+      };
+
+      if (window.JSZip) {
+        generateDocx(data, filename);
+        showToast('Word (.docx) फाईल तयार झाली!');
+      } else {
+        showToast('Word डाउनलोड लायब्ररी लोड होऊ शकली नाही.');
+      }
+    }
+
+    function generateDocx(data, filename) {
+      const hasPhoto = Boolean(data.photoDataUrl && data.photoDataUrl.indexOf('base64,') !== -1);
+      const contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">\n  <Default Extension="rels" ContentType="application/vnd.openxmlformats-officedocument.relationships+xml"/>\n  <Default Extension="xml" ContentType="application/xml"/>\n' + (hasPhoto ? '  <Default Extension="jpg" ContentType="image/jpeg"/>\n' : '') + '  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>\n</Types>';
+      const rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">\n  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>\n</Relationships>';
+
+      function escXml(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+      }
+
+      const totalBlankSpace = (data.stampSpace || 0) + (data.sliderSpace || 0);
+      const blankSpaceXml = totalBlankSpace > 0 ? `    <w:p><w:pPr><w:spacing w:before="${totalBlankSpace}" w:after="0"/></w:pPr></w:p>\n` : '';
+
+      const headerTitleXml = hasPhoto
+        ? '    <w:tbl>\n' +
+          '      <w:tblPr><w:tblW w:w="10306" w:type="dxa"/><w:tblBorders><w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/><w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/></w:tblBorders></w:tblPr>\n' +
+          '      <w:tr>\n' +
+          '        <w:tc><w:tcPr><w:tcW w:w="1600" w:type="dxa"/></w:tcPr><w:p/></w:tc>\n' +
+          '        <w:tc><w:tcPr><w:tcW w:w="7106" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>\n' +
+          '          <w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="120" w:after="80"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:b/><w:u w:val="single"/><w:sz w:val="26"/><w:szCs w:val="26"/></w:rPr><w:t>रहिवासी स्वयंघोषणापत्र</w:t></w:r></w:p>\n' +
+          '          <w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="120"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:b/><w:u w:val="single"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t>Residence Self-Declaration</w:t></w:r></w:p>\n' +
+          '        </w:tc>\n' +
+          '        <w:tc><w:tcPr><w:tcW w:w="1600" w:type="dxa"/><w:tcBorders><w:top w:val="single" w:sz="6" w:color="000000"/><w:left w:val="single" w:sz="6" w:color="000000"/><w:bottom w:val="single" w:sz="6" w:color="000000"/><w:right w:val="single" w:sz="6" w:color="000000"/></w:tcBorders></w:tcPr>\n' +
+          '          <w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="0"/></w:pPr><w:r><w:drawing><wp:inline xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><wp:extent cx="952500" cy="1143000"/><wp:docPr id="1" name="ApplicantPhoto"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="1" name="photo.jpg"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdPhoto" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="952500" cy="1143000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>\n' +
+          '        </w:tc>\n' +
+          '      </w:tr>\n' +
+          '    </w:tbl>\n'
+        : '    <w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="120" w:after="80"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:b/><w:u w:val="single"/><w:sz w:val="26"/><w:szCs w:val="26"/></w:rPr><w:t>रहिवासी स्वयंघोषणापत्र</w:t></w:r></w:p>\n' +
+          '    <w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="240"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:b/><w:u w:val="single"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t>Residence Self-Declaration</w:t></w:r></w:p>\n';
+
+      const docXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">\n' +
+'  <w:body>\n' +
+blankSpaceXml +
+'    <w:p><w:pPr><w:spacing w:after="160"/><w:pBdr><w:bottom w:val="single" w:sz="24" w:space="6" w:color="000000"/></w:pBdr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr><w:t>शासन निर्णय क्रमांक : आरटीएस-२०१८/प्र.क्र.१४५/आस्था.५, दिनांक १३ फेब्रु , २०१९</w:t></w:r></w:p>\n' +
+headerTitleXml +
+'    <w:p><w:pPr><w:jc w:val="both"/><w:ind w:firstLine="400"/><w:spacing w:after="160" w:line="340" w:lineRule="auto"/></w:pPr>' +
+`<w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr><w:t xml:space="preserve">मी ${escXml(data.title)} ${escXml(data.applicant)} श्री./श्रीम. ${escXml(data.father)} ${escXml(data.relation)} वय ${escXml(data.age)} वर्षे, आधार कार्ड क्रमांक (असल्यास)- ${escXml(data.aadhaar)}, व्यवसाय ${escXml(data.occ)}, राहणार ${escXml(data.res)}, ता. ${escXml(data.tal)}, जि. ${escXml(data.dist)}, महाराष्ट्र येथील ${escXml(data.resType)} रहिवासी आहे.</w:t></w:r></w:p>\n` +
+'    <w:p><w:pPr><w:jc w:val="both"/><w:ind w:firstLine="400"/><w:spacing w:after="280" w:line="340" w:lineRule="auto"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr><w:t>मी याद्वारे घोषित करतो/करते की, वरील सर्व माहिती माझ्या व्यक्तिगत माहिती व समजुतीनुसार खरी आहे. सदर माहिती खोटी आढळून आल्यास, भारतीय दंड संहिता अन्वये आणि / किंवा संबंधित कायद्यानुसार माझ्यावर खटला भरला जाईल व त्यानुसार मी शिक्षेस पात्र राहीन. तसेच सदर स्वयंघोषणापत्राद्वारे मला मिळालेले सर्व लाभ सर्वंकषरित्या काढून घेण्यात येतील, याची मला पूर्ण जाणीव आहे.</w:t></w:r></w:p>\n' +
+`    <w:p><w:pPr><w:tabs><w:tab w:val="left" w:pos="5800"/></w:tabs><w:spacing w:before="200" w:after="120"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:b/><w:sz w:val="22"/></w:rPr><w:t>ठिकाण : ${escXml(data.place)}</w:t><w:tab/><w:t>अर्जदाराची सही : ----------------</w:t></w:r></w:p>\n` +
+`    <w:p><w:pPr><w:tabs><w:tab w:val="left" w:pos="5800"/></w:tabs><w:spacing w:after="60"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:b/><w:sz w:val="22"/></w:rPr><w:t>दिनांक : ${escXml(data.date)}</w:t><w:tab/><w:t>अर्जदाराचे नाव : ${escXml(data.footerName)}</w:t></w:r></w:p>\n` +
+'    <w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="720" w:right="800" w:bottom="720" w:left="800"/><w:pgBorders w:offsetFrom="page"><w:top w:val="single" w:sz="12" w:space="20" w:color="000000"/><w:left w:val="single" w:sz="12" w:space="20" w:color="000000"/><w:bottom w:val="single" w:sz="12" w:space="20" w:color="000000"/><w:right w:val="single" w:sz="12" w:space="20" w:color="000000"/></w:pgBorders></w:sectPr>\n' +
+'  </w:body>\n</w:document>';
+
+      const zip = new window.JSZip();
+      zip.file('[Content_Types].xml', contentTypes);
+      zip.file('_rels/.rels', rels);
+      zip.file('word/document.xml', docXml);
+      if (hasPhoto) {
+        const base64Data = data.photoDataUrl.split('base64,')[1];
+        zip.file('word/media/photo.jpg', base64Data, { base64: true });
+        zip.file('word/_rels/document.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">\n  <Relationship Id="rIdPhoto" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/photo.jpg"/>\n</Relationships>');
+      }
+
+      zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' })
+        .then(function(blob) {
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(blob);
+          link.download = filename;
+          document.body.appendChild(link);
+          link.click();
+          setTimeout(() => {
+            document.body.removeChild(link);
+            URL.revokeObjectURL(link.href);
+          }, 500);
+        });
+    }
+
+    function triggerPrint() {
+      window.print();
+    }
+
+    function saveFormData() {
+      const formData = {
+        title: inputTitle.value,
+        applicantName: inputApplicantName.value,
+        relation: inputRelation.value,
+        fatherName: inputFatherName.value,
+        age: inputAge.value,
+        occupation: inputOccupation.value,
+        aadhaar: inputAadhaar.value,
+        residence: inputResidence.value,
+        taluka: inputTaluka.value,
+        dist: inputDist.value,
+        resType: inputResType.value,
+        place: inputPlace.value,
+        date: inputDate.value,
+        topSpace: inputTopSpace.value,
+        photoDataUrl: applicantPhotoDataUrl
+      };
+      try {
+        localStorage.setItem('vle_residence_self_declaration_data', JSON.stringify(formData));
+      } catch (e) {}
+      showToast('माहिती सुरक्षितपणे सेव्ह झाली!');
+    }
+
+    function loadSavedData() {
+      try {
+        const raw = localStorage.getItem('vle_residence_self_declaration_data');
+        if (!raw) return false;
+        const data = JSON.parse(raw);
+        if (data.title !== undefined) inputTitle.value = data.title;
+        if (data.applicantName !== undefined) inputApplicantName.value = data.applicantName;
+        if (data.relation !== undefined) inputRelation.value = data.relation;
+        if (data.fatherName !== undefined) inputFatherName.value = data.fatherName;
+        if (data.age !== undefined) inputAge.value = data.age;
+        if (data.occupation !== undefined) inputOccupation.value = data.occupation;
+        if (data.aadhaar !== undefined) inputAadhaar.value = data.aadhaar;
+        if (data.residence !== undefined) inputResidence.value = data.residence;
+        if (data.taluka !== undefined) inputTaluka.value = data.taluka;
+        if (data.dist !== undefined) inputDist.value = data.dist;
+        if (data.resType !== undefined) inputResType.value = data.resType;
+        if (data.place !== undefined) inputPlace.value = data.place;
+        if (data.date !== undefined) inputDate.value = data.date;
+        if (data.topSpace) {
+          inputTopSpace.value = data.topSpace;
+          spaceVal.textContent = data.topSpace + ' px';
+          dynamicSpaceHolder.style.height = data.topSpace + 'px';
+        }
+        if (data.photoDataUrl) {
+          setApplicantPhoto(data.photoDataUrl);
+        }
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function resetFormFields() {
+      try { localStorage.removeItem('vle_residence_self_declaration_data'); } catch (e) {}
+      inputTitle.value = 'श्री.';
+      inputApplicantName.value = '';
+      inputRelation.value = 'यांचा मुलगा';
+      inputFatherName.value = '';
+      inputAge.value = '';
+      inputOccupation.value = '';
+      inputAadhaar.value = '';
+      inputResidence.value = '';
+      inputTaluka.value = '';
+      inputDist.value = '';
+      inputResType.value = 'कायम';
+      inputPlace.value = '';
+      inputDate.value = '';
+      inputTopSpace.value = 0;
+      spaceVal.textContent = '0 px';
+      dynamicSpaceHolder.style.height = '0px';
+      setApplicantPhoto('');
+      inputPhotoFile.value = '';
+      inputCameraFallback.value = '';
+      changeStamp('none', null);
+      currentZoom = 100;
+      applyZoom();
+      updatePreview();
+      showToast('सर्व माहिती मूळ स्थितीवर रीसेट केली!');
+    }
+
+    window.addEventListener('load', function() {
+      loadSavedData();
+      updatePreview();
+    });
+
+    [
+      inputTitle, inputApplicantName, inputRelation, inputFatherName,
+      inputAge, inputOccupation, inputAadhaar, inputResidence,
+      inputTaluka, inputDist, inputResType, inputPlace, inputDate
+    ].forEach(field => {
+      field.addEventListener('input', updatePreview);
+      field.addEventListener('change', updatePreview);
+    });
+  </script>
+
+
+
+
+
+</body></html>
