@@ -580,7 +580,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div id="camera-error-box" class="hidden absolute inset-0 bg-light-surface-container-low text-light-on-surface p-gutter-md flex flex-col items-center justify-center text-center gap-gutter-sm">
             <span class="material-symbols-outlined text-[36px] text-light-error" aria-hidden="true">videocam_off</span>
             <p id="camera-error-text" class="text-body-sm text-light-on-surface-variant">कॅमेरा सुरू होऊ शकला नाही. कृपया कॅमेरा परवानगी द्या किंवा डिव्हाइस कॅमेरा वापरा.</p>
-            <button type="button" onclick="document.getElementById(&#39;input-camera-fallback&#39;).click()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-sm cursor-pointer">
+            <button type="button" id="btn-open-new-tab" onclick="window.open(window.location.href, &#39;_blank&#39;, &#39;noopener&#39;)" class="hidden inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-sm cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+              <span>लाइव्ह कॅमेरासाठी नवीन टॅबमध्ये उघडा</span>
+            </button>
+            <button type="button" onclick="document.getElementById(&#39;input-camera-fallback&#39;).click()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant font-label text-label-sm cursor-pointer">
               <span class="material-symbols-outlined text-[16px]" aria-hidden="true">photo_camera</span>
               <span>डिव्हाइस कॅमेरा / गॅलरी उघडा</span>
             </button>
@@ -798,14 +802,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const errBox = document.getElementById('camera-error-box');
       const errText = document.getElementById('camera-error-text');
       const captureBtn = document.getElementById('btn-capture-photo');
+      const openNewTabBtn = document.getElementById('btn-open-new-tab');
+      const inIframe = (function() { try { return window.self !== window.top; } catch (e) { return true; } })();
 
       errBox.classList.add('hidden');
+      if (openNewTabBtn) openNewTabBtn.classList.add('hidden');
       captureBtn.disabled = false;
       captureBtn.classList.remove('opacity-50', 'pointer-events-none');
       stopCameraStream();
 
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        errText.textContent = 'या ब्राउझरमध्ये थेट कॅमेरा उपलब्ध नाही. खालील बटणावरून डिव्हाइस कॅमेरा वापरा.';
+        errText.textContent = inIframe
+          ? 'या वेबसाइटच्या एम्बेड (iframe) मध्ये थेट कॅमेरा ब्लॉक आहे. खालील बटणावरून नवीन टॅबमध्ये उघडून लाइव्ह फोटो काढा.'
+          : 'या ब्राउझरमध्ये थेट कॅमेरा उपलब्ध नाही. खालील बटणावरून डिव्हाइस कॅमेरा वापरा.';
+        if (inIframe && openNewTabBtn) openNewTabBtn.classList.remove('hidden');
         errBox.classList.remove('hidden');
         captureBtn.disabled = true;
         captureBtn.classList.add('opacity-50', 'pointer-events-none');
@@ -825,7 +835,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           video.srcObject = cameraStream;
           await video.play();
         } catch (err2) {
-          errText.textContent = 'कॅमेरा सुरू होऊ शकला नाही किंवा परवानगी नाकारली आहे. कृपया परवानगी द्या किंवा खालील बटण वापरा.';
+          const isBlocked = err2 && (err2.name === 'NotAllowedError' || err2.name === 'SecurityError');
+          if (inIframe && isBlocked) {
+            errText.textContent = 'ब्लॉगर/वेबसाइटच्या iframe मध्ये कॅमेरा परवानगी ब्लॉक आहे. कृपया iframe मध्ये allow="camera" जोडा किंवा नवीन टॅबमध्ये उघडून फोटो काढा.';
+            if (openNewTabBtn) openNewTabBtn.classList.remove('hidden');
+          } else {
+            errText.textContent = 'कॅमेरा सुरू होऊ शकला नाही किंवा परवानगी नाकारली आहे. कृपया ब्राउझरमध्ये कॅमेरा परवानगी द्या किंवा खालील बटण वापरा.';
+          }
           errBox.classList.remove('hidden');
           captureBtn.disabled = true;
           captureBtn.classList.add('opacity-50', 'pointer-events-none');
