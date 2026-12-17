@@ -155,7 +155,7 @@ body {
 }
 </style>
 </head>
-<body class="min-h-[1024px] pb-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<body class="min-h-[884px] pb-12" data-stitch-vh="min-h-[884px]===min-h-screen">
 
 <!-- Header Banner -->
 <header class="max-w-7xl mx-auto suy-header-bar text-white px-4 py-4 sm:px-6 rounded-b-2xl mb-6 flex flex-wrap gap-3 justify-between items-center no-print">
@@ -707,7 +707,7 @@ ctx.fillStyle = "#000000";
 ctx.fillText("Address:", 60 * S, 138 * S);
 
 ctx.font = `bold ${24 * S}px ${FONT_SERIF}`;
-ctx.fillText(address, 60 * S, 168 * S);
+ctx.fillText(address, 60 * S, 168 * S, w - (110 * S));
 
 const startX = 50 * S;
 let startY = 205 * S;
@@ -737,7 +737,7 @@ let curX = startX;
 
 cols.forEach((col) => {
 ctx.textAlign = "center";
-ctx.fillText(col.title, curX + (col.width / 2), startY + (33 * S));
+ctx.fillText(col.title, curX + (col.width / 2), startY + (33 * S), col.width - (6 * S));
 curX += col.width;
 });
 
@@ -748,7 +748,6 @@ curX += col.width;
 });
 
 startY += rowH;
-ctx.font = `bold ${24 * S}px ${FONT_SERIF}`;
 
 landData.forEach((row) => {
 const vals = [row.state, row.dist, row.subDist, row.village, [row.sno, row.ss].filter(v => String(v || "").trim()).join(" / "), row.khata || "-", row.area];
@@ -759,9 +758,23 @@ ctx.fillStyle = "#ffffff";
 ctx.fillRect(cX, startY, cols[cIdx].width, rowH);
 ctx.strokeRect(cX, startY, cols[cIdx].width, rowH);
 
+const cellText = val || '-';
+const maxW = cols[cIdx].width - (8 * S);
+let fontSize = 24 * S;
+ctx.font = `bold ${fontSize}px ${FONT_SERIF}`;
+while (fontSize > 11 * S && ctx.measureText(cellText).width > maxW) {
+fontSize -= 1 * S;
+ctx.font = `bold ${fontSize}px ${FONT_SERIF}`;
+}
+
+ctx.save();
+ctx.beginPath();
+ctx.rect(cX + (2 * S), startY + (2 * S), cols[cIdx].width - (4 * S), rowH - (4 * S));
+ctx.clip();
 ctx.textAlign = "center";
 ctx.fillStyle = "#000000";
-ctx.fillText(val || '-', cX + (cols[cIdx].width / 2), startY + (33 * S));
+ctx.fillText(cellText, cX + (cols[cIdx].width / 2), startY + (33 * S), maxW);
+ctx.restore();
 cX += cols[cIdx].width;
 });
 startY += rowH;
@@ -898,13 +911,180 @@ const m = text.match(re);
 return m ? m[1].replace(/\s+/g, ' ').trim() : "";
 }
 
-function parseFarmerPDF(textPages) {
+function normalizeOCRWords(words) {
+ if (!Array.isArray(words)) return [];
+ return words
+  .filter(w => w && w.text && w.text.trim() && w.bbox)
+  .map(w => ({
+   text: w.text.trim(),
+   x0: w.bbox.x0,
+   y0: w.bbox.y0,
+   x1: w.bbox.x1,
+   y1: w.bbox.y1,
+   xc: (w.bbox.x0 + w.bbox.x1) / 2,
+   yc: (w.bbox.y0 + w.bbox.y1) / 2,
+   h: Math.max(1, w.bbox.y1 - w.bbox.y0)
+  }));
+}
+
+function groupWordsIntoLines(words) {
+ if (!words.length) return [];
+ const sorted = [...words].sort((a, b) => a.yc - b.yc || a.x0 - b.x0);
+ const heights = sorted.map(w => w.h).sort((a, b) => a - b);
+ const medH = heights[Math.floor(heights.length / 2)] || 14;
+ const tol = Math.max(6, medH * 0.6);
+ const lines = [];
+ for (const w of sorted) {
+  const last = lines[lines.length - 1];
+  if (last && Math.abs(w.yc - last.yc) <= tol) {
+   last.words.push(w);
+   last.yc = last.words.reduce((s, x) => s + x.yc, 0) / last.words.length;
+   last.y0 = Math.min(last.y0, w.y0);
+   last.y1 = Math.max(last.y1, w.y1);
+  } else {
+   lines.push({ yc: w.yc, y0: w.y0, y1: w.y1, words: [w] });
+  }
+ }
+ for (const line of lines) {
+  line.words.sort((a, b) => a.x0 - b.x0);
+  line.text = line.words.map(w => w.text).join(' ');
+ }
+ return lines;
+}
+
+function joinCellWords(words, { compactDigits = false, joinSplitWord = false } = {}) {
+ if (!words || !words.length) return '';
+ const lines = groupWordsIntoLines(words);
+ if (compactDigits) {
+  const joinedLines = lines.map(l => l.words.map(w => w.text).join('').trim()).filter(Boolean);
+  if (joinedLines.every(t => /^\d+$/.test(t))) return joinedLines.join('');
+ }
+ if (joinSplitWord && lines.length > 1) {
+  let out = lines[0].text;
+  for (let i = 1; i < lines.length; i++) {
+   const cur = lines[i].text.trim();
+   if (!cur) continue;
+   if (/^[a-z]{1,3}$/.test(cur) && /[A-Za-z]$/.test(out)) {
+    out += cur;
+   } else {
+    out += ' ' + cur;
+   }
+  }
+  return out.replace(/\s+/g, ' ').trim();
+ }
+ return lines.map(l => l.text).join(' ').replace(/\s+/g, ' ').trim();
+}
+
+function extractTwoColumnFieldsFromOCR(ocrWordsPages) {
+ const out = {};
+ if (!Array.isArray(ocrWordsPages)) return out;
+
+ for (const rawWords of ocrWordsPages) {
+  const words = normalizeOCRWords(rawWords);
+  if (!words.length) continue;
+  const lines = groupWordsIntoLines(words);
+  const fullText = lines.map(l => l.text).join('\n');
+  if (!/Farmer\s+Details|Farmer\s+Name|Residential\s+Details|Address\s+In\s+English/i.test(fullText)) continue;
+
+  const findLineIdx = (re, start = 0) => {
+   for (let i = start; i < lines.length; i++) {
+    if (re.test(lines[i].text)) return i;
+   }
+   return -1;
+  };
+  const findWordX = (line, re) => {
+   if (!line) return null;
+   for (const w of line.words) {
+    if (re.test(w.text)) return w.x0;
+   }
+   return null;
+  };
+
+  // Row 1: Farmer Name as per Aadhaar in English | Farmer's Name in Local Language
+  const nameIdx = findLineIdx(/Farmer\s+Name\s+as\s+per\s+Aadhaar|Name\s+as\s+per\s+Aadhaar/i);
+  if (nameIdx >= 0) {
+   const genderIdx = findLineIdx(/\bGender\b|\bDate\s+of\s+Birth\b/i, nameIdx + 1);
+   const endIdx = genderIdx >= 0 ? genderIdx : Math.min(lines.length, nameIdx + 4);
+   const maxX = Math.max(...words.map(w => w.x1));
+   const rightNameHdr = lines[nameIdx].words.find(w => w.x0 > maxX * 0.38 && /^(?:Farmer['’]?s?|Local|Language)$/i.test(w.text));
+   const splitX = rightNameHdr ? rightNameHdr.x0 : (maxX * 0.52);
+   const rowWords = lines.slice(nameIdx, endIdx).flatMap(l => l.words);
+   const leftText = joinCellWords(rowWords.filter(w => w.xc < splitX - 4))
+    .replace(/^.*?Farmer\s+Name\s+as\s+per\s+Aadhaar\s+in\s+English\s*[:\-]?\s*/i, '')
+    .trim();
+   const rightText = joinCellWords(rowWords.filter(w => w.xc >= splitX - 4))
+    .replace(/^.*?Farmer['’]?s?\s+Name\s+in\s+Local\s+Language\s*[:\-]?\s*/i, '')
+    .trim();
+   if (leftText && !out.nameEn) out.nameEn = cleanEnglishName(leftText);
+   if (rightText && !out.nameLocal) out.nameLocal = rightText.replace(/\b[A-Za-z]+\b/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  // Row 3: Identifier Name In English | Identifier Name in Local Language
+  const idIdx = findLineIdx(/Identifier\s+Name\s+In\s+English|Identifier\s+Name/i);
+  if (idIdx >= 0) {
+   const contactIdx = findLineIdx(/Contact\s+Details|Mobile\s+Number/i, idIdx + 1);
+   const endIdx = contactIdx >= 0 ? contactIdx : Math.min(lines.length, idIdx + 3);
+   const splitX = findWordX(lines[idIdx], /^Identifier$/i) ? (() => {
+    const idWords = lines[idIdx].words.filter(w => /^Identifier$/i.test(w.text));
+    return idWords.length >= 2 ? idWords[1].x0 : Math.max(...words.map(w => w.x1)) * 0.52;
+   })() : Math.max(...words.map(w => w.x1)) * 0.52;
+   const rowWords = lines.slice(idIdx, endIdx).flatMap(l => l.words);
+   const leftText = joinCellWords(rowWords.filter(w => w.xc < splitX - 4))
+    .replace(/^.*?Identifier\s+Name\s+In\s+English\s*[:\-]?\s*/i, '')
+    .trim();
+   const rightText = joinCellWords(rowWords.filter(w => w.xc >= splitX - 4))
+    .replace(/^.*?Identifier\s+Name\s+in\s+Local\s+Language\s*[:\-]?\s*/i, '')
+    .trim();
+   if (leftText && !out.identifierEn) out.identifierEn = leftText;
+   if (rightText && !out.identifierLocal) out.identifierLocal = rightText;
+  }
+
+  // Residential Details: Address In English | Address In Local Language
+  const addrIdx = findLineIdx(/Address\s+In\s+English/i);
+  if (addrIdx >= 0) {
+   const ftypeIdx = findLineIdx(/Farmer\s+type|Occupations|Land\s+Ownership/i, addrIdx + 1);
+   const endIdx = ftypeIdx >= 0 ? ftypeIdx : Math.min(lines.length, addrIdx + 4);
+   const addrWords = lines[addrIdx].words.filter(w => /^Address$/i.test(w.text));
+   const splitX = addrWords.length >= 2 ? addrWords[1].x0 : Math.max(...words.map(w => w.x1)) * 0.60;
+   const rowWords = lines.slice(addrIdx, endIdx).flatMap(l => l.words);
+   const leftText = joinCellWords(rowWords.filter(w => w.xc < splitX - 4))
+    .replace(/^.*?Address\s+In\s+English\s*[:\-]?\s*/i, '')
+    .trim();
+   const rightText = joinCellWords(rowWords.filter(w => w.xc >= splitX - 4))
+    .replace(/^.*?Address\s+In\s+Local\s+Language\s*[:\-]?\s*/i, '')
+    .trim();
+   if (leftText && !out.addressEn) out.addressEn = leftText;
+   if (rightText && !out.addressLocal) out.addressLocal = rightText;
+  }
+
+  // Farmer type | Occupations
+  const ftIdx = findLineIdx(/Farmer\s+type/i);
+  if (ftIdx >= 0) {
+   const nextIdx = findLineIdx(/Land\s+Ownership|Annexure|Consent\s+by/i, ftIdx + 1);
+   const endIdx = nextIdx >= 0 ? nextIdx : Math.min(lines.length, ftIdx + 3);
+   const occX = findWordX(lines[ftIdx], /^Occupations?$/i) || (Math.max(...words.map(w => w.x1)) * 0.38);
+   const rowWords = lines.slice(ftIdx, endIdx).flatMap(l => l.words);
+   const leftText = joinCellWords(rowWords.filter(w => w.xc < occX - 4))
+    .replace(/^.*?Farmer\s+type\s*[:\-]?\s*/i, '')
+    .trim();
+   const rightText = joinCellWords(rowWords.filter(w => w.xc >= occX - 4))
+    .replace(/^.*?Occupations?\s*[:\-]?\s*/i, '')
+    .trim();
+   if (leftText && !out.farmerType) out.farmerType = leftText;
+   if (rightText && !out.occupation) out.occupation = rightText;
+  }
+ }
+ return out;
+}
+
+function parseFarmerPDF(textPages, ocrWordsPages = null) {
  const pages = (textPages || []).map(t => String(t || "").replace(/\u00a0/g," ").replace(/[ \t]+/g," ").replace(/\n+/g," ").trim());
  const all = pages.join(" \n "), p1 = pages[0] || "", p2 = pages.slice(1).join(" ");
  const data = {};
  const pick = (patterns, text=all) => firstMatch(text, patterns);
  data.enrollmentNo = pick([/(?:Farmer\s+enrollment\s+(?:number|no\.?)|Enrollment\s+(?:Number|No\.?))\s*[:\-]?\s*([A-Za-z0-9_\/\-]+)/i]);
- data.farmerId = pick([/(?:Farmer\s*ID|Farmer\s*Id\s*Number)\s*[:\-]?\s*([0-9]{6,20})/i]);
+ const rawFarmerId = pick([/(?:Farmer\s*ID|Farmer\s*Id\s*Number)\s*[:\-]?\s*([0-9][0-9\s\-]{5,24}[0-9])/i]);
+ data.farmerId = rawFarmerId ? rawFarmerId.replace(/[\s\-]+/g, "") : "";
  data.nameEn = cleanEnglishName(pick([/(?:Farmer\s+Name\s+as\s+per\s+Aadhaar\s+in\s+English|Farmer\s+Name)\s*[:\-]?\s*(.+?)(?=\s+Farmer['’]?s?\s+Name\s+in\s+Local|\s+Gender\b|$)/i]));
  data.nameLocal = pick([/Farmer['’]?s?\s+Name\s+in\s+Local\s+Language\s*[:\-]?\s*(.+?)(?=\s+Gender\b|$)/i]);
  data.gender = pick([/\bGender\s*[:\-]?\s*(Female|Male|Other|स्त्री|पुरुष|महिला|इतर)\b/i]);
@@ -913,12 +1093,13 @@ function parseFarmerPDF(textPages) {
  data.age = pick([/\bAge\s*[:\-]?\s*(\d{1,3})\b/i]);
  data.identifierEn = extractBetweenLabel(all,"Identifier Name In English",["Identifier Name in Local Language","Mobile Number","Contact Details"]);
  data.identifierLocal = extractBetweenLabel(all,"Identifier Name in Local Language",["Contact Details","Mobile Number","Address","Farmer Bank"]);
- data.mobile = pick([/(?:Mobile\s+Number|Mobile|Phone)\s*[:\-]?\s*([6-9]\d{9})/i]);
+ const rawMobile = pick([/(?:Mobile\s+Number|Mobile|Phone)\s*[:\-]?\s*([6-9]\d{4}\s*\d{5})/i]);
+ data.mobile = rawMobile ? rawMobile.replace(/\s+/g, "") : "";
  data.email = pick([/(?:Email\s+Address|Email)\s*[:\-]?\s*([A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,})/i]);
- data.addressEn = extractBetweenLabel(p2 || all,"Address In English",["Address In Local Language","Farmer type","Farmer Type","Land Ownership Details"]);
- data.addressLocal = extractBetweenLabel(p2 || all,"Address In Local Language",["Farmer type","Farmer Type","Occupations","Land Ownership Details"]);
- data.farmerType = pick([/Farmer\s+type\s*[:\-]?\s*(Rural|Urban|[A-Za-z]+)/i],p2 || all);
- data.occupation = extractBetweenLabel(p2 || all,"Occupations",["Land Ownership Details","Annexure"]);
+ data.addressEn = extractBetweenLabel(all,"Address In English",["Address In Local Language","Farmer type","Farmer Type","Occupations","Land Ownership Details"]);
+ data.addressLocal = extractBetweenLabel(all,"Address In Local Language",["Farmer type","Farmer Type","Occupations","Land Ownership Details"]);
+ data.farmerType = pick([/Farmer\s+type\s*[:\-]?\s*(Rural|Urban|Owner|Tenant|Sharecropper|[A-Za-z]+)/i], all);
+ data.occupation = extractBetweenLabel(all,"Occupations",["Land Ownership Details","Annexure","Consent by Farmer"]);
  data.casteCertificate = extractBetweenLabel(all,"Farmer Caste Certificate Number/ID",["Farmer Pan Number","Minority Religion"]);
  data.pan = extractBetweenLabel(all,"Farmer Pan Number",["Minority Religion","Kisan Credit Card Number"]);
  data.minorityReligion = extractBetweenLabel(all,"Minority Religion",["Kisan Credit Card Number","Kisan Credit Card Amount"]);
@@ -930,7 +1111,20 @@ function parseFarmerPDF(textPages) {
  data.ifsc = extractBetweenLabel(all,"IFSC Code",["Bank Account Number","Farmer Disabilities"]);
  data.accountNumber = extractBetweenLabel(all,"Bank Account Number",["Farmer Disabilities"]);
  data.disabilities = extractBetweenLabel(all,"Farmer Disabilities",["Consent Date","Date"]);
- data.consentDate = pick([/(?:Consent\s+Date|Date)\s*[:\-]?\s*(\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{4})/i]);
+ data.consentDate = pick([/\b(?:Consent\s+Date|Date)\s*[:\-]\s*(\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{4})/i]) || pick([/(?:Consent\s+Date|Date)\s*[:\-]?\s*(\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{4})/i]);
+
+ if (ocrWordsPages) {
+  const colFields = extractTwoColumnFieldsFromOCR(ocrWordsPages);
+  if (colFields.nameEn) data.nameEn = colFields.nameEn;
+  if (colFields.nameLocal) data.nameLocal = colFields.nameLocal;
+  if (colFields.identifierEn !== undefined) data.identifierEn = colFields.identifierEn;
+  if (colFields.identifierLocal) data.identifierLocal = colFields.identifierLocal;
+  if (colFields.addressEn) data.addressEn = colFields.addressEn;
+  if (colFields.addressLocal) data.addressLocal = colFields.addressLocal;
+  if (colFields.farmerType) data.farmerType = colFields.farmerType;
+  if (colFields.occupation) data.occupation = colFields.occupation;
+ }
+
  for (const k of Object.keys(data)) if (typeof data[k] === "string") data[k] = data[k].replace(/\s{2,}/g," ").replace(/^[\s:;\-|]+|[\s:;\-|]+$/g,"").trim();
  return data;
 }
@@ -972,7 +1166,8 @@ changed += setInputValue('in-dob', dob) ? 1 : 0;
 // urban/rural value is present in the PDF.
 if (data.areaType) changed += setInputValue('in-area-type', data.areaType) ? 1 : 0;
 
-if (data.addressEn) changed += setInputValue('in-address', data.addressEn) ? 1 : 0;
+const bestAddress = data.addressEn || data.addressLocal;
+if (bestAddress) changed += setInputValue('in-address', bestAddress) ? 1 : 0;
 
 const consentDate = normalizeDisplayDate(data.consentDate);
 if (consentDate) {
@@ -1005,11 +1200,148 @@ disabilities: data.disabilities || "",
 consentDate: data.consentDate || ""
 };
 
-if (data.farmerId || data.nameEn || data.nameLocal || data.mobile || data.addressEn) {
+if (data.farmerId || data.nameEn || data.nameLocal || data.mobile || bestAddress) {
 renderCards();
 }
 
 return changed;
+}
+
+function parseLandFromOCRWords(ocrWordsPages) {
+ if (!Array.isArray(ocrWordsPages)) return [];
+ const allRows = [];
+
+ for (const rawWords of ocrWordsPages) {
+  const words = normalizeOCRWords(rawWords);
+  if (!words.length) continue;
+  const lines = groupWordsIntoLines(words);
+  const fullText = lines.map(l => l.text).join('\n');
+  if (!/Land\s+Ownership\s+Details|State\/UT|Sub\s*District|Extent\s+Total\s+Area/i.test(fullText)) continue;
+
+  // Locate header lines (between State/UT or District and Unit)
+  let headerStartIdx = -1;
+  for (let i = 0; i < lines.length; i++) {
+   if (/\bDistrict\b/i.test(lines[i].text) && (/\bVillage\b/i.test(lines[i].text) || /\bState/i.test(lines[i].text))) {
+    headerStartIdx = i;
+    break;
+   }
+  }
+  if (headerStartIdx < 0) {
+   for (let i = 0; i < lines.length; i++) {
+    if (/State\/?UT/i.test(lines[i].text)) { headerStartIdx = i; break; }
+   }
+  }
+  if (headerStartIdx < 0) continue;
+
+  // Find extent of header block
+  let headerEndIdx = headerStartIdx;
+  for (let i = headerStartIdx; i < Math.min(lines.length, headerStartIdx + 6); i++) {
+   if (/Unit|Area|Owner|No\.|Village|District|State/i.test(lines[i].text)) headerEndIdx = i;
+   if (/MAHARASHTRA|MAHARA|\bNASHIK\b|\bDHULE\b|\bJALGAON\b|\bPUNE\b/i.test(lines[i].text)) {
+    headerEndIdx = Math.max(headerStartIdx, i - 1);
+    break;
+   }
+  }
+
+  const headerWords = lines.slice(headerStartIdx, headerEndIdx + 1).flatMap(l => l.words);
+  const headerTopY = lines[headerStartIdx].y0;
+  const headerBotY = lines[headerEndIdx].y1;
+
+  const findColX = (re, minX = 0) => {
+   const matches = headerWords.filter(w => w.x0 >= minX && re.test(w.text)).sort((a, b) => a.x0 - b.x0);
+   return matches.length ? matches[0].x0 : null;
+  };
+
+  const xState = findColX(/^State/i) ?? 0;
+  const xDist = findColX(/^District$/i, xState + 20);
+  const xSub = findColX(/^Sub/i, (xDist ?? xState) + 20);
+  const xVillage = findColX(/^Village$/i, (xSub ?? xDist ?? xState) + 20);
+  const xSno = findColX(/^S$/i, (xVillage ?? 0) + 20) ?? findColX(/^No\.?$/i, (xVillage ?? 0) + 20);
+  const xSs = findColX(/^S\/S$/i, (xSno ?? 0) + 10);
+  const xOwner = findColX(/^Owner$/i, (xSs ?? xSno ?? 0) + 10);
+  const xTotal = findColX(/^Total$/i, (xOwner ?? 0) + 40);
+  const xAssigned = findColX(/^Assigned$/i, (xTotal ?? 0) + 20);
+
+  if (xDist === null || xVillage === null || xSno === null) continue;
+
+  const cols = [
+   { key: 'state', x: xState },
+   { key: 'dist', x: xDist },
+   { key: 'subDist', x: xSub ?? Math.round((xDist + xVillage) / 2) },
+   { key: 'village', x: xVillage },
+   { key: 'sno', x: xSno },
+   { key: 'ss', x: xSs ?? (xSno + Math.round(((xOwner ?? xSno + 120) - xSno) * 0.5)) },
+   { key: 'owner', x: xOwner ?? ((xSs ?? xSno) + 60) },
+   { key: 'areaTotal', x: xTotal ?? 99999 },
+   { key: 'areaAssigned', x: xAssigned ?? 99999 }
+  ].sort((a, b) => a.x - b.x);
+
+  const getColKey = (xc) => {
+   let best = cols[0].key;
+   for (let i = 0; i < cols.length; i++) {
+    const cur = cols[i];
+    const next = cols[i + 1];
+    const rightBound = next ? (cur.x + next.x) / 2 - 4 : Infinity;
+    const leftBound = i === 0 ? -Infinity : (cols[i - 1].x + cur.x) / 2 - 4;
+    if (xc >= leftBound && xc < rightBound) { best = cur.key; break; }
+   }
+   return best;
+  };
+
+  // Find footer Y
+  let footerY = Infinity;
+  for (let i = headerEndIdx + 1; i < lines.length; i++) {
+   if (/Total\s+Land\s+Area|Number\s+of\s+Lands|Annexure|Consent\s+by/i.test(lines[i].text)) {
+    footerY = lines[i].y0 - 4;
+    break;
+   }
+  }
+
+  const bodyWords = words.filter(w => w.yc > headerBotY + 4 && w.yc < footerY);
+  if (!bodyWords.length) continue;
+
+  // Detect row starts using District column (or State/Village fallback)
+  const distWords = bodyWords.filter(w => getColKey(w.xc) === 'dist').sort((a, b) => a.y0 - b.y0);
+  const anchorWords = distWords.length ? distWords : bodyWords.filter(w => getColKey(w.xc) === 'village').sort((a, b) => a.y0 - b.y0);
+  if (!anchorWords.length) continue;
+
+  const rowStarts = [];
+  const heights = bodyWords.map(w => w.h).sort((a, b) => a - b);
+  const medH = heights[Math.floor(heights.length / 2)] || 14;
+  for (const w of anchorWords) {
+   if (!rowStarts.length || (w.y0 - rowStarts[rowStarts.length - 1]) > medH * 1.4) {
+    rowStarts.push(w.y0);
+   }
+  }
+
+  for (let r = 0; r < rowStarts.length && allRows.length < 5; r++) {
+   const topY = rowStarts[r] - medH * 0.7;
+   const botY = r + 1 < rowStarts.length ? rowStarts[r + 1] - medH * 0.7 : footerY;
+   const rWords = bodyWords.filter(w => w.yc >= topY && w.yc < botY);
+   if (!rWords.length) continue;
+
+   const byCol = { state: [], dist: [], subDist: [], village: [], sno: [], ss: [], areaTotal: [], areaAssigned: [] };
+   for (const w of rWords) {
+    const k = getColKey(w.xc);
+    if (byCol[k]) byCol[k].push(w);
+   }
+
+   let state = joinCellWords(byCol.state).replace(/MAHARA\s*SHTRA/i, 'MAHARASHTRA').trim() || 'MAHARASHTRA';
+   const dist = joinCellWords(byCol.dist, { joinSplitWord: true });
+   const subDist = joinCellWords(byCol.subDist, { joinSplitWord: true });
+   const village = joinCellWords(byCol.village, { joinSplitWord: true });
+   const sno = joinCellWords(byCol.sno, { compactDigits: true });
+   const ss = joinCellWords(byCol.ss);
+   const areaRaw = joinCellWords(byCol.areaAssigned) || joinCellWords(byCol.areaTotal);
+   const areaMatch = areaRaw.match(/(\d+\.\d+)/);
+   const area = areaMatch ? areaMatch[1] : areaRaw.replace(/,/g, '').trim();
+
+   if (dist || subDist || village || sno || area) {
+    allRows.push({ state, dist, subDist, village, sno, ss, area });
+   }
+  }
+ }
+ return allRows.slice(0, 5);
 }
 
 function parseLandFromOCR(text) {
@@ -1017,12 +1349,12 @@ function parseLandFromOCR(text) {
   const raw = String(text || '').replace(/\u00a0/g, ' ');
   const start = raw.search(/Land\s+Ownership\s+Details/i);
   let section = start >= 0 ? raw.slice(start + 'Land Ownership Details'.length) : raw;
-  const end = section.search(/Consent\s+by\s+Farmer|Annexure/i);
+  const end = section.search(/Total\s+Land\s+Area|Number\s+of\s+Lands|Consent\s+by\s+Farmer|Annexure/i);
   if (end >= 0) section = section.slice(0, end);
   const flat = section.replace(/MAHARA\s*[_|¦-]?\s*SHTRA/gi, ' MAHARASHTRA ')
     .replace(/MAHARAS\s*HTRA/gi, ' MAHARASHTRA ')
     .replace(/[|¦_]/g, ' ').replace(/[\t\r]+/g, ' ').replace(/\s+/g, ' ').trim();
-  const districts = 'DHULE|JALGAON|NASHIK|NANDURBAR|PUNE|AKOLA|BULDHANA|AMRAVATI|AHILYANAGAR|CHHATRAPATI\\s+SAMBHAJINAGAR';
+  const districts = 'AHMEDNAGAR|AHILYANAGAR|AKOLA|AMRAVATI|AURANGABAD|BEED|BHANDARA|BULDHANA|CHANDRAPUR|CHHATRAPATI\\s+SAMBHAJINAGAR|DHARASHIV|DHULE|GADCHIROLI|GONDIA|HINGOLI|JALGAON|JALNA|KOLHAPUR|LATUR|MUMBAI|NAGPUR|NANDED|NANDURBAR|NASHIK|OSMANABAD|PALGHAR|PARBHANI|PUNE|RAIGAD|RATNAGIRI|SANGLI|SATARA|SINDHUDURG|SOLAPUR|THANE|WARDHA|WASHIM|YAVATMAL';
   const marker = new RegExp('\\b(' + districts + ')\\b', 'ig');
   const matches = [...flat.matchAll(marker)];
   const rows = [];
@@ -1046,14 +1378,19 @@ function parseLandFromOCR(text) {
   return rows.slice(0, 5);
 }
 
-function applyLandFromPDF(textPages) {
-const p2 = (textPages || []).slice(1).join("\n") || (textPages || []).join("\n");
-const land = parseLandFromOCR(p2) ;
+function applyLandFromPDF(textPages, ocrWordsPages = null) {
+let land = ocrWordsPages ? parseLandFromOCRWords(ocrWordsPages) : [];
+const allText = (textPages || []).join("\n");
+if (!land.length) {
+ const p2 = (textPages || []).slice(1).join("\n") || allText;
+ land = parseLandFromOCR(p2);
+ if (!land.length && p2 !== allText) land = parseLandFromOCR(allText);
+}
 
 // Targeted parsing for the supplied Farmer Registry layout.
 if (!land.length) {
-const m = p2.match(
-/(?:MAHARAS\s*HTRA|MAHARASHTRA|MH)\s+(DHULE|JALGAON|NASHIK|NANDURBAR|PUNE|AKOLA|BULDHANA|AMRAVATI|AHILYANAGAR)\s+([A-Za-z][A-Za-z.'()-]*)\s+([A-Za-z][A-Za-z.'() -]+?)\s+(\d{1,6})\s+([*\-0-9A-Za-z/ब-ह़-ॿ]+)[\s\S]{0,180}?(\d+\.\d{3,})/is
+const m = allText.match(
+/(?:MAHARAS\s*HTRA|MAHARASHTRA|MH)\s+([A-Z][A-Za-z ]{2,24}?)\s+([A-Za-z][A-Za-z.'()-]*)\s+([A-Za-z][A-Za-z.'() -]+?)\s+(\d{1,6})\s+([*\-0-9A-Za-z/ब-ह़-ॿ]+)[\s\S]{0,180}?(\d+\.\d{3,})/is
 );
 if (m) {
 land.push({
@@ -1119,6 +1456,14 @@ crop.height = Math.max(150, sh);
 const c = crop.getContext('2d');
 c.drawImage(canvas, sx, sy, sw, sh, 0, 0, crop.width, crop.height);
 
+// Skip blank/white crop when an incomplete PDF has no photo
+const imgData = c.getImageData(0, 0, crop.width, crop.height).data;
+let nonWhite = 0;
+for (let i = 0; i < imgData.length; i += 16) {
+ if (imgData[i] < 240 || imgData[i + 1] < 240 || imgData[i + 2] < 240) nonWhite++;
+}
+if (nonWhite < (imgData.length / 16) * 0.04) return;
+
 const img = new Image();
 img.onload = () => {
 userPhotoImg = img;
@@ -1156,6 +1501,7 @@ const buffer = await file.arrayBuffer();
 const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
 const totalPages = pdf.numPages;
 const textPages = [];
+const ocrWordsPages = [];
 let firstCanvas = null;
 let hasUsefulText = false;
 
@@ -1164,6 +1510,7 @@ for (let p = 1; p <= totalPages; p++) {
 const page = await pdf.getPage(p);
 const t = await extractPDFTextLayer(page);
 textPages.push(t);
+ocrWordsPages.push(null);
 if (t && t.length > 80) hasUsefulText = true;
 setPDFStatus(`PDF text तपासत आहे... Page ${p}/${totalPages}`, 5 + Math.round((p / totalPages) * 15));
 }
@@ -1194,6 +1541,9 @@ const result = await worker.recognize(canvas);
 const ocrText = result && result.data ? result.data.text : "";
 const nativeText = textPages[p - 1] || "";
 if (ocrText.trim().length > nativeText.trim().length || !nativeText.trim()) textPages[p - 1] = ocrText;
+if (result && result.data && Array.isArray(result.data.words) && result.data.words.length) {
+ ocrWordsPages[p - 1] = result.data.words;
+}
 }
 } finally {
 await worker.terminate();
@@ -1201,9 +1551,9 @@ await worker.terminate();
 }
 
 setPDFStatus("माहिती शोधून Form मध्ये भरत आहे...", 88);
-const data = parseFarmerPDF(textPages);
+const data = parseFarmerPDF(textPages, ocrWordsPages);
 const changed = applyExtractedFarmerData(data);
-const landChanged = applyLandFromPDF(textPages);
+const landChanged = applyLandFromPDF(textPages, ocrWordsPages);
 
 // Keep OCR output accessible in QR without changing the visual card layout.
 window.lastPDFExtractedText = cleanOCRText(textPages.join("\n"));
@@ -1217,7 +1567,7 @@ if (data.nameEn || data.nameLocal) found.push("Name");
 if (data.gender) found.push("Gender");
 if (data.dob) found.push("DOB");
 if (data.mobile) found.push("Mobile");
-if (data.addressEn) found.push("Address");
+if (data.addressEn || data.addressLocal) found.push("Address");
 if (landChanged) found.push("Land");
 
 if (found.length) {
@@ -1359,6 +1709,7 @@ renderCards();
 loadAssets();
 });
 </script>
+
 
 
 </body></html>
