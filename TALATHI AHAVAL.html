@@ -1,0 +1,1525 @@
+<!DOCTYPE html><html lang="mr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>उत्पन्नाचा अहवाल व स्वयंघोषणापत्र (तलाठी अहवाल) जनरेटर</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#6E1018',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9E141C',
+        'light-on-primary-container': '#FFD426',
+        'light-secondary': '#8F1520',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F5E6C8',
+        'light-on-secondary-container': '#4E0A10',
+        'light-tertiary': '#C81018',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-surface': '#FBF0D9',
+        'light-surface-dim': '#EAD9B8',
+        'light-surface-bright': '#FFFDF7',
+        'light-surface-container-lowest': '#FFFDF7',
+        'light-surface-container-low': '#FFF9EC',
+        'light-surface-container': '#F5E6C8',
+        'light-surface-container-high': '#EFE0BE',
+        'light-surface-container-highest': '#E6D2A8',
+        'light-on-surface': '#2D0C0F',
+        'light-on-surface-variant': '#5C4043',
+        'light-outline': '#B8893A',
+        'light-outline-variant': '#E2B86B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'title': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'body': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'label': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+        'document-body': ['14px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'panel-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Noto+Serif+Devanagari:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <style>
+    body {
+      background-color: #FBF0D9 !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 6 L58 32 L32 58 L6 32 Z' fill='none' stroke='%236E1018' stroke-width='1.1' stroke-opacity='0.06'/%3E%3Ccircle cx='32' cy='32' r='2.5' fill='%23C81018' fill-opacity='0.06'/%3E%3C/svg%3E") !important;
+    }
+    header.bg-light-primary {
+      background: linear-gradient(135deg, #4E0A10 0%, #6E1018 55%, #8F1520 100%) !important;
+      border-bottom: 2px solid #E2B86B !important;
+      position: relative;
+    }
+    header.bg-light-primary::before {
+      content: "";
+      display: block;
+      height: 10px;
+      background-color: #4E0A10;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='10' viewBox='0 0 22 10'%3E%3Cpolygon points='11,1 21,9 1,9' fill='%23FFD426'/%3E%3Ccircle cx='11' cy='6.5' r='1.2' fill='%234E0A10'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      border-bottom: 1.5px solid #E2B86B;
+    }
+    header.bg-light-primary p.text-light-secondary-container {
+      color: #FFD426 !important;
+    }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    #print-area,
+    #print-area * {
+      font-family: 'Noto Serif Devanagari', 'Noto Sans Devanagari', serif;
+    }
+
+    #print-area {
+      transform-origin: top center;
+      transition: transform 0.2s ease;
+      color: #000000;
+    }
+
+    .a4-page {
+      width: 595px;
+      min-height: 842px;
+      background: #ffffff;
+      color: #000000;
+      padding: 34px 44px;
+      box-sizing: border-box;
+    }
+
+    .doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+
+    .doc-table th,
+    .doc-table td {
+      border: 1px solid #000000;
+      padding: 2px 5px;
+      vertical-align: middle;
+    }
+
+    .doc-table th {
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .blank-line {
+      display: inline-block;
+      border-bottom: 1px solid #000000;
+      min-width: 60px;
+      padding: 0 3px;
+      line-height: 1.15;
+      text-align: center;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 8mm;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      header,
+      #form-panel,
+      #preview-toolbar,
+      #toast-banner,
+      #print-window-frame {
+        display: none !important;
+      }
+      main,
+      #workspace-grid,
+      #preview-panel,
+      #preview-scroll-stage {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+      }
+      #print-area {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        transform: none !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        background: transparent !important;
+      }
+      .a4-page {
+        width: 100% !important;
+        min-height: 280mm !important;
+        height: 280mm !important;
+        box-sizing: border-box !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 14px 24px !important;
+        margin: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      #page-1 {
+        font-size: 14px !important;
+        line-height: 1.65 !important;
+        page-break-after: always !important;
+        break-after: page !important;
+      }
+      #page-2 {
+        font-size: 13.5px !important;
+        line-height: 1.5 !important;
+      }
+      #print-area .doc-table {
+        font-size: 13px !important;
+      }
+      #print-area .doc-table th,
+      #print-area .doc-table td {
+        padding: 4px 6px !important;
+      }
+      #stamp-preview-zone.hidden {
+        display: none !important;
+        height: 0 !important;
+      }
+      #stamp-preview-zone:not(.hidden) {
+        display: block !important;
+        height: 190px !important;
+        min-height: 190px !important;
+        max-height: 190px !important;
+        background: transparent !important;
+        border: none !important;
+        margin-bottom: 6px !important;
+      }
+      #stamp-visual {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- TOP HEADER -->
+  <header class="bg-light-primary text-light-on-primary border-b border-light-primary-container shadow-sm">
+    <div class="max-w-[1440px] mx-auto px-gutter-md lg:px-gutter-lg py-gutter-md flex flex-col lg:flex-row lg:items-center lg:justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-12 h-12 rounded-md bg-light-primary-container border border-light-secondary-container/40 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[26px] text-light-on-primary-container" aria-hidden="true">description</span>
+        </div>
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-primary text-balance">
+            तलाठी अहवाल व स्वयंघोषणापत्र
+          </h1>
+          <p data-design-text-token="body-sm" class="text-body-sm text-light-secondary-container">
+            स्मार्ट मराठी उत्पन्नाचा अहवाल, स्वयंघोषणापत्र व विनंती अर्ज जनरेटर • थेट प्रिंट, PDF आणि Word (.docx) सपोर्टसह
+          </p>
+        </div>
+      </div>
+
+      <!-- ACTION TOOLBAR -->
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="triggerPrint()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-secondary-container hover:text-light-on-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary transition-colors duration-state-change ease-state-change shadow-sm cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">print</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">प्रिंट करा</span>
+        </button>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="triggerPDFDownload()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-secondary-container hover:text-light-on-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary transition-colors duration-state-change ease-state-change shadow-sm cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">picture_as_pdf</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">PDF डाउनलोड</span>
+        </button>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="exportToWord()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-secondary-container hover:text-light-on-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary transition-colors duration-state-change ease-state-change shadow-sm cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">article</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Word डाउनलोड</span>
+        </button>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="saveFormData()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-secondary-container hover:text-light-on-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary transition-colors duration-state-change ease-state-change shadow-sm cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">सेव्ह करा</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto p-gutter-md lg:p-gutter-lg pb-24">
+    <div id="workspace-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- LEFT COLUMN: CONTROLS & MARATHI FORM -->
+      <section id="form-panel" class="lg:col-span-5 flex flex-col gap-gutter-md">
+
+        <!-- STAMP & TOP MARGIN CARD -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">verified</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">स्टॅम्प पेपर प्रिव्ह्यू निवडा</h2>
+            </div>
+            <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">प्रिंटमध्ये मोकळी जागा राहील</span>
+          </header>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+            <button type="button" onclick="changeStamp(&#39;10&#39;, this)" class="stamp-btn py-gutter-sm px-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-sm transition-colors duration-state-change ease-state-change cursor-pointer text-center">
+              ₹१० स्टॅम्प
+            </button>
+            <button type="button" onclick="changeStamp(&#39;20&#39;, this)" class="stamp-btn py-gutter-sm px-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-sm transition-colors duration-state-change ease-state-change cursor-pointer text-center">
+              ₹२० स्टॅम्प
+            </button>
+            <button type="button" onclick="changeStamp(&#39;50&#39;, this)" class="stamp-btn py-gutter-sm px-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-sm transition-colors duration-state-change ease-state-change cursor-pointer text-center">
+              ₹५० स्टॅम्प
+            </button>
+            <button type="button" onclick="changeStamp(&#39;100&#39;, this)" class="stamp-btn py-gutter-sm px-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-sm transition-colors duration-state-change ease-state-change cursor-pointer text-center">
+              ₹१०० स्टॅम्प
+            </button>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+            <button type="button" onclick="changeStamp(&#39;none&#39;, null)" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-sm transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">layers_clear</span>
+              <span>कोरा कागद (स्टॅम्पशिवाय)</span>
+            </button>
+
+            <div class="flex items-center gap-gutter-sm flex-1 sm:max-w-[230px]">
+              <span class="material-symbols-outlined text-[18px] text-light-primary shrink-0" aria-hidden="true">vertical_align_top</span>
+              <label for="input-top-space" class="text-label-sm font-label text-light-on-surface-variant shrink-0">वरील जागा:</label>
+              <input type="range" id="input-top-space" min="0" max="240" value="0" class="w-full accent-light-primary cursor-pointer">
+              <span id="space-val" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums shrink-0">0 px</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- NEW FORM CARD FOR TALATHI AHAVAL (2 PAGES) -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+            <div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">अहवाल व अर्जाची माहिती भरा</h2>
+              <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">इंग्रजीत टाईप करून Space दाबल्यास मराठीत रूपांतर होईल</p>
+            </div>
+            <label class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container cursor-pointer shrink-0">
+              <input type="checkbox" id="toggle-phonetic" checked class="rounded text-light-primary focus:ring-light-primary">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">translate</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">मराठी टायपिंग</span>
+            </label>
+          </header>
+
+          <!-- SECTION 1: APPLICANT & OFFICE DETAILS -->
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 class="font-label text-label-sm text-light-primary border-b border-light-outline-variant pb-1">१. अर्जदार व कार्यालयीन तपशील (पेज १ व २)</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-sm">
+              <label class="sm:col-span-8 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">अर्जदाराचे नाव (श्री. / श्रीमती)</span>
+                <input type="text" id="input-applicant-name" placeholder="उदा. योगेश शंकर पिंपळे" class="marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+              </label>
+              <label class="sm:col-span-4 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">वय (वर्षे)</span>
+                <input type="text" id="input-age" placeholder="उदा. ३२" class="marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">राहणार (रा.)</span>
+                <input type="text" id="input-residence" placeholder="गाव / शहर" class="marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">तालुका (ता.)</span>
+                <input type="text" id="input-taluka" placeholder="पाचोरा" class="marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">जिल्हा (जि.)</span>
+                <input type="text" id="input-dist" placeholder="जळगांव" class="marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">तलाठी (सजा / गाव)</span>
+                <input type="text" id="input-talathi" placeholder="तलाठी सजा नाव" class="marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">मा. तहसीलदार सो</span>
+                <input type="text" id="input-tehsildar" placeholder="तहसील कार्यालय" class="marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">ठिकाण</span>
+                <input type="text" id="input-place" placeholder="उदा. पाचोरा" class="marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">दिनांक</span>
+                <input type="text" id="input-date" placeholder="०१/०७/२०२६" class="marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">जा.क्र. कावि</span>
+                <input type="text" id="input-javak" placeholder="क्र. / वर्ष" class="marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+              </label>
+            </div>
+          </div>
+
+          <!-- SECTION 2: PAGE 1 INCOME TABLE (3 ROWS) -->
+          <div class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant">
+            <h3 class="font-label text-label-sm text-light-primary">२. स्वयंघोषणापत्र व अहवाल उत्पन्न तक्ता (३ वर्षे)</h3>
+            <div class="space-y-2">
+              <div class="grid grid-cols-12 gap-1 text-label-sm font-label text-light-on-surface-variant">
+                <span class="col-span-3">वर्ष</span>
+                <span class="col-span-4">वार्षिक उत्पन्न</span>
+                <span class="col-span-5">अक्षरी उत्पन्न</span>
+              </div>
+              <div class="grid grid-cols-12 gap-1">
+                <input type="text" id="p1-yr-1" placeholder="२०२३-२४" class="marathi-digits col-span-3 rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1 text-body-sm">
+                <input type="text" id="p1-amt-1" placeholder="८०,०००/-" class="marathi-digits col-span-4 rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1 text-body-sm">
+                <input type="text" id="p1-wrd-1" placeholder="ऐंशी हजार रुपये" class="marathi-input col-span-5 rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1 text-body-sm">
+              </div>
+              <div class="grid grid-cols-12 gap-1">
+                <input type="text" id="p1-yr-2" placeholder="२०२४-२५" class="marathi-digits col-span-3 rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1 text-body-sm">
+                <input type="text" id="p1-amt-2" placeholder="८५,०००/-" class="marathi-digits col-span-4 rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1 text-body-sm">
+                <input type="text" id="p1-wrd-2" placeholder="पंच्याऐंशी हजार रुपये" class="marathi-input col-span-5 rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1 text-body-sm">
+              </div>
+              <div class="grid grid-cols-12 gap-1">
+                <input type="text" id="p1-yr-3" placeholder="२०२५-२६" class="marathi-digits col-span-3 rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1 text-body-sm">
+                <input type="text" id="p1-amt-3" placeholder="९०,०००/-" class="marathi-digits col-span-4 rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1 text-body-sm">
+                <input type="text" id="p1-wrd-3" placeholder="नव्वद हजार रुपये" class="marathi-input col-span-5 rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1 text-body-sm">
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 3: PAGE 2 FAMILY MEMBERS (5 ROWS) -->
+          <details class="pt-gutter-xs border-t border-light-outline-variant">
+            <summary class="font-label text-label-sm text-light-primary cursor-pointer select-none py-1">३. कुटुंबातील सज्ञान व्यक्तींची माहिती (पेज २)</summary>
+            <div class="mt-2 space-y-1.5">
+              <div class="grid grid-cols-12 gap-1 text-label-sm text-light-on-surface-variant">
+                <span class="col-span-5">नाव</span>
+                <span class="col-span-2">वय</span>
+                <span class="col-span-2">नाते</span>
+                <span class="col-span-3">व्यवसाय</span>
+              </div>
+              <div class="grid grid-cols-12 gap-1">
+                <input type="text" id="fam-name-1" placeholder="१." class="marathi-input col-span-5 rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1 text-body-sm">
+                <input type="text" id="fam-age-1" placeholder="वय" class="marathi-digits col-span-2 rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1 text-body-sm">
+                <input type="text" id="fam-rel-1" placeholder="नाते" class="marathi-input col-span-2 rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1 text-body-sm">
+                <input type="text" id="fam-occ-1" placeholder="व्यवसाय" class="marathi-input col-span-3 rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1 text-body-sm">
+              </div>
+              <div class="grid grid-cols-12 gap-1">
+                <input type="text" id="fam-name-2" placeholder="२." class="marathi-input col-span-5 rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1 text-body-sm">
+                <input type="text" id="fam-age-2" placeholder="वय" class="marathi-digits col-span-2 rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1 text-body-sm">
+                <input type="text" id="fam-rel-2" placeholder="नाते" class="marathi-input col-span-2 rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1 text-body-sm">
+                <input type="text" id="fam-occ-2" placeholder="व्यवसाय" class="marathi-input col-span-3 rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1 text-body-sm">
+              </div>
+              <div class="grid grid-cols-12 gap-1">
+                <input type="text" id="fam-name-3" placeholder="३." class="marathi-input col-span-5 rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1 text-body-sm">
+                <input type="text" id="fam-age-3" placeholder="वय" class="marathi-digits col-span-2 rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1 text-body-sm">
+                <input type="text" id="fam-rel-3" placeholder="नाते" class="marathi-input col-span-2 rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1 text-body-sm">
+                <input type="text" id="fam-occ-3" placeholder="व्यवसाय" class="marathi-input col-span-3 rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1 text-body-sm">
+              </div>
+              <div class="grid grid-cols-12 gap-1">
+                <input type="text" id="fam-name-4" placeholder="४." class="marathi-input col-span-5 rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1 text-body-sm">
+                <input type="text" id="fam-age-4" placeholder="वय" class="marathi-digits col-span-2 rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1 text-body-sm">
+                <input type="text" id="fam-rel-4" placeholder="नाते" class="marathi-input col-span-2 rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1 text-body-sm">
+                <input type="text" id="fam-occ-4" placeholder="व्यवसाय" class="marathi-input col-span-3 rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1 text-body-sm">
+              </div>
+              <div class="grid grid-cols-12 gap-1">
+                <input type="text" id="fam-name-5" placeholder="५." class="marathi-input col-span-5 rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1 text-body-sm">
+                <input type="text" id="fam-age-5" placeholder="वय" class="marathi-digits col-span-2 rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1 text-body-sm">
+                <input type="text" id="fam-rel-5" placeholder="नाते" class="marathi-input col-span-2 rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1 text-body-sm">
+                <input type="text" id="fam-occ-5" placeholder="व्यवसाय" class="marathi-input col-span-3 rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1 text-body-sm">
+              </div>
+            </div>
+          </details>
+
+          <!-- SECTION 4: PAGE 2 AGRICULTURE LAND -->
+          <details class="pt-gutter-xs border-t border-light-outline-variant">
+            <summary class="font-label text-label-sm text-light-primary cursor-pointer select-none py-1">४. शेतीच्या मिळकतीचा तपशील (पेज २ - अ)</summary>
+            <div class="mt-2 grid grid-cols-2 gap-2">
+              <input type="text" id="agri-village" placeholder="गावाचे नांव" class="marathi-input rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1.5 text-body-sm">
+              <input type="text" id="agri-holder" placeholder="खातेदाराचे नांव" class="marathi-input rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1.5 text-body-sm">
+              <input type="text" id="agri-area" placeholder="शेती शेत्र (हे.आर.)" class="marathi-digits rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1.5 text-body-sm">
+              <input type="text" id="agri-crops" placeholder="जिरायत / बागायत पिके माहिती" class="marathi-input rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1.5 text-body-sm">
+            </div>
+          </details>
+
+          <!-- SECTION 5: PAGE 2 YEAR-WISE INCOME -->
+          <details class="pt-gutter-xs border-t border-light-outline-variant">
+            <summary class="font-label text-label-sm text-light-primary cursor-pointer select-none py-1">५. कुटुंबाचे वर्षनिहाय उत्पन्न (पेज २ - ब)</summary>
+            <div class="mt-2 space-y-2">
+              <div class="grid grid-cols-3 gap-1.5">
+                <div class="flex flex-col gap-1">
+                  <span class="text-[11px] font-label text-light-on-surface-variant">वर्ष १ (०१/०४/२०__ ते ३१/०३/२०__)</span>
+                  <div class="grid grid-cols-2 gap-1">
+                    <input type="text" id="yhdr-1-from" placeholder="२३" class="marathi-digits rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1 text-body-sm text-center">
+                    <input type="text" id="yhdr-1-to" placeholder="२४" class="marathi-digits rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1 text-body-sm text-center">
+                  </div>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <span class="text-[11px] font-label text-light-on-surface-variant">वर्ष २ (०१/०४/२०__ ते ३१/०३/२०__)</span>
+                  <div class="grid grid-cols-2 gap-1">
+                    <input type="text" id="yhdr-2-from" placeholder="२४" class="marathi-digits rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1 text-body-sm text-center">
+                    <input type="text" id="yhdr-2-to" placeholder="२५" class="marathi-digits rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1 text-body-sm text-center">
+                  </div>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <span class="text-[11px] font-label text-light-on-surface-variant">वर्ष ३ (०४/०४/२०__ ते ३१/०३/२०__)</span>
+                  <div class="grid grid-cols-2 gap-1">
+                    <input type="text" id="yhdr-3-from" placeholder="२५" class="marathi-digits rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1 text-body-sm text-center">
+                    <input type="text" id="yhdr-3-to" placeholder="२६" class="marathi-digits rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1 text-body-sm text-center">
+                  </div>
+                </div>
+              </div>
+              <div id="income-sources-inputs" class="space-y-1 text-body-sm"></div>
+              <div class="grid grid-cols-3 gap-1 pt-1 border-t border-light-outline-variant">
+                <input type="text" id="inc-tot-1" placeholder="एकुण वर्ष १" class="marathi-digits rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1 text-body-sm">
+                <input type="text" id="inc-tot-2" placeholder="एकुण वर्ष २" class="marathi-digits rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1 text-body-sm">
+                <input type="text" id="inc-tot-3" placeholder="एकुण वर्ष ३" class="marathi-digits rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1 text-body-sm">
+              </div>
+              <input type="text" id="inc-words" placeholder="अक्षरी एकुण उत्पन्न" class="marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-2 py-1.5 text-body-sm">
+            </div>
+          </details>
+
+          <footer class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="saveFormData()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change shadow-sm cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">माहिती सेव्ह करा</span>
+            </button>
+
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="resetFormFields()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">restart_alt</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">रीसेट करा</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- RIGHT COLUMN: LIVE 2-PAGE A4 PREVIEW -->
+      <section id="preview-panel" class="lg:col-span-7 bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+        <div id="preview-toolbar" class="flex items-center justify-between gap-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded px-gutter-md py-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">preview</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">थेट A4 प्रिव्ह्यू (२ पाने)</h2>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs">
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="zoomOut()" aria-label="झूम कमी करा" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-secondary-container hover:text-light-on-secondary-container transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+            </button>
+            <span id="zoom-text" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums px-gutter-sm">100%</span>
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="zoomIn()" aria-label="झूम वाढवा" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-secondary-container hover:text-light-on-secondary-container transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- PAPER STAGE -->
+        <div id="preview-scroll-stage" class="bg-light-surface-container-high rounded p-gutter-md overflow-auto flex justify-center items-start min-h-[780px] border border-light-outline-variant">
+          <div id="print-area" class="flex flex-col gap-6 items-center shrink-0">
+
+            <!-- ==================== PAGE 1 ==================== -->
+            <div id="page-1" class="a4-page shadow-lg text-[11.5px] leading-[1.45] flex flex-col justify-between">
+              <div>
+                <!-- INLINE SVG INDIAN E-STAMP PAPER PREVIEW (HIDDEN ON PRINT/EXPORT) -->
+                <div id="stamp-preview-zone" class="mb-3 hidden rounded border border-dashed border-slate-400 bg-slate-50 h-[190px] overflow-hidden">
+                  <div id="stamp-visual" class="w-full h-full flex flex-col justify-between p-4 bg-gradient-to-br from-emerald-50 via-white to-amber-50 text-slate-800">
+                    <div class="flex items-center justify-between border-b border-slate-300 pb-2">
+                      <div class="flex items-center gap-2">
+                        <div class="w-9 h-9 rounded-full border-2 border-emerald-700 flex items-center justify-center font-bold text-emerald-800 text-xs">
+                          सत्यमेव
+                        </div>
+                        <div>
+                          <p class="text-[11px] font-bold tracking-wide text-emerald-900">महाराष्ट्र शासन • भारतीय मुद्रांक शुल्क</p>
+                          <p class="text-[10px] text-slate-600">INDIA NON JUDICIAL • GOVERNMENT OF MAHARASHTRA</p>
+                        </div>
+                      </div>
+                      <div class="px-3 py-1 rounded bg-emerald-700 text-white font-bold text-sm" id="stamp-amount-badge">
+                        ₹१०
+                      </div>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] text-slate-600 py-2">
+                      <span>ई-स्टॅम्प नमुना प्रिव्ह्यू (फक्त स्क्रीनवर दिसण्यासाठी)</span>
+                      <span class="font-semibold text-emerald-800">गैर-न्यायिक मुद्रांक</span>
+                    </div>
+                    <div class="border-t border-slate-300 pt-2 text-center text-[10px] text-slate-500">
+                      प्रिंट किंवा PDF काढताना ही जागा कोरी राहील जेणेकरून मूळ स्टॅम्प पेपरवर थेट प्रिंट करता येईल.
+                    </div>
+                  </div>
+                </div>
+
+                <div id="dynamic-space-holder" style="height: 0px;"></div>
+
+                <!-- TOP TITLE -->
+                <div class="text-center mb-4">
+                  <p class="text-[12px]">अर्जदार यांचेकडून घ्यावयाचे</p>
+                  <p class="text-[15px] font-bold">स्वयंघोषणापत्र</p>
+                </div>
+
+                <!-- DECLARATION PARAGRAPH 1 -->
+                <p class="mb-2 leading-[1.7]">
+                  मी श्री. / श्रीमती <span id="v-p1-name" class="blank-line min-w-[185px]"></span> वय <span id="v-p1-age" class="blank-line min-w-[55px]"></span> वर्षे, रा. <span id="v-p1-res" class="blank-line min-w-[65px]"></span> ता. <span id="v-p1-tal" class="blank-line min-w-[60px]"></span><br>
+                  जि. <span id="v-p1-dist" class="blank-line min-w-[60px]"></span> याद्वारे घोषित करतो की, अर्जातील नमूद केलेली माहिती सत्य असुन सर्व मार्गाने मिळणारे एकुण उत्पन्न पुढीलप्रमाणे
+                </p>
+
+                <!-- TABLE 1: SELF DECLARATION INCOME -->
+                <table class="doc-table mb-2.5">
+                  <thead>
+                    <tr>
+                      <th class="w-[22%]">वर्ष</th>
+                      <th class="w-[28%]">वार्षिक उत्पन्न</th>
+                      <th class="w-[50%]">अक्षरी उत्पन्न</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="h-[22px]"><td id="v-t1-yr-1" class="text-center"></td><td id="v-t1-amt-1" class="text-center"></td><td id="v-t1-wrd-1"></td></tr>
+                    <tr class="h-[22px]"><td id="v-t1-yr-2" class="text-center"></td><td id="v-t1-amt-2" class="text-center"></td><td id="v-t1-wrd-2"></td></tr>
+                    <tr class="h-[22px]"><td id="v-t1-yr-3" class="text-center"></td><td id="v-t1-amt-3" class="text-center"></td><td id="v-t1-wrd-3"></td></tr>
+                  </tbody>
+                </table>
+
+                <!-- DECLARATION PARAGRAPH 2 -->
+                <p class="leading-[1.6] mb-3">
+                  <span class="inline-block w-8"></span>वरीलप्रमाणे माझे उत्पन्न असुन सदरील अर्जातील माहिती खोटी निघाल्यास भारतीय दंडसंहितेच्या कलम १९९ व कलम<br>
+                  २०० नुसार होणाऱ्या शिक्षेस मी पात्र राहील,<br>
+                  <span class="inline-block w-8"></span>हे स्वयंघोषणापत्र मी तलाठी <span id="v-p1-talathi1" class="blank-line min-w-[205px]"></span> यांचेकडून उत्पन्नाचा अहवाल व<br>
+                  मा. तहसिलदार यांचेकडून उत्पन्नाचा दाखला मिळणे करीता लिहून दिले असे.
+                </p>
+
+                <!-- DATE / PLACE / SIGNATURE -->
+                <div class="mb-2 text-[11.5px]">
+                  <p>दि. <span id="v-p1-date1" class="inline-block min-w-[80px]"></span></p>
+                  <div class="flex justify-between items-baseline">
+                    <p>ठिकाण : <span id="v-p1-place" class="inline-block min-w-[100px]"></span></p>
+                    <p>स्वयंघोषणापत्र करणार यांची सही</p>
+                  </div>
+                </div>
+
+                <!-- REFERENCES -->
+                <div class="border-t border-b border-black py-1.5 my-2 text-[10.5px] leading-[1.5]">
+                  <div class="flex">
+                    <span class="w-[46px] shrink-0">संदर्भ :</span>
+                    <div>
+                      <p>१) शासन निर्णय क्र. संकीर्ण -०१/२०१२ / प्र.क्र.१८ / ई-१ दि. ३१/०३/२०१२</p>
+                      <p>२) शासन परिपत्रक क्र. संकीर्ण – २०१७ / प्र.क्र.७४ / ई-१ अ दि. १८ ऑक्टोबर २०१७</p>
+                      <p>३) शासन शुद्धीपत्रक क्र. संकीर्ण – २०१७ / प्र. क्र. / ७४/ ई – १ अ दि. ०३ नोव्हेंबर २०१७</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- PARISHISHTA B / FORM KH -->
+                <div class="text-center font-bold text-[12.5px] mt-2 mb-1">
+                  <p>परिशिष्ट ‘ब’</p>
+                  <p>Form ख</p>
+                </div>
+
+                <!-- JAVAK / DATE -->
+                <div class="flex justify-end text-[11px] mb-2">
+                  <div class="w-[140px]">
+                    <p>जा.क्र. कावि / <span id="v-p1-javak" class="inline-block min-w-[42px] text-center"></span> /२०</p>
+                    <p>दिनांक : <span id="v-p1-date2" class="inline-block min-w-[70px]"></span></p>
+                  </div>
+                </div>
+
+                <!-- UTPANNACHA AHAVAL HEADING -->
+                <div class="text-center font-bold text-[14px] mb-2">
+                  <p>उत्पन्नाचा अहवाल</p>
+                </div>
+
+                <!-- AHAVAL TEXT -->
+                <p class="leading-[1.65] mb-2">
+                  मा. तहसीलदार सो <span id="v-p1-tehsildar" class="blank-line min-w-[125px]"></span> यांना सादर करावयाचा तलाठी <span id="v-p1-talathi2" class="blank-line min-w-[60px]"></span> जि. <span id="v-p1-dist2" class="blank-line min-w-[55px]"></span> यांचा अहवाल<br>
+                  <span class="inline-block w-8"></span>तलाठी <span id="v-p1-talathi3" class="blank-line min-w-[125px]"></span> यांचेकडून अहवाल देण्यात येतो की,<br>
+                  श्री./ श्रीमती <span id="v-p1-name2" class="blank-line min-w-[175px]"></span> यांचे वरील अर्ज व स्वयं घोषणाप्रमाणे नमूद केलेल्या उत्पन्नाच्या<br>
+                  साधनापासून वार्षिक / त्रयवार्षिक उत्पन्न पुढील प्रमाणे आहे.
+                </p>
+
+                <!-- TABLE 2: TALATHI AHAVAL INCOME -->
+                <table class="doc-table mb-1.5">
+                  <thead>
+                    <tr>
+                      <th class="w-[22%]">वर्ष</th>
+                      <th class="w-[28%]">वार्षिक उत्पन्न</th>
+                      <th class="w-[50%]">अक्षरी उत्पन्न</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="h-[22px]"><td id="v-t2-yr-1" class="text-center"></td><td id="v-t2-amt-1" class="text-center"></td><td id="v-t2-wrd-1"></td></tr>
+                    <tr class="h-[22px]"><td id="v-t2-yr-2" class="text-center"></td><td id="v-t2-amt-2" class="text-center"></td><td id="v-t2-wrd-2"></td></tr>
+                    <tr class="h-[22px]"><td id="v-t2-yr-3" class="text-center"></td><td id="v-t2-amt-3" class="text-center"></td><td id="v-t2-wrd-3"></td></tr>
+                  </tbody>
+                </table>
+
+                <p class="mb-3">वरील प्रमाणे मा. तहसीलदार सो. यांना अहवाल सादर केला असे</p>
+              </div>
+
+              <!-- PAGE 1 FOOTER -->
+              <div class="flex justify-between items-start text-[11.5px] pt-2">
+                <p>दि. <span id="v-p1-date3" class="inline-block min-w-[75px] text-center">    /    /20</span></p>
+                <div class="w-[180px]">
+                  <p>तलाठी <span id="v-p1-talathi4" class="blank-line min-w-[105px]"></span></p>
+                  <p>ता. <span id="v-p1-tal2" class="blank-line min-w-[85px]"></span> जि. <span id="v-p1-dist3" class="inline-block min-w-[30px]"></span></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- ==================== PAGE 2 ==================== -->
+            <div id="page-2" class="a4-page shadow-lg text-[11px] leading-[1.4] flex flex-col justify-between">
+              <div>
+                <!-- TOP CENTERED HEADING -->
+                <div class="text-center font-bold text-[12.5px] mb-2">
+                  <p>परिशिष्ट ‘ब’</p>
+                  <p>Form ख</p>
+                  <p class="text-[13.5px]">विनंती अर्ज</p>
+                </div>
+
+                <!-- TO / ADDRESS -->
+                <div class="leading-[1.6] mb-2">
+                  <p class="font-bold">प्रति,</p>
+                  <p class="font-bold">तलाठी</p>
+                  <p>रा. <span id="v-p2-res" class="blank-line min-w-[110px]"></span> ता. <span id="v-p2-tal" class="blank-line min-w-[110px]"></span> जि. <span id="v-p2-dist" class="blank-line min-w-[110px]"></span></p>
+                  <p>अर्जदार: श्री/श्रीमती <span id="v-p2-name" class="blank-line min-w-[205px]"></span> वय <span id="v-p2-age" class="blank-line min-w-[55px]"></span> वर्ष <span class="blank-line min-w-[95px]"></span></p>
+                  <p>विषय: उत्पन्नाचा अहवाल मिळणेबाबत.</p>
+                </div>
+
+                <!-- BODY -->
+                <div class="mb-1.5 leading-[1.55]">
+                  <p>महोदय,</p>
+                  <p>
+                    <span class="inline-block w-8"></span>वरील विषयी अनुसरून विनंती करण्यात येते की, मला माझे स्वत: / मुलगा / मुलगी / पत्नी साठी उत्पन्नाच्या अहवालाची<br>
+                    आवश्यकता आहे. माझ्या कुटुंबातील सज्ञान व्याक्यीची माहिती पुढीलप्रमाणे आहे.
+                  </p>
+                </div>
+
+                <!-- TABLE 3: FAMILY MEMBERS -->
+                <table class="doc-table mb-1.5">
+                  <thead>
+                    <tr>
+                      <th class="w-[9%]">अ.क्र.</th>
+                      <th class="w-[45%]">कुटुंबातील व्यक्तींची नावे</th>
+                      <th class="w-[10%]">वय</th>
+                      <th class="w-[12%]">नाते</th>
+                      <th class="w-[24%]">व्यवसाय / नोकरी</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="h-[18px]"><td class="text-center">१.</td><td id="v-fam-name-1"></td><td id="v-fam-age-1" class="text-center"></td><td id="v-fam-rel-1" class="text-center"></td><td id="v-fam-occ-1"></td></tr>
+                    <tr class="h-[18px]"><td class="text-center">२.</td><td id="v-fam-name-2"></td><td id="v-fam-age-2" class="text-center"></td><td id="v-fam-rel-2" class="text-center"></td><td id="v-fam-occ-2"></td></tr>
+                    <tr class="h-[18px]"><td class="text-center">३.</td><td id="v-fam-name-3"></td><td id="v-fam-age-3" class="text-center"></td><td id="v-fam-rel-3" class="text-center"></td><td id="v-fam-occ-3"></td></tr>
+                    <tr class="h-[18px]"><td class="text-center">४.</td><td id="v-fam-name-4"></td><td id="v-fam-age-4" class="text-center"></td><td id="v-fam-rel-4" class="text-center"></td><td id="v-fam-occ-4"></td></tr>
+                    <tr class="h-[18px]"><td class="text-center">५.</td><td id="v-fam-name-5"></td><td id="v-fam-age-5" class="text-center"></td><td id="v-fam-rel-5" class="text-center"></td><td id="v-fam-occ-5"></td></tr>
+                  </tbody>
+                </table>
+
+                <!-- SUB-HEADING A -->
+                <p class="font-bold mb-1">अ) माझ्या कुटुंबाच्या शेतीच्या मिळकतीच्या तपशिल खालीलप्रमाणे आहे.</p>
+
+                <!-- TABLE 4: AGRI LAND -->
+                <table class="doc-table mb-1.5">
+                  <thead>
+                    <tr>
+                      <th class="w-[22%]">गावाचे नांव</th>
+                      <th class="w-[26%]">खातेदाराचे नांव</th>
+                      <th class="w-[20%]">शेती शेत्र (हे.आर.)</th>
+                      <th class="w-[32%]">जिरायत / बागायत पिके माहिती</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="h-[20px]">
+                      <td id="v-agri-village"></td>
+                      <td id="v-agri-holder"></td>
+                      <td id="v-agri-area" class="text-center"></td>
+                      <td id="v-agri-crops"></td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <!-- SUB-HEADING B -->
+                <p class="font-bold mb-1">ब) माझ्या कुटुंबांचे वर्षनिहाय उत्पन्न खालीलप्रमाणे आहे.</p>
+
+                <!-- TABLE 5: YEAR-WISE INCOME -->
+                <table class="doc-table mb-2">
+                  <thead>
+                    <tr>
+                      <th class="w-[8%] align-top">अ.क्र.</th>
+                      <th class="w-[44%] align-top">उत्पन्नाचे साधन</th>
+                      <th class="w-[16%] text-left align-top font-normal">०१/०४/२०<span id="v-yhdr-1-from"></span><br>ते ३१/०३/२०<span id="v-yhdr-1-to"></span><br>चे वार्षिक उत्पन्न</th>
+                      <th class="w-[16%] text-left align-top font-normal">०१/०४/२०<span id="v-yhdr-2-from"></span><br>ते ३१/०३/२०<span id="v-yhdr-2-to"></span><br>चे वार्षिक<br>उत्पन्न</th>
+                      <th class="w-[16%] text-left align-top font-normal">०४/०४/२०<span id="v-yhdr-3-from"></span><br>ते ३१/०३/२०<span id="v-yhdr-3-to"></span><br>चे वार्षिक उत्पन्न</th>
+                    </tr>
+                  </thead>
+                  <tbody id="v-income-tbody">
+                    <tr class="h-[18px]"><td class="text-center">१.</td><td>शेती</td><td id="v-inc-1-1" class="text-right"></td><td id="v-inc-1-2" class="text-right"></td><td id="v-inc-1-3" class="text-right"></td></tr>
+                    <tr class="h-[18px]"><td class="text-center">२.</td><td>शेती पूरक व्यवसाय</td><td id="v-inc-2-1" class="text-right"></td><td id="v-inc-2-2" class="text-right"></td><td id="v-inc-2-3" class="text-right"></td></tr>
+                    <tr class="h-[18px]"><td class="text-center">३.</td><td>दुग्ध व्यवसाय</td><td id="v-inc-3-1" class="text-right"></td><td id="v-inc-3-2" class="text-right"></td><td id="v-inc-3-3" class="text-right"></td></tr>
+                    <tr class="h-[18px]"><td class="text-center">४.</td><td>शेती मजुरी</td><td id="v-inc-4-1" class="text-right"></td><td id="v-inc-4-2" class="text-right"></td><td id="v-inc-4-3" class="text-right"></td></tr>
+                    <tr class="h-[18px]"><td class="text-center">५.</td><td>इतर मजुरी</td><td id="v-inc-5-1" class="text-right"></td><td id="v-inc-5-2" class="text-right"></td><td id="v-inc-5-3" class="text-right"></td></tr>
+                    <tr class="h-[18px]"><td class="text-center">६.</td><td>इतर व्यवसाय / उद्योग / धंदा</td><td id="v-inc-6-1" class="text-right"></td><td id="v-inc-6-2" class="text-right"></td><td id="v-inc-6-3" class="text-right"></td></tr>
+                    <tr class="h-[18px]"><td class="text-center">७.</td><td>शेती व्यतिरिक्त इतर मिळकती पासून उत्पन्न</td><td id="v-inc-7-1" class="text-right"></td><td id="v-inc-7-2" class="text-right"></td><td id="v-inc-7-3" class="text-right"></td></tr>
+                    <tr class="h-[18px]"><td class="text-center">८.</td><td>नोकरी, वेतन / पेन्शन / अनुदान / मानधन</td><td id="v-inc-8-1" class="text-right"></td><td id="v-inc-8-2" class="text-right"></td><td id="v-inc-8-3" class="text-right"></td></tr>
+                    <tr class="h-[18px]"><td class="text-center">९.</td><td>गुंतवणूक लाभ / व्याज इ.</td><td id="v-inc-9-1" class="text-right"></td><td id="v-inc-9-2" class="text-right"></td><td id="v-inc-9-3" class="text-right"></td></tr>
+                    <tr class="h-[18px]"><td class="text-center">१०.</td><td>वर नमूद साधना व्यतिरिक्त इतर उत्पन्न</td><td id="v-inc-10-1" class="text-right"></td><td id="v-inc-10-2" class="text-right"></td><td id="v-inc-10-3" class="text-right"></td></tr>
+                    <tr class="h-[18px]"><td></td><td class="font-bold">एकुण :</td><td id="v-inc-tot-1" class="text-right font-bold"></td><td id="v-inc-tot-2" class="text-right font-bold"></td><td id="v-inc-tot-3" class="text-right font-bold"></td></tr>
+                    <tr class="h-[18px]"><td></td><td class="font-bold">अक्षरी :</td><td id="v-inc-words" colspan="3"></td></tr>
+                  </tbody>
+                </table>
+
+                <!-- CLOSING PARAGRAPH -->
+                <p class="leading-[1.55] mb-2">
+                  वरील प्रमाणे माझ्या कुटुंबाची स्तावर मिळकतीची आणि कुटुंबाच्या उत्पन्नाची माहिती असुन सदरची माहिती अचुक आणि बरोबर आहे. त्या अनुमानाने पुराव्याची कागदपत्र कागदपत्र सोबत जोडली आहेत. या आधारे मला वर नमूद वर्षाचा उत्पन्नाचा अहवाल मिळावा हि विनंती आहे.
+                </p>
+              </div>
+
+              <!-- PAGE 2 SIGNATURE -->
+              <div class="text-right text-[11.5px] pt-1">
+                <p class="pr-4 mb-4">आपला विश्वासू</p>
+                <p class="font-bold">अर्जदार यांची स्वाक्षरी</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-banner" role="status" aria-live="polite" class="hidden fixed bottom-6 right-6 z-50 bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm rounded-md shadow-lg border border-light-secondary-container/40 flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+    <span id="toast-message" data-design-text-token="label-lg" class="font-label text-label-lg"></span>
+  </div>
+
+  <script>
+    let currentZoom = 100;
+    const printAreaEl = document.getElementById('print-area');
+    const zoomTextEl = document.getElementById('zoom-text');
+
+    function zoomIn() { if (currentZoom < 150) { currentZoom += 10; applyZoom(); } }
+    function zoomOut() { if (currentZoom > 50) { currentZoom -= 10; applyZoom(); } }
+    function applyZoom() {
+      printAreaEl.style.transform = `scale(${currentZoom / 100})`;
+      zoomTextEl.textContent = currentZoom + '%';
+    }
+
+    const inputTopSpace = document.getElementById('input-top-space');
+    const spaceVal = document.getElementById('space-val');
+    const dynamicSpaceHolder = document.getElementById('dynamic-space-holder');
+    const stampPreviewZone = document.getElementById('stamp-preview-zone');
+    const stampAmountBadge = document.getElementById('stamp-amount-badge');
+
+    inputTopSpace.addEventListener('input', function() {
+      const val = this.value + 'px';
+      spaceVal.textContent = val;
+      dynamicSpaceHolder.style.height = val;
+    });
+
+    function toMarathiDigits(str) {
+      const map = { '0':'०','1':'१','2':'२','3':'३','4':'४','5':'५','6':'६','7':'७','8':'८','9':'९' };
+      return String(str).replace(/[0-9]/g, d => map[d]);
+    }
+
+    function changeStamp(stampType, clickedBtn) {
+      document.querySelectorAll('.stamp-btn').forEach(b => {
+        b.classList.remove('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+        b.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant');
+      });
+
+      if (stampType === 'none') {
+        stampPreviewZone.classList.add('hidden');
+        return;
+      }
+
+      stampPreviewZone.classList.remove('hidden');
+      stampAmountBadge.textContent = '₹' + toMarathiDigits(stampType);
+
+      if (clickedBtn) {
+        clickedBtn.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant');
+        clickedBtn.classList.add('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+      }
+    }
+
+    // Build 10 income source input rows dynamically
+    const incomeSourceNames = [
+      '१. शेती',
+      '२. शेती पूरक व्यवसाय',
+      '३. दुग्ध व्यवसाय',
+      '४. शेती मजुरी',
+      '५. इतर मजुरी',
+      '६. इतर व्यवसाय / उद्योग / धंदा',
+      '७. शेती व्यतिरिक्त इतर मिळकती पासून उत्पन्न',
+      '८. नोकरी, वेतन / पेन्शन / अनुदान / मानधन',
+      '९. गुंतवणूक लाभ / व्याज इ.',
+      '१०. वर नमूद साधना व्यतिरिक्त इतर उत्पन्न'
+    ];
+    const incInputsContainer = document.getElementById('income-sources-inputs');
+    incomeSourceNames.forEach((label, idx) => {
+      const rowNum = idx + 1;
+      const div = document.createElement('div');
+      div.className = 'grid grid-cols-12 gap-1 items-center';
+      div.innerHTML = `
+        <span class="col-span-6 text-[11px] truncate text-light-on-surface-variant" title="${label}">${label}</span>
+        <input type="text" id="inc-${rowNum}-1" placeholder="वर्षे १" class="marathi-digits col-span-2 rounded bg-light-surface-container-low border border-light-outline-variant px-1.5 py-1 text-[11px]">
+        <input type="text" id="inc-${rowNum}-2" placeholder="वर्षे २" class="marathi-digits col-span-2 rounded bg-light-surface-container-low border border-light-outline-variant px-1.5 py-1 text-[11px]">
+        <input type="text" id="inc-${rowNum}-3" placeholder="वर्षे ३" class="marathi-digits col-span-2 rounded bg-light-surface-container-low border border-light-outline-variant px-1.5 py-1 text-[11px]">
+      `;
+      incInputsContainer.appendChild(div);
+    });
+
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 2800);
+    }
+
+    function getVal(id) {
+      const el = document.getElementById(id);
+      return el ? el.value.trim() : '';
+    }
+    function setText(id, val) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    }
+
+    function updatePreview() {
+      const name = getVal('input-applicant-name');
+      const age = getVal('input-age');
+      const res = getVal('input-residence');
+      const tal = getVal('input-taluka');
+      const dist = getVal('input-dist');
+      const talathi = getVal('input-talathi');
+      const tehsildar = getVal('input-tehsildar');
+      const place = getVal('input-place');
+      const date = getVal('input-date');
+      const javak = getVal('input-javak');
+
+      // Page 1
+      setText('v-p1-name', name);
+      setText('v-p1-age', age);
+      setText('v-p1-res', res);
+      setText('v-p1-tal', tal);
+      setText('v-p1-dist', dist);
+      setText('v-p1-talathi1', talathi);
+      setText('v-p1-date1', date);
+      setText('v-p1-place', place);
+      setText('v-p1-javak', javak);
+      setText('v-p1-date2', date);
+      setText('v-p1-tehsildar', tehsildar);
+      setText('v-p1-talathi2', talathi);
+      setText('v-p1-dist2', dist);
+      setText('v-p1-talathi3', talathi);
+      setText('v-p1-name2', name);
+      setText('v-p1-date3', date || '\u00A0\u00A0\u00A0\u00A0/\u00A0\u00A0\u00A0\u00A0/20');
+      setText('v-p1-talathi4', talathi);
+      setText('v-p1-tal2', tal);
+      setText('v-p1-dist3', dist);
+
+      // Page 1 Tables 1 & 2
+      for (let i = 1; i <= 3; i++) {
+        const yr = getVal('p1-yr-' + i);
+        const amt = getVal('p1-amt-' + i);
+        const wrd = getVal('p1-wrd-' + i);
+        setText('v-t1-yr-' + i, yr);
+        setText('v-t1-amt-' + i, amt);
+        setText('v-t1-wrd-' + i, wrd);
+        setText('v-t2-yr-' + i, yr);
+        setText('v-t2-amt-' + i, amt);
+        setText('v-t2-wrd-' + i, wrd);
+      }
+
+      // Page 2 Header
+      setText('v-p2-res', res);
+      setText('v-p2-tal', tal);
+      setText('v-p2-dist', dist);
+      setText('v-p2-name', name);
+      setText('v-p2-age', age);
+
+      // Page 2 Family Table
+      for (let i = 1; i <= 5; i++) {
+        setText('v-fam-name-' + i, getVal('fam-name-' + i));
+        setText('v-fam-age-' + i, getVal('fam-age-' + i));
+        setText('v-fam-rel-' + i, getVal('fam-rel-' + i));
+        setText('v-fam-occ-' + i, getVal('fam-occ-' + i));
+      }
+
+      // Page 2 Agri Table
+      setText('v-agri-village', getVal('agri-village'));
+      setText('v-agri-holder', getVal('agri-holder'));
+      setText('v-agri-area', getVal('agri-area'));
+      setText('v-agri-crops', getVal('agri-crops'));
+
+      // Page 2 Income Table
+      for (let c = 1; c <= 3; c++) {
+        setText(`v-yhdr-${c}-from`, getVal(`yhdr-${c}-from`));
+        setText(`v-yhdr-${c}-to`, getVal(`yhdr-${c}-to`));
+        setText('v-inc-tot-' + c, getVal('inc-tot-' + c));
+      }
+      for (let r = 1; r <= 10; r++) {
+        for (let c = 1; c <= 3; c++) {
+          setText(`v-inc-${r}-${c}`, getVal(`inc-${r}-${c}`));
+        }
+      }
+      setText('v-inc-words', getVal('inc-words'));
+    }
+
+    /* सुधारित मराठी ध्वन्यात्मक (Phonetic) शब्द रूपांतरण */
+    const togglePhonetic = document.getElementById('toggle-phonetic');
+    const unicodeMap = {
+      'yogesh': 'योगेश', 'pachora': 'पाचोरा', 'shankar': 'शंकर', 'gopal': 'गोपाळ',
+      'tukaram': 'तुकाराम', 'wankhade': 'वानखडे', 'chandur': 'चांदूर', 'bazar': 'बाजार',
+      'jalgaon': 'जळगांव', 'shree': 'श्री.', 'mr': 'श्री.', 'kunbi': 'कुणबी',
+      'maratha': 'मराठा', 'mali': 'माळी', 'teli': 'तेली', 'dhangar': 'धनगर',
+      'maharashtra': 'महाराष्ट्र', 'pune': 'पुणे', 'mumbai': 'मुंबई', 'nashik': 'नाशिक',
+      'nagpur': 'नागपूर', 'solapur': 'सोलापूर', 'satara': 'सातारा', 'kolhapur': 'कोल्हापूर',
+      'sangli': 'सांगली', 'amravati': 'अमरावती', 'akola': 'अकोला', 'latur': 'लातूर',
+      'nanded': 'नांदेड', 'dhule': 'धुळे', 'nandurbar': 'नंदुरबार', 'buldhana': 'बुलढाणा',
+      'jalna': 'जालना', 'beed': 'बीड', 'parbhani': 'परभणी', 'thane': 'ठाणे',
+      'raigad': 'रायगड', 'ratnagiri': 'रत्नागिरी', 'sindhudurg': 'सिंधुदुर्ग',
+      'ram': 'राम', 'sham': 'शाम', 'ganesh': 'गणेश', 'suresh': 'सुरेश',
+      'ramesh': 'रमेश', 'mahesh': 'महेश', 'rajesh': 'राजेश', 'patil': 'पाटील',
+      'deshmukh': 'देशमुख', 'kulkarni': 'कुलकर्णी', 'joshi': 'जोशी', 'pawar': 'पवार',
+      'shinde': 'शिंदे', 'jadhav': 'जाधव', 'more': 'मोरे', 'kadam': 'कदम'
+    };
+
+    const consonants = [
+      ['ksh', 'क्ष'], ['dny', 'ज्ञ'], ['gny', 'ज्ञ'], ['chh', 'छ'],
+      ['kh', 'ख'], ['gh', 'घ'], ['ch', 'च'], ['jh', 'झ'], ['th', 'थ'],
+      ['dh', 'ध'], ['ph', 'फ'], ['bh', 'भ'], ['sh', 'श'], ['jn', 'ज्ञ'],
+      ['k', 'क'], ['g', 'ग'], ['j', 'ज'], ['t', 'त'], ['d', 'द'],
+      ['n', 'न'], ['p', 'प'], ['f', 'फ'], ['b', 'ब'], ['m', 'म'],
+      ['y', 'य'], ['r', 'र'], ['l', 'ल'], ['v', 'व'], ['w', 'व'],
+      ['s', 'स'], ['h', 'ह'], ['L', 'ळ'], ['c', 'क']
+    ];
+
+    const vowels = [
+      ['aa', 'अ', 'आ', 'ा'],
+      ['ee', 'इ', 'ई', 'ी'],
+      ['oo', 'उ', 'ऊ', 'ू'],
+      ['ai', 'ए', 'ऐ', 'ै'],
+      ['au', 'ओ', 'औ', 'ौ'],
+      ['ou', 'ओ', 'औ', 'ौ'],
+      ['a',  'अ', 'अ', ''],
+      ['i',  'इ', 'इ', 'ि'],
+      ['u',  'उ', 'उ', 'ु'],
+      ['e',  'ए', 'ए', 'े'],
+      ['o',  'ओ', 'ओ', 'ो']
+    ];
+
+    function convertPhonetic(word) {
+      if (!word || /[\u0900-\u097F]/.test(word)) return word;
+      const lower = word.toLowerCase().trim();
+      if (unicodeMap[lower]) return unicodeMap[lower];
+
+      let out = '';
+      let i = 0;
+      const len = lower.length;
+
+      while (i < len) {
+        const ch = lower[i];
+        if (/[0-9]/.test(ch)) {
+          out += toMarathiDigits(ch);
+          i++;
+          continue;
+        }
+        if (!/[a-z]/.test(ch)) {
+          out += word[i];
+          i++;
+          continue;
+        }
+
+        let matchedCons = null;
+        for (const [pat, dev] of consonants) {
+          if (lower.startsWith(pat, i)) {
+            matchedCons = [pat, dev];
+            break;
+          }
+        }
+
+        if (matchedCons) {
+          const [cPat, cDev] = matchedCons;
+          i += cPat.length;
+
+          let matchedVowel = null;
+          for (const [vPat, , , matra] of vowels) {
+            if (lower.startsWith(vPat, i)) {
+              matchedVowel = [vPat, matra];
+              break;
+            }
+          }
+
+          if (matchedVowel) {
+            out += cDev + matchedVowel[1];
+            i += matchedVowel[0].length;
+          } else if (i < len && /[a-z]/.test(lower[i])) {
+            out += cDev + '्';
+          } else {
+            out += cDev;
+          }
+          continue;
+        }
+
+        let matchedV = null;
+        for (const [vPat, , indep] of vowels) {
+          if (lower.startsWith(vPat, i)) {
+            matchedV = [vPat, indep];
+            break;
+          }
+        }
+        if (matchedV) {
+          out += matchedV[1];
+          i += matchedV[0].length;
+          continue;
+        }
+
+        out += ch;
+        i++;
+      }
+
+      return out;
+    }
+
+    document.querySelectorAll('.marathi-input').forEach(input => {
+      input.addEventListener('keydown', function(e) {
+        if (!togglePhonetic.checked) return;
+        if (e.key === ' ' || e.keyCode === 32) {
+          const words = this.value.split(' ');
+          const lastWord = words[words.length - 1];
+          if (lastWord && !/[\u0900-\u097F]/.test(lastWord)) {
+            words[words.length - 1] = convertPhonetic(lastWord);
+            this.value = words.join(' ');
+            updatePreview();
+          }
+        }
+      });
+      input.addEventListener('input', updatePreview);
+      input.addEventListener('blur', function() {
+        if (togglePhonetic.checked) {
+          const words = this.value.split(' ');
+          let changed = false;
+          const mapped = words.map(w => {
+            if (w && /[a-zA-Z]/.test(w) && !/[\u0900-\u097F]/.test(w)) {
+              changed = true;
+              return convertPhonetic(w);
+            }
+            return w;
+          });
+          if (changed) {
+            this.value = mapped.join(' ');
+          }
+        }
+        updatePreview();
+      });
+    });
+
+    document.querySelectorAll('.marathi-digits').forEach(input => {
+      input.addEventListener('input', function() {
+        if (togglePhonetic.checked) {
+          this.value = toMarathiDigits(this.value);
+        }
+        updatePreview();
+      });
+    });
+
+    /* PDF डाउनलोड (२ पाने) */
+    async function triggerPDFDownload() {
+      const page1El = document.getElementById('page-1');
+      const page2El = document.getElementById('page-2');
+      if (!page1El || !page2El) return;
+
+      if (!window.html2pdf) {
+        triggerPrint();
+        return;
+      }
+
+      const applicant = (getVal('input-applicant-name') || 'तलाठी_अहवाल').replace(/[/\\?%*:|"<>]/g, '_');
+      const filename = 'तलाठी_अहवाल_' + applicant + '.pdf';
+
+      function makePageWrapper(sourceEl, isPage1) {
+        const clone = sourceEl.cloneNode(true);
+        clone.removeAttribute('id');
+        clone.style.width = '794px';
+        clone.style.height = '1122px';
+        clone.style.minHeight = '1122px';
+        clone.style.maxHeight = '1122px';
+        clone.style.boxSizing = 'border-box';
+        clone.style.boxShadow = 'none';
+        clone.style.margin = '0';
+        clone.style.padding = '34px 44px';
+        clone.style.fontSize = isPage1 ? '14px' : '13.5px';
+        clone.style.lineHeight = isPage1 ? '1.65' : '1.5';
+        clone.style.display = 'flex';
+        clone.style.flexDirection = 'column';
+        clone.style.justifyContent = 'space-between';
+        clone.style.background = '#ffffff';
+        clone.style.color = '#000000';
+
+        if (isPage1) {
+          const cloneStampZone = clone.querySelector('#stamp-preview-zone');
+          const cloneStampVisual = clone.querySelector('#stamp-visual');
+          const isStampActive = !stampPreviewZone.classList.contains('hidden');
+          if (cloneStampZone) {
+            if (isStampActive) {
+              cloneStampZone.classList.remove('hidden');
+              cloneStampZone.style.display = 'block';
+              cloneStampZone.style.height = '190px';
+              cloneStampZone.style.border = 'none';
+              cloneStampZone.style.background = 'transparent';
+              if (cloneStampVisual) cloneStampVisual.remove();
+            } else {
+              cloneStampZone.remove();
+            }
+          }
+        }
+
+        clone.querySelectorAll('.doc-table').forEach(t => {
+          t.style.fontSize = '13px';
+        });
+        clone.querySelectorAll('.doc-table th, .doc-table td').forEach(c => {
+          c.style.padding = '4px 6px';
+        });
+
+        const wrapper = document.createElement('div');
+        wrapper.style.position = 'fixed';
+        wrapper.style.left = '0';
+        wrapper.style.top = '0';
+        wrapper.style.width = '794px';
+        wrapper.style.height = '1122px';
+        wrapper.style.boxSizing = 'border-box';
+        wrapper.style.zIndex = '99999';
+        wrapper.style.background = '#ffffff';
+        wrapper.style.overflow = 'hidden';
+        wrapper.appendChild(clone);
+        return wrapper;
+      }
+
+      const opt = {
+        margin: [0, 0, 0, 0],
+        filename: filename,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: '#ffffff',
+          x: 0,
+          y: 0,
+          width: 794,
+          height: 1122,
+          windowWidth: 794,
+          windowHeight: 1122,
+          scrollX: 0,
+          scrollY: 0,
+          logging: false
+        },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+
+      const w1 = makePageWrapper(page1El, true);
+      const w2 = makePageWrapper(page2El, false);
+      document.body.appendChild(w1);
+
+      try {
+        const pdf = await window.html2pdf().set(opt).from(w1).toPdf().get('pdf');
+        w1.remove();
+        document.body.appendChild(w2);
+        const img2 = await window.html2pdf().set(opt).from(w2).toImg().get('img');
+        w2.remove();
+        pdf.addPage();
+        pdf.addImage(img2.src, 'JPEG', 0, 0, 210, 297);
+        pdf.save(filename);
+        showToast('PDF फाईल यशस्वीरित्या डाउनलोड झाली!');
+      } catch (err) {
+        w1.remove();
+        w2.remove();
+        triggerPrint();
+      }
+    }
+
+    /* Word (.docx) डाउनलोड */
+    function exportToWord() {
+      const applicant = (getVal('input-applicant-name') || 'तलाठी_अहवाल').replace(/[/\\?%*:|"<>]/g, '_');
+      const filename = 'तलाठी_अहवाल_' + applicant + '.docx';
+
+      if (window.JSZip) {
+        generateDocx(filename);
+        showToast('Word (.docx) फाईल तयार झाली!');
+      } else {
+        showToast('Word डाउनलोड लायब्ररी लोड होऊ शकली नाही.');
+      }
+    }
+
+    function generateDocx(filename) {
+      function escXml(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+      }
+      function p(text, opts = {}) {
+        const jc = opts.center ? '<w:jc w:val="center"/>' : opts.right ? '<w:jc w:val="right"/>' : '';
+        const sp = `<w:spacing w:before="${opts.before || 0}" w:after="${opts.after || 60}"/>`;
+        const b = opts.bold ? '<w:b/>' : '';
+        const sz = opts.sz || 20;
+        return `<w:p><w:pPr>${jc}${sp}</w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/>${b}<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr><w:t xml:space="preserve">${escXml(text)}</w:t></w:r></w:p>\n`;
+      }
+      function tbl(rows, widths) {
+        let xml = '<w:tbl><w:tblPr><w:tblW w:w="10000" w:type="dxa"/><w:tblBorders><w:top w:val="single" w:sz="4" w:color="000000"/><w:left w:val="single" w:sz="4" w:color="000000"/><w:bottom w:val="single" w:sz="4" w:color="000000"/><w:right w:val="single" w:sz="4" w:color="000000"/><w:insideH w:val="single" w:sz="4" w:color="000000"/><w:insideV w:val="single" w:sz="4" w:color="000000"/></w:tblBorders></w:tblPr>';
+        rows.forEach((r, rIdx) => {
+          xml += '<w:tr>';
+          r.forEach((cell, cIdx) => {
+            const w = widths[cIdx] || 2000;
+            const bold = rIdx === 0 ? '<w:b/>' : '';
+            xml += `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:spacing w:before="20" w:after="20"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/>${bold}<w:sz w:val="18"/><w:szCs w:val="18"/></w:rPr><w:t xml:space="preserve">${escXml(cell)}</w:t></w:r></w:p></w:tc>`;
+          });
+          xml += '</w:tr>';
+        });
+        return xml + '</w:tbl>\n';
+      }
+
+      const name = getVal('input-applicant-name') || '_________________________________';
+      const age = getVal('input-age') || '__________';
+      const res = getVal('input-residence') || '___________';
+      const tal = getVal('input-taluka') || '__________';
+      const dist = getVal('input-dist') || '___________';
+      const talathi = getVal('input-talathi') || '____________________';
+      const tehsildar = getVal('input-tehsildar') || '____________________';
+      const place = getVal('input-place') || '';
+      const date = getVal('input-date') || '';
+      const javak = getVal('input-javak') || '       ';
+
+      const t1Rows = [['वर्ष', 'वार्षिक उत्पन्न', 'अक्षरी उत्पन्न']];
+      for (let i = 1; i <= 3; i++) {
+        t1Rows.push([getVal('p1-yr-' + i), getVal('p1-amt-' + i), getVal('p1-wrd-' + i)]);
+      }
+
+      const famRows = [['अ.क्र.', 'कुटुंबातील व्यक्तींची नावे', 'वय', 'नाते', 'व्यवसाय / नोकरी']];
+      for (let i = 1; i <= 5; i++) {
+        famRows.push([toMarathiDigits(i) + '.', getVal('fam-name-' + i), getVal('fam-age-' + i), getVal('fam-rel-' + i), getVal('fam-occ-' + i)]);
+      }
+
+      const agriRows = [
+        ['गावाचे नांव', 'खातेदाराचे नांव', 'शेती शेत्र (हे.आर.)', 'जिरायत / बागायत पिके माहिती'],
+        [getVal('agri-village'), getVal('agri-holder'), getVal('agri-area'), getVal('agri-crops')]
+      ];
+
+      const incRows = [[
+        'अ.क्र.', 'उत्पन्नाचे साधन',
+        '०१/०४/२०' + getVal('yhdr-1-from') + ' ते ३१/०३/२०' + getVal('yhdr-1-to') + ' चे वार्षिक उत्पन्न',
+        '०१/०४/२०' + getVal('yhdr-2-from') + ' ते ३१/०३/२०' + getVal('yhdr-2-to') + ' चे वार्षिक उत्पन्न',
+        '०४/०४/२०' + getVal('yhdr-3-from') + ' ते ३१/०३/२०' + getVal('yhdr-3-to') + ' चे वार्षिक उत्पन्न'
+      ]];
+      const rawSources = [
+        'शेती', 'शेती पूरक व्यवसाय', 'दुग्ध व्यवसाय', 'शेती मजुरी', 'इतर मजुरी',
+        'इतर व्यवसाय / उद्योग / धंदा', 'शेती व्यतिरिक्त इतर मिळकती पासून उत्पन्न',
+        'नोकरी, वेतन / पेन्शन / अनुदान / मानधन', 'गुंतवणूक लाभ / व्याज इ.', 'वर नमूद साधना व्यतिरिक्त इतर उत्पन्न'
+      ];
+      rawSources.forEach((s, idx) => {
+        const r = idx + 1;
+        incRows.push([toMarathiDigits(r) + '.', s, getVal(`inc-${r}-1`), getVal(`inc-${r}-2`), getVal(`inc-${r}-3`)]);
+      });
+      incRows.push(['', 'एकुण :', getVal('inc-tot-1'), getVal('inc-tot-2'), getVal('inc-tot-3')]);
+      incRows.push(['', 'अक्षरी :', getVal('inc-words'), '', '']);
+
+      const bodyXml =
+        p('अर्जदार यांचेकडून घ्यावयाचे', { center: true, sz: 22 }) +
+        p('स्वयंघोषणापत्र', { center: true, bold: true, sz: 26, after: 140 }) +
+        p(`मी श्री. / श्रीमती ${name} वय ${age} वर्षे, रा. ${res} ता. ${tal} जि. ${dist} याद्वारे घोषित करतो की, अर्जातील नमूद केलेली माहिती सत्य असुन सर्व मार्गाने मिळणारे एकुण उत्पन्न पुढीलप्रमाणे`, { after: 100 }) +
+        tbl(t1Rows, [2200, 2800, 5000]) +
+        p('    वरीलप्रमाणे माझे उत्पन्न असुन सदरील अर्जातील माहिती खोटी निघाल्यास भारतीय दंडसंहितेच्या कलम १९९ व कलम २०० नुसार होणाऱ्या शिक्षेस मी पात्र राहील,', { before: 80, after: 40 }) +
+        p(`    हे स्वयंघोषणापत्र मी तलाठी ${talathi} यांचेकडून उत्पन्नाचा अहवाल व मा. तहसिलदार यांचेकडून उत्पन्नाचा दाखला मिळणे करीता लिहून दिले असे.`, { after: 100 }) +
+        p(`दि. ${date}`) +
+        p(`ठिकाण : ${place}                                                                        स्वयंघोषणापत्र करणार यांची सही`, { after: 100 }) +
+        p('संदर्भ : १) शासन निर्णय क्र. संकीर्ण -०१/२०१२ / प्र.क्र.१८ / ई-१ दि. ३१/०३/२०१२', { sz: 18, after: 20 }) +
+        p('        २) शासन परिपत्रक क्र. संकीर्ण – २०१७ / प्र.क्र.७४ / ई-१ अ दि. १८ ऑक्टोबर २०१७', { sz: 18, after: 20 }) +
+        p('        ३) शासन शुद्धीपत्रक क्र. संकीर्ण – २०१७ / प्र. क्र. / ७४/ ई – १ अ दि. ०३ नोव्हेंबर २०१७', { sz: 18, after: 100 }) +
+        p('परिशिष्ट ‘ब’', { center: true, bold: true, sz: 22, after: 20 }) +
+        p('Form ख', { center: true, bold: true, sz: 22, after: 60 }) +
+        p(`जा.क्र. कावि / ${javak} /२०`, { right: true, after: 20 }) +
+        p(`दिनांक : ${date}`, { right: true, after: 60 }) +
+        p('उत्पन्नाचा अहवाल', { center: true, bold: true, sz: 24, after: 80 }) +
+        p(`मा. तहसीलदार सो ${tehsildar} यांना सादर करावयाचा तलाठी ${talathi} जि. ${dist} यांचा अहवाल`, { after: 40 }) +
+        p(`    तलाठी ${talathi} यांचेकडून अहवाल देण्यात येतो की, श्री./ श्रीमती ${name} यांचे वरील अर्ज व स्वयं घोषणाप्रमाणे नमूद केलेल्या उत्पन्नाच्या साधनापासून वार्षिक / त्रयवार्षिक उत्पन्न पुढील प्रमाणे आहे.`, { after: 80 }) +
+        tbl(t1Rows, [2200, 2800, 5000]) +
+        p('वरील प्रमाणे मा. तहसीलदार सो. यांना अहवाल सादर केला असे', { before: 60, after: 100 }) +
+        p(`दि. ${date || '     /     /20'}                                                  तलाठी ${talathi}`, { after: 20 }) +
+        p(`                                                                              ता. ${tal} जि. ${dist}`, { after: 60 }) +
+        '<w:p><w:r><w:br w:type="page"/></w:r></w:p>\n' +
+        p('परिशिष्ट ‘ब’', { center: true, bold: true, sz: 22, after: 20 }) +
+        p('Form ख', { center: true, bold: true, sz: 22, after: 20 }) +
+        p('विनंती अर्ज', { center: true, bold: true, sz: 24, after: 80 }) +
+        p('प्रति,', { bold: true, after: 20 }) +
+        p('तलाठी', { bold: true, after: 20 }) +
+        p(`रा. ${res} ता. ${tal} जि. ${dist}`, { after: 20 }) +
+        p(`अर्जदार: श्री/श्रीमती ${name} वय ${age} वर्ष`, { after: 20 }) +
+        p('विषय: उत्पन्नाचा अहवाल मिळणेबाबत.', { after: 80 }) +
+        p('महोदय,', { after: 20 }) +
+        p('    वरील विषयी अनुसरून विनंती करण्यात येते की, मला माझे स्वत: / मुलगा / मुलगी / पत्नी साठी उत्पन्नाच्या अहवालाची आवश्यकता आहे. माझ्या कुटुंबातील सज्ञान व्याक्यीची माहिती पुढीलप्रमाणे आहे.', { after: 60 }) +
+        tbl(famRows, [900, 4500, 1000, 1200, 2400]) +
+        p('अ) माझ्या कुटुंबाच्या शेतीच्या मिळकतीच्या तपशिल खालीलप्रमाणे आहे.', { bold: true, before: 60, after: 40 }) +
+        tbl(agriRows, [2200, 2600, 2000, 3200]) +
+        p('ब) माझ्या कुटुंबांचे वर्षनिहाय उत्पन्न खालीलप्रमाणे आहे.', { bold: true, before: 60, after: 40 }) +
+        tbl(incRows, [800, 4400, 1600, 1600, 1600]) +
+        p('वरील प्रमाणे माझ्या कुटुंबाची स्तावर मिळकतीची आणि कुटुंबाच्या उत्पन्नाची माहिती असुन सदरची माहिती अचुक आणि बरोबर आहे. त्या अनुमानाने पुराव्याची कागदपत्र कागदपत्र सोबत जोडली आहेत. या आधारे मला वर नमूद वर्षाचा उत्पन्नाचा अहवाल मिळावा हि विनंती आहे.', { before: 80, after: 100 }) +
+        p('आपला विश्वासू', { right: true, after: 140 }) +
+        p('अर्जदार यांची स्वाक्षरी', { right: true, bold: true });
+
+      const contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">\n  <Default Extension="rels" ContentType="application/vnd.openxmlformats-officedocument.relationships+xml"/>\n  <Default Extension="xml" ContentType="application/xml"/>\n  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>\n</Types>';
+      const rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">\n  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>\n</Relationships>';
+      const docXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">\n  <w:body>\n' + bodyXml + '\n    <w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="720" w:right="800" w:bottom="720" w:left="800"/></w:sectPr>\n  </w:body>\n</w:document>';
+
+      const zip = new window.JSZip();
+      zip.file('[Content_Types].xml', contentTypes);
+      zip.file('_rels/.rels', rels);
+      zip.file('word/document.xml', docXml);
+      zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' })
+        .then(function(blob) {
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(blob);
+          link.download = filename;
+          document.body.appendChild(link);
+          link.click();
+          setTimeout(() => {
+            document.body.removeChild(link);
+            URL.revokeObjectURL(link.href);
+          }, 500);
+        });
+    }
+
+    function triggerPrint() {
+      window.print();
+    }
+
+    const STORAGE_KEY = 'vle_talathi_ahaval_data_v1';
+
+    function saveFormData() {
+      const formData = { topSpace: inputTopSpace.value };
+      document.querySelectorAll('#form-panel input[type="text"]').forEach(el => {
+        if (el.id) formData[el.id] = el.value;
+      });
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(formData));
+      } catch (e) {}
+      showToast('माहिती सुरक्षितपणे सेव्ह झाली!');
+    }
+
+    function loadSavedData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return false;
+        const data = JSON.parse(raw);
+        Object.keys(data).forEach(k => {
+          if (k === 'topSpace') {
+            inputTopSpace.value = data.topSpace;
+            spaceVal.textContent = data.topSpace + ' px';
+            dynamicSpaceHolder.style.height = data.topSpace + 'px';
+          } else {
+            const el = document.getElementById(k);
+            if (el) el.value = data[k];
+          }
+        });
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function resetFormFields() {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      document.querySelectorAll('#form-panel input[type="text"]').forEach(el => {
+        el.value = '';
+      });
+      inputTopSpace.value = 0;
+      spaceVal.textContent = '0 px';
+      dynamicSpaceHolder.style.height = '0px';
+      changeStamp('none', null);
+      currentZoom = 100;
+      applyZoom();
+      updatePreview();
+      showToast('सर्व माहिती मूळ स्थितीवर रीसेट केली!');
+    }
+
+    window.addEventListener('load', function() {
+      loadSavedData();
+      updatePreview();
+    });
+
+    document.querySelectorAll('#form-panel input[type="text"]').forEach(field => {
+      field.addEventListener('input', updatePreview);
+      field.addEventListener('change', updatePreview);
+    });
+  </script>
+
+</body></html>
