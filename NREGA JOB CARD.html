@@ -1,0 +1,1002 @@
+<!DOCTYPE html><html lang="mr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MGNREGA Job Card Studio — जॉब कार्ड एडिटर</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'card-paper': '#FAEBD7',
+        'card-border': '#800000',
+        'card-header-pink': '#FFB6C1',
+        'card-act-green': '#006400',
+        'card-table-header': '#FFDEAD',
+        'light-primary': '#6E1018',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9E141C',
+        'light-on-primary-container': '#FFD426',
+        'light-secondary': '#C81018',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F5E6C8',
+        'light-on-secondary-container': '#4E0A10',
+        'light-tertiary': '#8F1520',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF0D9',
+        'light-on-background': '#2D0C0F',
+        'light-surface': '#FBF0D9',
+        'light-surface-container-lowest': '#FFFDF7',
+        'light-surface-container-low': '#FFF9EC',
+        'light-surface-container': '#F5E6C8',
+        'light-surface-container-high': '#EFE0BE',
+        'light-surface-container-highest': '#E6D2A8',
+        'light-on-surface': '#2D0C0F',
+        'light-on-surface-variant': '#5C4043',
+        'light-outline': '#B8893A',
+        'light-outline-variant': '#E2B86B',
+        'dark-primary': '#FFB3AC',
+        'dark-on-primary': '#680007',
+        'dark-primary-container': '#8B1A1A',
+        'dark-on-primary-container': '#FFDAD6',
+        'dark-secondary': '#8BD79B',
+        'dark-on-secondary': '#003918',
+        'dark-secondary-container': '#005829',
+        'dark-on-secondary-container': '#C4FFCC',
+        'dark-tertiary': '#96CCF8',
+        'dark-on-tertiary': '#00344F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1C100F',
+        'dark-on-background': '#F5DDDB',
+        'dark-surface': '#1C100F',
+        'dark-surface-container-lowest': '#160B0A',
+        'dark-surface-container-low': '#251817',
+        'dark-surface-container': '#291C1B',
+        'dark-surface-container-high': '#342725',
+        'dark-surface-container-highest': '#403130',
+        'dark-on-surface': '#F5DDDB',
+        'dark-on-surface-variant': '#E0BFBC',
+        'dark-outline': '#A78A87',
+        'dark-outline-variant': '#58413F',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'title': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'body': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'label': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    html, body, input, select, textarea, button {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+    }
+
+    body, main.print-only-stage {
+      background-color: #FBF0D9 !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 6 L44 20 L20 20 Z M32 58 L44 44 L20 44 Z M6 32 L20 20 L20 44 Z M58 32 L44 20 L44 44 Z' fill='none' stroke='%236E1018' stroke-width='1.1' opacity='0.06'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23C81018' opacity='0.06'/%3E%3Ccircle cx='0' cy='0' r='2' fill='%236E1018' opacity='0.06'/%3E%3Ccircle cx='64' cy='0' r='2' fill='%236E1018' opacity='0.06'/%3E%3Ccircle cx='0' cy='64' r='2' fill='%236E1018' opacity='0.06'/%3E%3Ccircle cx='64' cy='64' r='2' fill='%236E1018' opacity='0.06'/%3E%3C/svg%3E");
+    }
+
+    aside > header {
+      position: relative;
+      background: linear-gradient(135deg, #4E0A10 0%, #6E1018 55%, #8F1520 100%) !important;
+      border-bottom: 2px solid #E2B86B !important;
+      padding-top: 22px !important;
+      box-shadow: 0 4px 12px rgba(78, 10, 16, 0.16);
+    }
+
+    aside > header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 10px;
+      background-color: #4E0A10;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10' viewBox='0 0 20 10'%3E%3Cpolygon points='0,10 10,1 20,10' fill='%23FFFDF7' opacity='0.9'/%3E%3Ccircle cx='10' cy='6' r='1.3' fill='%23FFD426'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      border-bottom: 1.5px solid #E2B86B;
+    }
+
+    aside > header .material-symbols-outlined {
+      color: #FFD426 !important;
+    }
+
+    aside > header h1 {
+      color: #FFFFFF !important;
+    }
+
+    aside > header p {
+      color: #FFD426 !important;
+    }
+
+    /* Official MGNREGA Job Card Exact Replica Styles */
+    .official-job-card {
+      width: 100%;
+      max-width: 820px;
+      background-color: #faebd7;
+      border: 2px solid #800000;
+      font-family: 'Times New Roman', 'Noto Serif Devanagari', 'Kokila', 'Sakal Marathi', 'Mangal', 'Aparajita', Times, serif;
+      font-size: 14px;
+      line-height: 1.35;
+      color: #000000;
+      box-sizing: border-box;
+      letter-spacing: normal;
+    }
+    .official-job-card * {
+      box-sizing: border-box;
+    }
+    .jc-header-pink {
+      background-color: #ff99cc;
+      text-align: center;
+      font-weight: bold;
+      font-size: 16px;
+      padding: 3px 6px;
+      border-bottom: 1px solid #800000;
+      color: #000000;
+    }
+    .jc-act-title {
+      background-color: #faebd7;
+      text-align: center;
+      font-weight: normal;
+      color: #006400;
+      font-size: 13.5px;
+      padding: 3px 6px;
+      text-decoration: underline;
+    }
+    .jc-info-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .jc-info-table td {
+      padding: 1.5px 4px;
+      vertical-align: top;
+    }
+    .jc-label {
+      color: #800000;
+      font-weight: normal;
+      width: 42%;
+      white-space: nowrap;
+    }
+    .jc-value {
+      color: #000000;
+      font-weight: bold;
+      width: 33%;
+      word-break: break-word;
+    }
+    .jc-right-col {
+      width: 25%;
+      vertical-align: top;
+      padding-left: 8px;
+    }
+    .jc-family-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      width: 100%;
+      margin-bottom: 4px;
+    }
+    .jc-photo-box {
+      width: 96px;
+      height: 112px;
+      border: 1px solid #a9a9a9;
+      background-color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #666666;
+      font-size: 11px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .jc-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .jc-section-heading {
+      text-align: center;
+      color: #b30000;
+      font-weight: normal;
+      font-size: 14px;
+      margin: 6px 0 3px 0;
+      text-decoration: underline;
+    }
+    .jc-applicants-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .jc-applicants-table th {
+      background-color: #ffdead;
+      color: #800000;
+      font-weight: bold;
+      font-size: 13.5px;
+      padding: 3px 6px;
+      border: 1px solid #ffffff;
+      text-align: center;
+    }
+    .jc-applicants-table th.jc-th-left {
+      text-align: left;
+    }
+    .jc-applicants-table td {
+      background-color: #faebd7;
+      color: #000000;
+      font-size: 14px;
+      padding: 3px 6px;
+      border: 1px solid #ffffff;
+      vertical-align: middle;
+    }
+    .jc-worker-photo-placeholder {
+      display: inline-block;
+      border: 1px solid #999999;
+      background-color: #ffffff;
+      padding: 2px 6px;
+      font-size: 12px;
+      color: #000000;
+    }
+    .jc-footer {
+      padding: 28px 24px 10px 24px;
+      display: flex;
+      justify-content: space-around;
+      font-weight: bold;
+      font-size: 13.5px;
+      color: #000000;
+      text-align: center;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+      }
+      body { background: #ffffff !important; }
+      .no-print { display: none !important; }
+      .print-only-stage {
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        display: block !important;
+      }
+      .official-job-card {
+        max-width: 100% !important;
+        box-shadow: none !important;
+        background-color: #faebd7 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .jc-header-pink { background-color: #ff99cc !important; }
+      .jc-act-title { background-color: #faebd7 !important; }
+      .jc-applicants-table th { background-color: #ffdead !important; }
+      .jc-applicants-table td { background-color: #faebd7 !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="flex flex-col lg:flex-row min-h-[884px] w-full" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Left Sidebar: Modern Editor Controls -->
+    <aside class="no-print w-full lg:w-[440px] shrink-0 bg-light-surface-container-lowest border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col">
+      <!-- Sidebar Header -->
+      <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-light-primary text-headline-md" aria-hidden="true">badge</span>
+          <div>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Job Card Studio</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">मनरेगा जॉब कार्ड एडिटर व एक्सपोर्ट टूल</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Scrollable Form Body -->
+      <div class="p-gutter-lg flex flex-col gap-gutter-lg overflow-y-auto lg:max-h-[calc(884px-73px)]" data-stitch-vh="lg:max-h-[calc(884px-73px)]===lg:max-h-[calc(100vh-73px)]">
+
+        <!-- PDF Data Import Panel -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-primary flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">picture_as_pdf</span>
+              <span>Job Card PDF अपलोड करा</span>
+            </h2>
+          </header>
+
+          <!-- PDF Import -->
+          <div id="importPanelPdf" class="flex flex-col gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">डाउनलोड केलेली Job Card PDF फाईल निवडा:</span>
+              <input type="file" id="pdfUploadInput" accept="application/pdf" onchange="handlePDFImport(event)" class="w-full text-body-sm text-light-on-surface file:mr-gutter-sm file:py-gutter-xs file:px-gutter-sm file:rounded-sm file:border-0 file:bg-light-surface-container-high file:text-light-on-surface file:font-label file:text-label-sm">
+            </label>
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="document.getElementById(&#39;pdfUploadInput&#39;).click()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+              <span data-design-text-token="label-lg">PDF मधून डेटा आणा</span>
+            </button>
+          </div>
+
+          <!-- Status Toast -->
+          <div id="importStatusMsg" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-secondary-container text-light-on-secondary-container font-body text-body-sm" hidden></div>
+        </article>
+
+        <!-- General Details Form -->
+        <section class="flex flex-col gap-gutter-sm">
+          <div class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container text-light-primary font-title text-title-md flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span>मुख्य माहिती (General Details)</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="sm:col-span-2 flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Job card No. (जॉब कार्ड क्र.)</span>
+              <input type="text" id="inputJobCardNo" value="MH-08-008-030-001/1" oninput="updatePreview()" class="w-full px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+
+            <label class="sm:col-span-2 flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Name of Head of Household (कुटुंब प्रमुखाचे नाव)</span>
+              <input type="text" id="inputHeadName" value="सुभाष रामभाउ पाटील" oninput="updatePreview()" class="w-full px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+
+            <label class="sm:col-span-2 flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Name of Father/Husband (वडिलांचे/पतीचे नाव)</span>
+              <input type="text" id="inputFatherName" value="रामभाउ पाटील" oninput="updatePreview()" class="w-full px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Category (प्रवर्ग)</span>
+              <input type="text" id="inputCategory" value="OTH" oninput="updatePreview()" class="w-full px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Date of Registration</span>
+              <input type="text" id="inputRegDate" value="2/15/2008" oninput="updatePreview()" class="w-full px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+
+            <label class="sm:col-span-2 flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Address (पत्ता)</span>
+              <input type="text" id="inputAddress" value oninput="updatePreview()" placeholder="ऐच्छिक पत्ता..." class="w-full px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Villages (गाव)</span>
+              <input type="text" id="inputVillages" value="HOL" oninput="updatePreview()" class="w-full px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Panchayat (ग्रामपंचायत)</span>
+              <input type="text" id="inputPanchayat" value="HOL" oninput="updatePreview()" class="w-full px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Block (तालुका)</span>
+              <input type="text" id="inputBlock" value="PACHORA" oninput="updatePreview()" class="w-full px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">District (जिल्हा)</span>
+              <input type="text" id="inputDistrict" value="JALGAON(महाराष्ट्र)" oninput="updatePreview()" class="w-full px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Whether BPL Family</span>
+              <input type="text" id="inputBpl" value="NO" oninput="updatePreview()" class="w-full px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Family Id (कुटुंब आयडी)</span>
+              <input type="text" id="inputFamilyId" value="1" oninput="updatePreview()" class="w-full px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+
+            <label class="sm:col-span-2 flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Epic No. (मतदार ओळखपत्र क्र.)</span>
+              <input type="text" id="inputEpic" value oninput="updatePreview()" class="w-full px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+
+            <label class="sm:col-span-2 flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Head Photo Upload (कुटुंब फोटो)</span>
+              <input type="file" id="inputHeadPhotoFile" accept="image/*" onchange="handleHeadPhotoUpload(event)" class="w-full text-body-sm text-light-on-surface file:mr-gutter-sm file:py-gutter-xs file:px-gutter-sm file:rounded-sm file:border-0 file:bg-light-surface-container-high file:text-light-on-surface file:font-label file:text-label-sm">
+            </label>
+          </div>
+        </section>
+
+        <!-- Photo Position Controls -->
+        <section class="flex flex-col gap-gutter-sm">
+          <div class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container text-light-primary font-title text-title-md flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+            <span>फोटो ॲडजस्टमेंट (Photo Position)</span>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Top Space (px)</span>
+              <input type="number" id="inputPhotoTop" value="4" oninput="updatePreview()" class="w-full px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-sm">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Left Space (px)</span>
+              <input type="number" id="inputPhotoLeft" value="0" oninput="updatePreview()" class="w-full px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-sm">
+            </label>
+          </div>
+        </section>
+
+        <!-- Applicants Section -->
+        <section class="flex flex-col gap-gutter-sm">
+          <div class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container text-light-primary font-title text-title-md flex items-center justify-between">
+            <span class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+              <span>कुटुंब सदस्य (Applicants)</span>
+            </span>
+          </div>
+
+          <div id="applicantsFormContainer" class="flex flex-col gap-gutter-sm"></div>
+
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="addApplicantRow()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-secondary text-light-on-secondary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-lg">नवीन सदस्य जोडा (Add Applicant)</span>
+          </button>
+        </section>
+
+      </div>
+    </aside>
+
+    <!-- Right Preview Stage -->
+    <main class="print-only-stage flex-1 p-gutter-lg lg:p-gutter-xl flex flex-col items-center justify-start gap-gutter-lg overflow-y-auto bg-light-surface">
+
+      <!-- Export Toolbar -->
+      <div class="no-print w-full max-w-[820px] flex flex-wrap items-center justify-between gap-gutter-sm bg-light-surface-container-lowest p-gutter-sm px-gutter-md rounded-md border border-light-outline-variant">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-light-secondary text-title-md" aria-hidden="true">verified</span>
+          <span>Live Official Preview</span>
+        </span>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" onclick="downloadPDF()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">picture_as_pdf</span>
+            <span data-design-text-token="label-sm">PDF डाउनलोड</span>
+          </button>
+          <button type="button" onclick="downloadPNG()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-tertiary text-light-on-tertiary font-label text-label-sm hover:opacity-90 transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">image</span>
+            <span data-design-text-token="label-sm">PNG डाउनलोड</span>
+          </button>
+          <button type="button" onclick="downloadJPG()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-high text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-highest transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo</span>
+            <span data-design-text-token="label-sm">JPG डाउनलोड</span>
+          </button>
+          <button type="button" onclick="triggerPrint()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-secondary text-light-on-secondary font-label text-label-sm hover:opacity-90 transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">print</span>
+            <span data-design-text-token="label-sm">Print</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Exact Official MGNREGA Job Card Replica -->
+      <div class="official-job-card" id="jobCardElement">
+        <div class="jc-header-pink">Job card</div>
+        <div class="jc-act-title">MAHATMA GANDHI NATIONAL RURAL EMPLOYMENT GUARANTEE ACT</div>
+
+        <div style="padding: 2px 4px 6px 4px;">
+          <table class="jc-info-table">
+            <tbody><tr>
+              <td style="width: 75%; vertical-align: top; padding: 0;">
+                <table class="jc-info-table">
+                  <tbody><tr>
+                    <td class="jc-label">Job card No.:</td>
+                    <td class="jc-value" id="prevJobCardNo">MH-08-008-030-001/1</td>
+                  </tr>
+                  <tr>
+                    <td class="jc-label">Name of Head of Household:</td>
+                    <td class="jc-value" style="font-size: 16px;" id="prevHeadName">सुभाष रामभाउ पाटील</td>
+                  </tr>
+                  <tr>
+                    <td class="jc-label">Name of Father/Husband:</td>
+                    <td class="jc-value" id="prevFatherName">रामभाउ पाटील</td>
+                  </tr>
+                  <tr>
+                    <td class="jc-label">Category:</td>
+                    <td class="jc-value" id="prevCategory">OTH</td>
+                  </tr>
+                  <tr>
+                    <td class="jc-label">Date of Registration:</td>
+                    <td class="jc-value" style="font-size: 12.5px;" id="prevRegDate">2/15/2008</td>
+                  </tr>
+                  <tr>
+                    <td class="jc-label">Address:</td>
+                    <td class="jc-value" id="prevAddress"></td>
+                  </tr>
+                  <tr>
+                    <td class="jc-label">Villages:</td>
+                    <td class="jc-value" id="prevVillages">HOL</td>
+                  </tr>
+                  <tr>
+                    <td class="jc-label">Panchayat:</td>
+                    <td class="jc-value" id="prevPanchayat">HOL</td>
+                  </tr>
+                  <tr>
+                    <td class="jc-label">Block:</td>
+                    <td class="jc-value" id="prevBlock">PACHORA</td>
+                  </tr>
+                  <tr>
+                    <td class="jc-label">District:</td>
+                    <td class="jc-value" id="prevDistrict">JALGAON(महाराष्ट्र)</td>
+                  </tr>
+                  <tr>
+                    <td class="jc-label">Whether BPL Family:</td>
+                    <td class="jc-value">
+                      <div style="display: flex; align-items: baseline; justify-content: space-between; width: 100%; padding-right: 12px;">
+                        <span id="prevBpl">NO</span>
+                        <span><span style="color: #800000; font-weight: normal;">Family Id:</span></span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="jc-label">Epic No.:</td>
+                    <td class="jc-value" id="prevEpic"></td>
+                  </tr>
+                </tbody></table>
+              </td>
+
+              <td class="jc-right-col">
+                <div class="jc-family-top">
+                  <span style="color: #800000; font-weight: normal;">Family Id:</span>
+                  <span style="font-weight: bold; color: #000000;" id="prevFamilyId">1</span>
+                </div>
+                <div id="prevPhotoCellContainer" style="padding-top: 4px; padding-left: 0px;">
+                  <div class="jc-photo-box" id="prevHeadPhotoBox">
+                    <span>Photo</span>
+                  </div>
+                </div>
+                <div style="margin-top: 78px; font-weight: bold; color: #000000;" id="prevFamilyId2">1</div>
+              </td>
+            </tr>
+          </tbody></table>
+
+          <div class="jc-section-heading">
+            Details of the Applicants of the household willing
+          </div>
+
+          <table class="jc-applicants-table">
+            <thead>
+              <tr>
+                <th class="jc-th-left" style="width: 7%;">S.No</th>
+                <th style="width: 28%;">Name of Applicant</th>
+                <th style="width: 11%;">Gender</th>
+                <th style="width: 7%;">Age</th>
+                <th style="width: 24%;">Bank/Postoffice</th>
+                <th style="width: 23%;">Worker Photo</th>
+              </tr>
+            </thead>
+            <tbody id="prevApplicantsTableBody"></tbody>
+          </table>
+
+          <div class="jc-footer">
+            <div>Signature/Thumb impression of Applicant</div>
+            <div>Seal &amp; Signature of Registering Authority</div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    let headPhotoData = "";
+    let applicants = [
+      { name: "सुभाष रामभाउ पाटील", gender: "Male", age: "32", bank: "", photo: "" },
+      { name: "कल्पना सुभाष पाटील", gender: "Female", age: "28", bank: "", photo: "" }
+    ];
+
+    function showStatus(msg, isError = false) {
+      const box = document.getElementById('importStatusMsg');
+      box.textContent = msg;
+      box.hidden = false;
+      box.className = isError
+        ? "px-gutter-sm py-gutter-xs rounded-sm bg-light-error-container text-light-on-error-container font-body text-body-sm"
+        : "px-gutter-sm py-gutter-xs rounded-sm bg-light-secondary-container text-light-on-secondary-container font-body text-body-sm";
+    }
+
+    function triggerPrint() {
+      window.print();
+    }
+
+    async function captureJobCardCanvas() {
+      await document.fonts.ready;
+      const element = document.getElementById('jobCardElement');
+      return html2canvas(element, {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: '#faebd7',
+        onclone: (clonedDoc) => {
+          const card = clonedDoc.getElementById('jobCardElement');
+          if (!card) return;
+          const headerPink = card.querySelector('.jc-header-pink');
+          if (headerPink) {
+            headerPink.style.padding = '3px 6px';
+            headerPink.style.lineHeight = '1.2';
+            headerPink.innerHTML = '<span style="position:relative;top:-3px;display:inline-block;">' + headerPink.innerHTML + '</span>';
+          }
+          const actTitle = card.querySelector('.jc-act-title');
+          if (actTitle) {
+            actTitle.style.position = 'relative';
+            actTitle.style.top = '-2px';
+          }
+          card.querySelectorAll('.jc-applicants-table th').forEach(th => {
+            th.style.padding = '3px 6px';
+            th.style.lineHeight = '1.2';
+            th.innerHTML = '<span style="position:relative;top:-2.5px;display:inline-block;">' + th.innerHTML + '</span>';
+          });
+          card.querySelectorAll('.jc-applicants-table td').forEach(td => {
+            td.style.padding = '3px 6px';
+            td.style.lineHeight = '1.2';
+            if (!td.querySelector('.jc-worker-photo-placeholder') && !td.querySelector('img')) {
+              td.innerHTML = '<span style="position:relative;top:-2.5px;display:inline-block;">' + td.innerHTML + '</span>';
+            }
+          });
+          card.querySelectorAll('.jc-worker-photo-placeholder').forEach(box => {
+            box.style.padding = '2px 6px';
+            box.style.lineHeight = '1.2';
+            box.innerHTML = '<span style="position:relative;top:-3px;display:inline-block;">' + box.innerHTML + '</span>';
+          });
+        }
+      });
+    }
+
+    async function downloadPDF() {
+      const { jsPDF } = window.jspdf;
+      const canvas = await captureJobCardCanvas();
+      const imgData = canvas.toDataURL('image/png');
+      const pdf = new jsPDF('p', 'mm', 'a4');
+      const imgWidth = 190;
+      const imgHeight = (canvas.height * imgWidth) / canvas.width;
+      pdf.addImage(imgData, 'PNG', 10, 10, imgWidth, imgHeight);
+      pdf.save('mgnrega_jobcard.pdf');
+    }
+
+    async function downloadPNG() {
+      const canvas = await captureJobCardCanvas();
+      const link = document.createElement('a');
+      link.download = 'mgnrega_jobcard.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    async function downloadJPG() {
+      const canvas = await captureJobCardCanvas();
+      const link = document.createElement('a');
+      link.download = 'mgnrega_jobcard.jpg';
+      link.href = canvas.toDataURL('image/jpeg', 0.95);
+      link.click();
+    }
+
+    function handleHeadPhotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        headPhotoData = e.target.result;
+        updatePreview();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleApplicantPhotoUpload(index, event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        applicants[index].photo = e.target.result;
+        updatePreview();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderApplicantsForm() {
+      const container = document.getElementById('applicantsFormContainer');
+      container.innerHTML = '';
+      applicants.forEach((app, index) => {
+        const card = document.createElement('article');
+        card.setAttribute('data-component-id', 'card-action');
+        card.setAttribute('data-component-type', 'card');
+        card.setAttribute('data-component-variant', 'action');
+        card.className = 'p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm';
+
+        card.innerHTML = `
+          <header class="flex items-center justify-between">
+            <h3 class="font-title text-title-md text-light-primary">सदस्य #${index + 1}</h3>
+            <button type="button" onclick="removeApplicant(${index})" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-error text-light-on-error font-label text-label-sm hover:opacity-90">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">delete</span>
+              <span>काढून टाका</span>
+            </button>
+          </header>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-xs">
+            <label class="sm:col-span-2 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">नाव (Name)</span>
+              <input type="text" value="${escapeHtml(app.name)}" oninput="updateApplicant(${index}, 'name', this.value)" class="w-full px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">लिंग (Gender)</span>
+              <select onchange="updateApplicant(${index}, 'gender', this.value)" class="w-full px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md">
+                <option value="Male" ${app.gender === 'Male' || app.gender === 'पुरुष' ? 'selected' : ''}>Male</option>
+                <option value="Female" ${app.gender === 'Female' || app.gender === 'स्त्री' ? 'selected' : ''}>Female</option>
+                <option value="Other" ${app.gender === 'Other' ? 'selected' : ''}>Other</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">वय (Age)</span>
+              <input type="text" value="${escapeHtml(app.age)}" oninput="updateApplicant(${index}, 'age', this.value)" class="w-full px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-sm">
+            </label>
+            <label class="sm:col-span-2 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">बँक / पोस्ट ऑफिस (Bank/Postoffice)</span>
+              <input type="text" value="${escapeHtml(app.bank)}" oninput="updateApplicant(${index}, 'bank', this.value)" class="w-full px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md">
+            </label>
+            <label class="sm:col-span-2 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">फोटो अपलोड (Worker Photo)</span>
+              <input type="file" accept="image/*" onchange="handleApplicantPhotoUpload(${index}, event)" class="w-full text-body-sm text-light-on-surface file:mr-gutter-sm file:py-gutter-xs file:px-gutter-sm file:rounded-sm file:border-0 file:bg-light-surface-container-high file:text-light-on-surface file:font-label file:text-label-sm">
+            </label>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+      updatePreview();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function updateApplicant(index, field, value) {
+      applicants[index][field] = value;
+      updatePreview();
+    }
+
+    function addApplicantRow() {
+      applicants.push({ name: "नवीन नाव", gender: "Male", age: "30", bank: "", photo: "" });
+      renderApplicantsForm();
+    }
+
+    function removeApplicant(index) {
+      applicants.splice(index, 1);
+      renderApplicantsForm();
+    }
+
+    function updatePreview() {
+      document.getElementById('prevJobCardNo').textContent = document.getElementById('inputJobCardNo').value;
+      document.getElementById('prevHeadName').textContent = document.getElementById('inputHeadName').value;
+      document.getElementById('prevFatherName').textContent = document.getElementById('inputFatherName').value;
+      document.getElementById('prevCategory').textContent = document.getElementById('inputCategory').value;
+      document.getElementById('prevRegDate').textContent = document.getElementById('inputRegDate').value;
+      document.getElementById('prevAddress').textContent = document.getElementById('inputAddress').value;
+      document.getElementById('prevVillages').textContent = document.getElementById('inputVillages').value;
+      document.getElementById('prevPanchayat').textContent = document.getElementById('inputPanchayat').value;
+      document.getElementById('prevBlock').textContent = document.getElementById('inputBlock').value;
+      document.getElementById('prevDistrict').textContent = document.getElementById('inputDistrict').value;
+      document.getElementById('prevBpl').textContent = document.getElementById('inputBpl').value;
+
+      const familyIdVal = document.getElementById('inputFamilyId').value;
+      document.getElementById('prevFamilyId').textContent = familyIdVal;
+      document.getElementById('prevFamilyId2').textContent = familyIdVal;
+      document.getElementById('prevEpic').textContent = document.getElementById('inputEpic').value;
+
+      const topVal = document.getElementById('inputPhotoTop').value || 0;
+      const leftVal = document.getElementById('inputPhotoLeft').value || 0;
+      const photoCell = document.getElementById('prevPhotoCellContainer');
+      photoCell.style.paddingTop = topVal + 'px';
+      photoCell.style.paddingLeft = leftVal + 'px';
+
+      const headPhotoBox = document.getElementById('prevHeadPhotoBox');
+      if (headPhotoData) {
+        headPhotoBox.innerHTML = `<img src="${headPhotoData}" alt="Head Photo">`;
+      } else {
+        headPhotoBox.innerHTML = `<span>Photo</span>`;
+      }
+
+      const tbody = document.getElementById('prevApplicantsTableBody');
+      tbody.innerHTML = '';
+      applicants.forEach((app, index) => {
+        const tr = document.createElement('tr');
+        let photoHtml = `<span class="jc-worker-photo-placeholder">Worker Photograph</span>`;
+        if (app.photo && app.photo.trim() !== '') {
+          photoHtml = `<img src="${app.photo}" style="width:48px; height:58px; object-fit:cover; display:inline-block; border:1px solid #999;" alt="Worker Photo">`;
+        }
+        tr.innerHTML = `
+          <td style="text-align:left;">${index + 1}</td>
+          <td>${escapeHtml(app.name)}</td>
+          <td>${escapeHtml(app.gender)}</td>
+          <td>${escapeHtml(app.age)}</td>
+          <td>${escapeHtml(app.bank)}</td>
+          <td style="text-align:center;">${photoHtml}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function handlePDFImport(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = async function() {
+        try {
+          const typedarray = new Uint8Array(this.result);
+          pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+          const pdf = await pdfjsLib.getDocument(typedarray).promise;
+
+          let itemsList = [];
+          for (let i = 1; i <= pdf.numPages; i++) {
+            const page = await pdf.getPage(i);
+            const textContent = await page.getTextContent();
+            textContent.items.forEach(item => {
+              let text = item.str.trim();
+              if (text) itemsList.push(text);
+            });
+          }
+
+          const findValueAfterLabel = (labels) => {
+            for (let i = 0; i < itemsList.length; i++) {
+              let currentItem = itemsList[i].toLowerCase();
+              for (let label of labels) {
+                if (currentItem.includes(label.toLowerCase())) {
+                  for (let j = i + 1; j < Math.min(i + 8, itemsList.length); j++) {
+                    let val = itemsList[j];
+                    if (val && val !== '|' && val !== ':' && !val.toLowerCase().includes(label.toLowerCase())) {
+                      return val;
+                    }
+                  }
+                }
+              }
+            }
+            return '';
+          };
+
+          let joinedText = itemsList.join(" ");
+          let matchNo = joinedText.match(/([A-Z]{2}\-\d{2}\-\d{3}\-\d{3}\-\d{3}\/\d+)/);
+          if (matchNo) document.getElementById('inputJobCardNo').value = matchNo[1];
+
+          let headName = findValueAfterLabel(["Head of Household", "Name of Head", "कुटुंबाच्या प्रमुखाचे नाव", "प्रमुखाचे नाव"]);
+          let fatherName = findValueAfterLabel(["Father / Husband Name", "Father/Husband", "Father", "वडीलांचे", "पतीचे नाव", "वडिलांचे नाव"]);
+          let village = findValueAfterLabel(["Village", "गाव", "गावाचे नाव"]);
+          let panchayat = findValueAfterLabel(["Panchayat", "ग्रामपंचायत"]);
+          let block = findValueAfterLabel(["Block", "तालुका"]);
+          let district = findValueAfterLabel(["District", "जिल्हा"]);
+          let state = findValueAfterLabel(["State", "राज्य"]);
+          let category = findValueAfterLabel(["Social Category", "Category", "प्रवर्ग", "सामाजिक प्रवर्ग"]);
+          let familyId = findValueAfterLabel(["Family ID", "Family Id", "कुटुंब आयडी"]);
+          let bpl = findValueAfterLabel(["BPL Family", "BPL", "बीपीएल"]);
+          let regDate = findValueAfterLabel(["Registration Date", "Date of Registration", "नोंदणी दिनांक"]);
+
+          if (headName) document.getElementById('inputHeadName').value = headName;
+          if (fatherName) document.getElementById('inputFatherName').value = fatherName;
+          if (village) document.getElementById('inputVillages').value = village;
+          if (panchayat) document.getElementById('inputPanchayat').value = panchayat;
+          if (block) document.getElementById('inputBlock').value = block;
+          if (district) {
+            let distText = district;
+            if (state && !distText.includes(state)) distText += "(" + state + ")";
+            document.getElementById('inputDistrict').value = distText;
+          }
+          if (category) document.getElementById('inputCategory').value = category;
+          if (familyId) document.getElementById('inputFamilyId').value = familyId;
+          if (bpl) document.getElementById('inputBpl').value = bpl;
+          if (regDate) document.getElementById('inputRegDate').value = regDate;
+
+          let newApplicants = [];
+          let memberStartIndex = itemsList.findIndex(it => {
+            const low = it.toLowerCase();
+            return low.includes("registered workforce members") || low.includes("name of applicant") || low.includes("नोंदणीकृत कामगार") || low.includes("अर्जदाराचे नाव");
+          });
+
+          if (memberStartIndex !== -1) {
+            let subList = itemsList.slice(memberStartIndex);
+            let idx = 1;
+            while (true) {
+              let foundPos = subList.indexOf(idx.toString());
+              if (foundPos === -1 || foundPos + 3 >= subList.length) break;
+
+              let possibleName = subList[foundPos + 1];
+              if (possibleName === '|') possibleName = subList[foundPos + 2];
+
+              let ageVal = "", genderVal = "Male", bankVal = "";
+              for (let k = foundPos + 2; k < Math.min(foundPos + 12, subList.length); k++) {
+                let item = subList[k];
+                if (!ageVal && !isNaN(item) && parseInt(item) > 0 && parseInt(item) < 110) {
+                  ageVal = item;
+                } else if (item === "Female" || item === "Male" || item === "स्त्री" || item === "पुरुष") {
+                  genderVal = (item === "स्त्री" || item === "Female") ? "Female" : "Male";
+                } else if (item.length > 3 && item !== '|' && isNaN(item) && !item.includes("Signature") && !item.includes("e-KYC") && !item.includes("स्वाक्षरी")) {
+                  if (!bankVal) bankVal = item;
+                }
+              }
+
+              if (possibleName && possibleName !== '|' && isNaN(possibleName)) {
+                newApplicants.push({
+                  name: possibleName,
+                  gender: genderVal,
+                  age: ageVal || "30",
+                  bank: bankVal || "",
+                  photo: ""
+                });
+              }
+              idx++;
+              subList = subList.slice(foundPos + 4);
+              if (idx > 20) break;
+            }
+          }
+
+          if (newApplicants.length > 0) {
+            applicants = newApplicants;
+            renderApplicantsForm();
+          } else {
+            updatePreview();
+          }
+          showStatus('PDF मधून डेटा यशस्वीरित्या आणला गेला!');
+        } catch (error) {
+          console.error(error);
+          showStatus('PDF वाचताना त्रुटी आली. कृपया योग्य Job Card PDF निवडा.', true);
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    renderApplicantsForm();
+  </script>
+
+
+</body></html>
