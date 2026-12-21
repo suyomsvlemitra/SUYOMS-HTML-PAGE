@@ -10,26 +10,26 @@ globalThis.tailwind.config = {
   theme: {
     extend: {
       colors: {
-        'primary': '#7C1D26',
+        'primary': '#6E1018',
         'on-primary': '#FFFFFF',
-        'secondary': '#C59B27',
-        'on-secondary': '#2B1810',
-        'tertiary': '#0F4C3A',
+        'secondary': '#B8893A',
+        'on-secondary': '#2D0C0F',
+        'tertiary': '#8F1520',
         'on-tertiary': '#FFFFFF',
-        'light-background': '#FDF8EE',
-        'light-surface': '#FFFFFF',
-        'light-surface-container': '#F7EFE0',
-        'light-surface-container-high': '#EFE3CC',
-        'light-on-surface': '#231214',
-        'light-on-surface-variant': '#6B4E50',
-        'light-outline': '#E2D2B8',
-        'dark-background': '#1A1112',
-        'dark-surface': '#241819',
-        'dark-surface-container': '#2F2022',
-        'dark-surface-container-high': '#3C292B',
-        'dark-on-surface': '#F8EFE6',
-        'dark-on-surface-variant': '#C9B3B5',
-        'dark-outline': '#4A3436',
+        'light-background': '#FBF0D9',
+        'light-surface': '#FFFDF7',
+        'light-surface-container': '#F5E6C8',
+        'light-surface-container-high': '#EFE0BE',
+        'light-on-surface': '#2D0C0F',
+        'light-on-surface-variant': '#5C4043',
+        'light-outline': '#E2B86B',
+        'dark-background': '#180608',
+        'dark-surface': '#240B0E',
+        'dark-surface-container': '#311115',
+        'dark-surface-container-high': '#3E171C',
+        'dark-on-surface': '#FBF0D9',
+        'dark-on-surface-variant': '#E2B86B',
+        'dark-outline': '#6E1018',
       },
       borderRadius: {
         'sm': '6px',
@@ -92,37 +92,68 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       vertical-align: middle;
     }
     [hidden] { display: none !important; }
-    body { font-family: 'Noto Sans Devanagari', sans-serif; }
+    body {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+    }
+    html:not(.dark) body {
+      background-color: #FBF0D9;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 6 L44 20 L20 20 Z M32 58 L44 44 L20 44 Z M6 32 L20 20 L20 44 Z M58 32 L44 20 L44 44 Z' fill='none' stroke='%236E1018' stroke-width='1.1' opacity='0.06'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23C81018' opacity='0.06'/%3E%3Ccircle cx='0' cy='0' r='2' fill='%236E1018' opacity='0.06'/%3E%3Ccircle cx='64' cy='0' r='2' fill='%236E1018' opacity='0.06'/%3E%3Ccircle cx='0' cy='64' r='2' fill='%236E1018' opacity='0.06'/%3E%3Ccircle cx='64' cy='64' r='2' fill='%236E1018' opacity='0.06'/%3E%3C/svg%3E");
+    }
+    html:not(.dark) body > header {
+      background: linear-gradient(135deg, #4E0A10 0%, #6E1018 55%, #8F1520 100%) !important;
+      border-bottom: 2px solid #E2B86B !important;
+      padding-top: 10px;
+      box-shadow: 0 4px 16px rgba(78, 10, 16, 0.22);
+    }
+    html:not(.dark) body > header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 10px;
+      background-color: #4E0A10;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10' viewBox='0 0 20 10'%3E%3Cpolygon points='0,10 10,1 20,10' fill='%23FFFDF7' opacity='0.9'/%3E%3Ccircle cx='10' cy='6' r='1.3' fill='%23FFD426'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      border-bottom: 1.5px solid #E2B86B;
+    }
+    html:not(.dark) body > header [data-design-text-token="headline-md"] {
+      color: #FFFFFF !important;
+    }
+    html:not(.dark) body > header [data-design-text-token="label-md"] {
+      color: #FFD426 !important;
+    }
+    html:not(.dark) body > header a[href="#designs-gallery"] {
+      color: #FFFDF7 !important;
+      border: 1px solid rgba(226, 184, 107, 0.45);
+    }
+    html:not(.dark) body > header a[href="#designs-gallery"]:hover {
+      background-color: rgba(255, 255, 255, 0.12) !important;
+    }
+    html:not(.dark) body > header a[href="#biodata-editor"] {
+      background-color: #FFD426 !important;
+      color: #4E0A10 !important;
+      font-weight: 700;
+    }
+    html:not(.dark) body > header #theme-toggle-btn {
+      background-color: rgba(255, 255, 255, 0.12) !important;
+      border-color: rgba(226, 184, 107, 0.55) !important;
+      color: #FFD426 !important;
+    }
+    html:not(.dark) main > section:first-of-type {
+      border-width: 1.5px;
+      border-color: #E2B86B;
+      box-shadow: 0 8px 24px rgba(110, 16, 24, 0.08);
+    }
     .font-display { font-family: 'Rozha One', serif; }
     /* Warli subtle border pattern */
     .pattern-warli {
-      background-image: radial-gradient(circle at 8px 8px, rgba(124, 45, 18, 0.14) 2px, transparent 2.5px);
+      background-image: radial-gradient(circle at 8px 8px, rgba(110, 16, 24, 0.16) 2px, transparent 2.5px);
       background-size: 16px 16px;
     }
-    @media print {
-      @page { size: A4 portrait; margin: 10mm; }
-      body * { visibility: hidden !important; }
-      #editor-preview-panel {
-        display: block !important;
-      }
-      #biodata-preview-outer,
-      #biodata-preview-outer * {
-        visibility: visible !important;
-      }
-      #biodata-preview-outer {
-        position: fixed !important;
-        left: 0 !important;
-        top: 0 !important;
-        width: 100% !important;
-        box-shadow: none !important;
-        margin: 0 !important;
-      }
-    }
   </style>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
-<body class="min-h-[1024px] bg-light-background text-light-on-surface dark:bg-dark-background dark:text-dark-on-surface transition-colors duration-fast" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<body class="min-h-[884px] bg-light-background text-light-on-surface dark:bg-dark-background dark:text-dark-on-surface transition-colors duration-fast" data-stitch-vh="min-h-[884px]===min-h-screen">
   <!-- Sticky Header -->
   <header class="sticky top-0 z-40 border-b border-light-outline dark:border-dark-outline bg-light-background/90 dark:bg-dark-background/90 backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-md sm:px-lg h-16 flex items-center justify-between gap-3">
@@ -592,7 +623,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </footer>
 
-  <script data-stitch-original-script="704cf3961b699145===../../images/ganpati_royal.png|||64178a638c3955ed===../../images/ganpati_lineart.png">
+  <script>
     (function () {
       const TEMPLATES = [
         { id: 1, name: "१. पैठणी शाही", desc: "पारंपरिक मरून व सोनेरी दुहेरी किनार", badge: "लोकप्रिय", bg: "#FDF8EE", primary: "#7C1D26", secondary: "#C59B27", text: "#231214", warli: false },
@@ -911,9 +942,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         // Symbol
         const symContainer = document.getElementById("preview-symbol-container");
         if (state.symbol === "royal") {
-          symContainer.innerHTML = `<div class="w-14 h-14 rounded-full overflow-hidden bg-white shadow-sm p-0.5" style="border:2px solid ${tpl.secondary};"><img crossorigin="anonymous" src="https://raw.githubusercontent.com/suyomsvlemitra/AI-Images/324e2ae7a2bd23b396f314b0b4d052a4a47c70be/ganesha%20png%2001.png" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/aida/ALJJyrCsv8hibac6ot2rOWsVTofnPnbqUhSpInPLrdk5i93Ih5mrOhxhTFvZ6pWs6LRZTZwnglr1o1PXqGfnSfXCGax5nEPOvZk3rNYh2pIsdLR-jFqYcgLAITQd7pFH7Dl4lAWdI9XjjFQYURy3sfxVzPiJukqvK1nVusfFlPBL37JQ_2v9KY-GVsveetA-d7__we_kcou052n7MsQedgvAzP7ffjiPWWJ4ZqNim8kt3GNFa1ixdfDO2A';" alt="श्री गणेश" class="w-full h-full object-contain" /></div>`;
+          symContainer.innerHTML = `<div class="w-14 h-14 rounded-full overflow-hidden bg-white shadow-sm p-0.5" style="border:2px solid ${tpl.secondary};"><img src="https://raw.githubusercontent.com/suyomsvlemitra/AI-Images/324e2ae7a2bd23b396f314b0b4d052a4a47c70be/ganesha%20png%2001.png" onerror="this.onerror=null;this.src='../../images/ganpati_royal.png';" alt="श्री गणेश" class="w-full h-full object-contain" /></div>`;
         } else if (state.symbol === "lineart") {
-          symContainer.innerHTML = `<div class="w-14 h-14 rounded-full overflow-hidden bg-white shadow-sm p-0.5" style="border:2px solid ${tpl.secondary};"><img crossorigin="anonymous" src="https://raw.githubusercontent.com/suyomsvlemitra/AI-Images/a31405f9f1588b59e64700a056b67f110d801f11/ganesha%20png%2002.png" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/aida/ALJJyrDhF8-9Y0g7oFz6LqgvK8OL0IrV9Rs9F0LsRn-Cl5Fc5lPPN7nra6S1IQ6Cia40ieUyeskUgWvrKr2pz22PkNzHJy-Eixb2eZBwRKRxJFq0lyevM2m5EDoic0-A7TTUPO6TpKqdQpjou1lNENSF9VbYFx-7dtCHvWY1C_TXzZ_AN4gt-ydIh67BMBDyQpUnhOl-D5kG4hljTidE5iKB4KJOqcn_W62vqUSV9pINmgLWq3dZJmM1Ut7m3A';" alt="श्री गणेश" class="w-full h-full object-contain" /></div>`;
+          symContainer.innerHTML = `<div class="w-14 h-14 rounded-full overflow-hidden bg-white shadow-sm p-0.5" style="border:2px solid ${tpl.secondary};"><img src="https://raw.githubusercontent.com/suyomsvlemitra/AI-Images/a31405f9f1588b59e64700a056b67f110d801f11/ganesha%20png%2002.png" onerror="this.onerror=null;this.src='../../images/ganpati_lineart.png';" alt="श्री गणेश" class="w-full h-full object-contain" /></div>`;
         } else if (state.symbol === "swastik") {
           symContainer.innerHTML = `<div class="w-12 h-12 rounded-full flex items-center justify-center font-display text-2xl bg-white" style="border:2px solid ${tpl.secondary}; color:${tpl.primary};">ॐ</div>`;
         } else if (state.symbol === "buddhist") {
@@ -1148,107 +1179,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         document.getElementById("theme-icon").textContent = isDark ? "light_mode" : "dark_mode";
       });
 
-      // Real Export & Print Handlers (PDF, PNG, JPG, PRINT)
-      function getSafeFileName() {
-        const nameInput = document.getElementById("input-fullName");
-        const raw = (nameInput && nameInput.value ? nameInput.value : "marathi-biodata").trim();
-        return raw.replace(/\s+/g, "_").slice(0, 40) || "marathi-biodata";
-      }
-
-      async function captureBiodataCanvas() {
-        const previewEl = document.getElementById("biodata-preview-outer");
-        const previewWrap = document.getElementById("editor-preview-panel");
-        const wasHidden = previewWrap && previewWrap.classList.contains("hidden");
-        if (wasHidden) {
-          previewWrap.classList.remove("hidden");
-          previewWrap.style.position = "fixed";
-          previewWrap.style.left = "-9999px";
-          previewWrap.style.top = "0";
-          previewWrap.style.width = "760px";
-        }
-        try {
-          if (document.fonts && document.fonts.ready) {
-            await document.fonts.ready;
-          }
-          const canvas = await window.html2canvas(previewEl, {
-            scale: 2,
-            useCORS: true,
-            allowTaint: true,
-            backgroundColor: null,
-          });
-          return canvas;
-        } finally {
-          if (wasHidden) {
-            previewWrap.classList.add("hidden");
-            previewWrap.style.position = "";
-            previewWrap.style.left = "";
-            previewWrap.style.top = "";
-            previewWrap.style.width = "";
-          }
-        }
-      }
-
+      // Action Toast
       document.querySelectorAll(".action-toast-btn").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const action = btn.getAttribute("data-action");
+        btn.addEventListener("click", () => {
           const banner = document.getElementById("action-status-banner");
-          const showStatus = (msg) => {
-            banner.textContent = msg;
-            banner.classList.remove("hidden");
-          };
-
-          if (action === "print") {
-            window.print();
-            return;
-          }
-
-          if (typeof window.html2canvas !== "function") {
-            showStatus("कृपया इंटरनेट कनेक्शन तपासा (Export लायब्ररी लोड झाली नाही).");
-            return;
-          }
-
-          try {
-            showStatus("तुमचा बायोडाटा तयार होत आहे, कृपया थोडा वेळ थांबा...");
-            const canvas = await captureBiodataCanvas();
-            const fileName = getSafeFileName();
-
-            if (action === "png") {
-              const link = document.createElement("a");
-              link.download = `${fileName}.png`;
-              link.href = canvas.toDataURL("image/png");
-              link.click();
-              showStatus("PNG फोटो यशस्वीरित्या डाउनलोड झाला!");
-            } else if (action === "jpg") {
-              const link = document.createElement("a");
-              link.download = `${fileName}.jpg`;
-              link.href = canvas.toDataURL("image/jpeg", 0.95);
-              link.click();
-              showStatus("JPG फोटो यशस्वीरित्या डाउनलोड झाला!");
-            } else if (action === "pdf") {
-              if (!window.jspdf || !window.jspdf.jsPDF) {
-                showStatus("PDF लायब्ररी लोड झाली नाही. कृपया पेज रिफ्रेश करा.");
-                return;
-              }
-              const { jsPDF } = window.jspdf;
-              const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
-              const pageW = pdf.internal.pageSize.getWidth();
-              const pageH = pdf.internal.pageSize.getHeight();
-              const imgH = (canvas.height * pageW) / canvas.width;
-              const imgData = canvas.toDataURL("image/png");
-              if (imgH <= pageH) {
-                pdf.addImage(imgData, "PNG", 0, 0, pageW, imgH);
-              } else {
-                const ratio = pageH / imgH;
-                const fitW = pageW * ratio;
-                pdf.addImage(imgData, "PNG", (pageW - fitW) / 2, 0, fitW, pageH);
-              }
-              pdf.save(`${fileName}.pdf`);
-              showStatus("PDF बायोडाटा यशस्वीरित्या डाउनलोड झाला!");
-            }
-          } catch (err) {
-            console.error(err);
-            showStatus("डाउनलोड करताना त्रुटी आली. कृपया पुन्हा प्रयत्न करा किंवा PRINT बटण वापरा.");
-          }
+          banner.textContent = "तुमचा बायोडाटा प्रिव्ह्यू तयार आहे! एक्सपोर्ट किंवा डाउनलोड करण्यासाठी वरील Stitch टूलबारमधील Download / Export पर्याय वापरा.";
+          banner.classList.remove("hidden");
         });
       });
 
@@ -1260,5 +1196,4 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"233546a3e6de49ffadddc855b72dd52e","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body></html>
