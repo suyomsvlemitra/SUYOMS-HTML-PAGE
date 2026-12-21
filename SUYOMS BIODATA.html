@@ -99,7 +99,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       background-image: radial-gradient(circle at 8px 8px, rgba(124, 45, 18, 0.14) 2px, transparent 2.5px);
       background-size: 16px 16px;
     }
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      body * { visibility: hidden !important; }
+      #editor-preview-panel {
+        display: block !important;
+      }
+      #biodata-preview-outer,
+      #biodata-preview-outer * {
+        visibility: visible !important;
+      }
+      #biodata-preview-outer {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+      }
+    }
   </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 <body class="min-h-[1024px] bg-light-background text-light-on-surface dark:bg-dark-background dark:text-dark-on-surface transition-colors duration-fast" data-stitch-vh="min-h-[1024px]===min-h-screen">
   <!-- Sticky Header -->
@@ -485,19 +506,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <!-- Bottom Export Hint Bar -->
           <div class="pt-3 border-t border-light-outline dark:border-dark-outline flex flex-wrap items-center justify-between gap-2">
-            <span class="text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">बायोडाटा डाउनलोड / प्रिंट करण्यासाठी स्टिच टूलबार वापरा</span>
+            <span class="text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">डाउनलोड व प्रिंट पर्याय:</span>
             <div class="flex flex-wrap gap-2">
-              <button type="button" data-action="preview-ready" class="action-toast-btn inline-flex items-center gap-1 px-3 h-8 rounded-md bg-primary text-on-primary text-label-md">
+              <button type="button" data-action="pdf" class="action-toast-btn inline-flex items-center gap-1 px-3 h-8 rounded-md bg-primary text-on-primary text-label-md">
                 <span class="material-symbols-outlined text-sm">picture_as_pdf</span>
-                <span>PDF तयार पहा</span>
+                <span>PDF</span>
               </button>
-              <button type="button" data-action="preview-ready" class="action-toast-btn inline-flex items-center gap-1 px-3 h-8 rounded-md border border-light-outline dark:border-dark-outline text-label-md hover:bg-light-surface-container">
+              <button type="button" data-action="png" class="action-toast-btn inline-flex items-center gap-1 px-3 h-8 rounded-md border border-light-outline dark:border-dark-outline text-label-md hover:bg-light-surface-container">
                 <span class="material-symbols-outlined text-sm">image</span>
-                <span>PNG प्रिव्ह्यू</span>
+                <span>PNG</span>
               </button>
-              <button type="button" data-action="preview-ready" class="action-toast-btn inline-flex items-center gap-1 px-3 h-8 rounded-md border border-light-outline dark:border-dark-outline text-label-md hover:bg-light-surface-container">
+              <button type="button" data-action="jpg" class="action-toast-btn inline-flex items-center gap-1 px-3 h-8 rounded-md border border-light-outline dark:border-dark-outline text-label-md hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-sm">photo</span>
+                <span>JPG</span>
+              </button>
+              <button type="button" data-action="print" class="action-toast-btn inline-flex items-center gap-1 px-3 h-8 rounded-md border border-light-outline dark:border-dark-outline text-label-md hover:bg-light-surface-container">
                 <span class="material-symbols-outlined text-sm">print</span>
-                <span>प्रिंट (Print)</span>
+                <span>PRINT</span>
               </button>
             </div>
           </div>
@@ -567,7 +592,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </footer>
 
-  <script data-stitch-original-script="6c18968165650bf1===../../images/ganpati_royal.png|||64178a638c3955ed===../../images/ganpati_lineart.png">
+  <script data-stitch-original-script="704cf3961b699145===../../images/ganpati_royal.png|||64178a638c3955ed===../../images/ganpati_lineart.png">
     (function () {
       const TEMPLATES = [
         { id: 1, name: "१. पैठणी शाही", desc: "पारंपरिक मरून व सोनेरी दुहेरी किनार", badge: "लोकप्रिय", bg: "#FDF8EE", primary: "#7C1D26", secondary: "#C59B27", text: "#231214", warli: false },
@@ -886,9 +911,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         // Symbol
         const symContainer = document.getElementById("preview-symbol-container");
         if (state.symbol === "royal") {
-          symContainer.innerHTML = `<div class="w-14 h-14 rounded-full overflow-hidden bg-white shadow-sm p-0.5" style="border:2px solid ${tpl.secondary};"><img src="https://raw.githubusercontent.com/suyomsvlemitra/AI-Images/324e2ae7a2bd23b396f314b0b4d052a4a47c70be/ganesha%20png%2001.png" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/aida/ALJJyrCTuAWqCVguyuVYGFBbDR_Laa58JoTASzDAdmeTDnyypEXrepCOlFjLiWHwz4pRyRZf_tToBfBPd-ZmiXZTYG16YGitOXCFovwdNfXIliNTxHQshEhgefnNeAZJVLohViyUMMg8gbNBE_DkGbLXFZr1c5DUWonswpDtHxZAE1FzbQXuAfj7KUWVjtNRHiixzTXB1jB-ZNhwID0q4HkGeE9xvsGcuuY6SGHf3RkwJ1bcVoG2NC_ncQ';" alt="श्री गणेश" class="w-full h-full object-contain" /></div>`;
+          symContainer.innerHTML = `<div class="w-14 h-14 rounded-full overflow-hidden bg-white shadow-sm p-0.5" style="border:2px solid ${tpl.secondary};"><img crossorigin="anonymous" src="https://raw.githubusercontent.com/suyomsvlemitra/AI-Images/324e2ae7a2bd23b396f314b0b4d052a4a47c70be/ganesha%20png%2001.png" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/aida/ALJJyrCsv8hibac6ot2rOWsVTofnPnbqUhSpInPLrdk5i93Ih5mrOhxhTFvZ6pWs6LRZTZwnglr1o1PXqGfnSfXCGax5nEPOvZk3rNYh2pIsdLR-jFqYcgLAITQd7pFH7Dl4lAWdI9XjjFQYURy3sfxVzPiJukqvK1nVusfFlPBL37JQ_2v9KY-GVsveetA-d7__we_kcou052n7MsQedgvAzP7ffjiPWWJ4ZqNim8kt3GNFa1ixdfDO2A';" alt="श्री गणेश" class="w-full h-full object-contain" /></div>`;
         } else if (state.symbol === "lineart") {
-          symContainer.innerHTML = `<div class="w-14 h-14 rounded-full overflow-hidden bg-white shadow-sm p-0.5" style="border:2px solid ${tpl.secondary};"><img src="https://raw.githubusercontent.com/suyomsvlemitra/AI-Images/a31405f9f1588b59e64700a056b67f110d801f11/ganesha%20png%2002.png" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/aida/ALJJyrDhF8-9Y0g7oFz6LqgvK8OL0IrV9Rs9F0LsRn-Cl5Fc5lPPN7nra6S1IQ6Cia40ieUyeskUgWvrKr2pz22PkNzHJy-Eixb2eZBwRKRxJFq0lyevM2m5EDoic0-A7TTUPO6TpKqdQpjou1lNENSF9VbYFx-7dtCHvWY1C_TXzZ_AN4gt-ydIh67BMBDyQpUnhOl-D5kG4hljTidE5iKB4KJOqcn_W62vqUSV9pINmgLWq3dZJmM1Ut7m3A';" alt="श्री गणेश" class="w-full h-full object-contain" /></div>`;
+          symContainer.innerHTML = `<div class="w-14 h-14 rounded-full overflow-hidden bg-white shadow-sm p-0.5" style="border:2px solid ${tpl.secondary};"><img crossorigin="anonymous" src="https://raw.githubusercontent.com/suyomsvlemitra/AI-Images/a31405f9f1588b59e64700a056b67f110d801f11/ganesha%20png%2002.png" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/aida/ALJJyrDhF8-9Y0g7oFz6LqgvK8OL0IrV9Rs9F0LsRn-Cl5Fc5lPPN7nra6S1IQ6Cia40ieUyeskUgWvrKr2pz22PkNzHJy-Eixb2eZBwRKRxJFq0lyevM2m5EDoic0-A7TTUPO6TpKqdQpjou1lNENSF9VbYFx-7dtCHvWY1C_TXzZ_AN4gt-ydIh67BMBDyQpUnhOl-D5kG4hljTidE5iKB4KJOqcn_W62vqUSV9pINmgLWq3dZJmM1Ut7m3A';" alt="श्री गणेश" class="w-full h-full object-contain" /></div>`;
         } else if (state.symbol === "swastik") {
           symContainer.innerHTML = `<div class="w-12 h-12 rounded-full flex items-center justify-center font-display text-2xl bg-white" style="border:2px solid ${tpl.secondary}; color:${tpl.primary};">ॐ</div>`;
         } else if (state.symbol === "buddhist") {
@@ -1123,12 +1148,107 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         document.getElementById("theme-icon").textContent = isDark ? "light_mode" : "dark_mode";
       });
 
-      // Action Toast
+      // Real Export & Print Handlers (PDF, PNG, JPG, PRINT)
+      function getSafeFileName() {
+        const nameInput = document.getElementById("input-fullName");
+        const raw = (nameInput && nameInput.value ? nameInput.value : "marathi-biodata").trim();
+        return raw.replace(/\s+/g, "_").slice(0, 40) || "marathi-biodata";
+      }
+
+      async function captureBiodataCanvas() {
+        const previewEl = document.getElementById("biodata-preview-outer");
+        const previewWrap = document.getElementById("editor-preview-panel");
+        const wasHidden = previewWrap && previewWrap.classList.contains("hidden");
+        if (wasHidden) {
+          previewWrap.classList.remove("hidden");
+          previewWrap.style.position = "fixed";
+          previewWrap.style.left = "-9999px";
+          previewWrap.style.top = "0";
+          previewWrap.style.width = "760px";
+        }
+        try {
+          if (document.fonts && document.fonts.ready) {
+            await document.fonts.ready;
+          }
+          const canvas = await window.html2canvas(previewEl, {
+            scale: 2,
+            useCORS: true,
+            allowTaint: true,
+            backgroundColor: null,
+          });
+          return canvas;
+        } finally {
+          if (wasHidden) {
+            previewWrap.classList.add("hidden");
+            previewWrap.style.position = "";
+            previewWrap.style.left = "";
+            previewWrap.style.top = "";
+            previewWrap.style.width = "";
+          }
+        }
+      }
+
       document.querySelectorAll(".action-toast-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
+        btn.addEventListener("click", async () => {
+          const action = btn.getAttribute("data-action");
           const banner = document.getElementById("action-status-banner");
-          banner.textContent = "तुमचा बायोडाटा प्रिव्ह्यू तयार आहे! एक्सपोर्ट किंवा डाउनलोड करण्यासाठी वरील Stitch टूलबारमधील Download / Export पर्याय वापरा.";
-          banner.classList.remove("hidden");
+          const showStatus = (msg) => {
+            banner.textContent = msg;
+            banner.classList.remove("hidden");
+          };
+
+          if (action === "print") {
+            window.print();
+            return;
+          }
+
+          if (typeof window.html2canvas !== "function") {
+            showStatus("कृपया इंटरनेट कनेक्शन तपासा (Export लायब्ररी लोड झाली नाही).");
+            return;
+          }
+
+          try {
+            showStatus("तुमचा बायोडाटा तयार होत आहे, कृपया थोडा वेळ थांबा...");
+            const canvas = await captureBiodataCanvas();
+            const fileName = getSafeFileName();
+
+            if (action === "png") {
+              const link = document.createElement("a");
+              link.download = `${fileName}.png`;
+              link.href = canvas.toDataURL("image/png");
+              link.click();
+              showStatus("PNG फोटो यशस्वीरित्या डाउनलोड झाला!");
+            } else if (action === "jpg") {
+              const link = document.createElement("a");
+              link.download = `${fileName}.jpg`;
+              link.href = canvas.toDataURL("image/jpeg", 0.95);
+              link.click();
+              showStatus("JPG फोटो यशस्वीरित्या डाउनलोड झाला!");
+            } else if (action === "pdf") {
+              if (!window.jspdf || !window.jspdf.jsPDF) {
+                showStatus("PDF लायब्ररी लोड झाली नाही. कृपया पेज रिफ्रेश करा.");
+                return;
+              }
+              const { jsPDF } = window.jspdf;
+              const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+              const pageW = pdf.internal.pageSize.getWidth();
+              const pageH = pdf.internal.pageSize.getHeight();
+              const imgH = (canvas.height * pageW) / canvas.width;
+              const imgData = canvas.toDataURL("image/png");
+              if (imgH <= pageH) {
+                pdf.addImage(imgData, "PNG", 0, 0, pageW, imgH);
+              } else {
+                const ratio = pageH / imgH;
+                const fitW = pageW * ratio;
+                pdf.addImage(imgData, "PNG", (pageW - fitW) / 2, 0, fitW, pageH);
+              }
+              pdf.save(`${fileName}.pdf`);
+              showStatus("PDF बायोडाटा यशस्वीरित्या डाउनलोड झाला!");
+            }
+          } catch (err) {
+            console.error(err);
+            showStatus("डाउनलोड करताना त्रुटी आली. कृपया पुन्हा प्रयत्न करा किंवा PRINT बटण वापरा.");
+          }
         });
       });
 
@@ -1140,4 +1260,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"233546a3e6de49ffadddc855b72dd52e","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body></html>
