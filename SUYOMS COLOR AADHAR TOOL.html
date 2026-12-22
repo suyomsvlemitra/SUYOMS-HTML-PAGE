@@ -4751,7 +4751,7 @@
             hideMessages();
         }
 
-        // Detect Front & Back card bounding boxes on rendered A4 e-Aadhaar page canvas
+        // Detect Front & Back card bounding boxes on rendered e-Aadhaar page canvas (A4, Letter, or any margin/scale)
         function detectCardBounds(pageCanvas) {
             const w = pageCanvas.width;
             const h = pageCanvas.height;
@@ -4763,72 +4763,106 @@
                 return imgData[idx] < 180 && imgData[idx + 1] < 180 && imgData[idx + 2] < 180;
             }
 
-            // Standard UIDAI e-Aadhaar A4 card section is in the bottom third: y ~ 67.5% to 89.5%
-            // Let's find the horizontal black outer border lines and vertical center scissors line
-            const scanYStart = Math.floor(h * 0.65);
-            const scanYEnd = Math.floor(h * 0.92);
-
-            // Find the bottom black border line (strong horizontal dark line near y ~ 88.5%)
-            let bottomBorderY = Math.floor(h * 0.885);
-            for (let y = Math.floor(h * 0.91); y >= Math.floor(h * 0.84); y--) {
-                let darkCnt = 0;
-                for (let x = Math.floor(w * 0.10); x <= Math.floor(w * 0.90); x += 4) {
-                    if (isDark(x, y)) darkCnt += 4;
+            function rowDarkRatio(y, xStart, xEnd, step) {
+                let darkCnt = 0, total = 0;
+                for (let x = xStart; x <= xEnd; x += step) {
+                    total++;
+                    if (isDark(x, y)) darkCnt++;
                 }
-                if (darkCnt > w * 0.65) {
+                return total > 0 ? darkCnt / total : 0;
+            }
+
+            function colDarkRatio(x, yStart, yEnd, step) {
+                let darkCnt = 0, total = 0;
+                for (let y = yStart; y <= yEnd; y += step) {
+                    total++;
+                    if (isDark(x, y)) darkCnt++;
+                }
+                return total > 0 ? darkCnt / total : 0;
+            }
+
+            const xScanStart = Math.floor(w * 0.12);
+            const xScanEnd = Math.floor(w * 0.88);
+            const yMinSearch = Math.floor(h * 0.72);
+
+            // 1. Find the bottom solid black border line (works for both A4 ~88.5% and Letter ~92.6%)
+            let bottomBorderY = Math.floor(h * 0.885);
+            for (let y = Math.floor(h * 0.98); y >= yMinSearch; y--) {
+                if (rowDarkRatio(y, xScanStart, xScanEnd, 4) > 0.65) {
                     bottomBorderY = y;
                     break;
                 }
             }
-
-            // Find the horizontal dashed scissors line (near y ~ 68.3%, or ~20% of page height above bottomBorderY)
-            // Standard CR80 aspect ratio on UIDAI e-Aadhaar: card height is ~20.3% of A4 height
-            const expectedCardH = Math.floor(h * 0.197);
-            let topCutY = bottomBorderY - expectedCardH;
-
-            // Refine topCutY by looking for the dashed scissors line (skip solid red/black top borders)
-            for (let y = Math.max(scanYStart, topCutY - Math.floor(h * 0.012)); y <= topCutY + Math.floor(h * 0.018); y++) {
-                let darkCnt = 0;
-                for (let x = Math.floor(w * 0.10); x <= Math.floor(w * 0.90); x += 3) {
-                    const idx = (y * w + x) * 4;
-                    // Dashed line is neutral dark gray/black, not red
-                    if (imgData[idx] < 120 && imgData[idx + 1] < 120 && imgData[idx + 2] < 120) darkCnt += 3;
-                }
-                if (darkCnt > w * 0.14 && darkCnt < w * 0.55) {
-                    topCutY = y + Math.floor(h * 0.003);
-                    break;
-                }
+            // Step up to the top edge of the bottom border line
+            while (bottomBorderY > yMinSearch && rowDarkRatio(bottomBorderY - 1, xScanStart, xScanEnd, 4) > 0.65) {
+                bottomBorderY--;
             }
 
-            // Find left outer border (around x ~ 5.2%), right outer border (around x ~ 94.8%)
+            // 2. Find left, right, and center solid vertical borders inside the card height
+            const vy1 = Math.max(0, bottomBorderY - Math.floor(h * 0.16));
+            const vy2 = Math.max(vy1 + 10, bottomBorderY - Math.max(10, Math.floor(h * 0.005)));
+            const xPad = Math.max(2, Math.floor(w * 0.002));
+
             let leftBorderX = Math.floor(w * 0.053);
-            for (let x = Math.floor(w * 0.03); x <= Math.floor(w * 0.09); x++) {
-                let darkCnt = 0;
-                for (let y = topCutY + 20; y <= bottomBorderY - 20; y += 4) {
-                    if (isDark(x, y)) darkCnt += 4;
-                }
-                if (darkCnt > (bottomBorderY - topCutY) * 0.60) {
-                    leftBorderX = x + Math.max(8, Math.floor(w * 0.004));
+            for (let x = Math.floor(w * 0.02); x <= Math.floor(w * 0.15); x++) {
+                if (colDarkRatio(x, vy1, vy2, 4) > 0.70) {
+                    while (x + 1 <= Math.floor(w * 0.15) && colDarkRatio(x + 1, vy1, vy2, 4) > 0.70) x++;
+                    leftBorderX = x + xPad;
                     break;
                 }
             }
 
             let rightBorderX = Math.floor(w * 0.947);
-            for (let x = Math.floor(w * 0.97); x >= Math.floor(w * 0.91); x--) {
-                let darkCnt = 0;
-                for (let y = topCutY + 20; y <= bottomBorderY - 20; y += 4) {
-                    if (isDark(x, y)) darkCnt += 4;
-                }
-                if (darkCnt > (bottomBorderY - topCutY) * 0.60) {
-                    rightBorderX = x - Math.max(8, Math.floor(w * 0.004));
+            for (let x = Math.floor(w * 0.98); x >= Math.floor(w * 0.85); x--) {
+                if (colDarkRatio(x, vy1, vy2, 4) > 0.70) {
+                    while (x - 1 >= Math.floor(w * 0.85) && colDarkRatio(x - 1, vy1, vy2, 4) > 0.70) x--;
+                    rightBorderX = x - xPad;
                     break;
                 }
             }
 
-            // Center vertical divider is at x ~ 50% (between 49.0% and 51.0%)
-            const frontRightX = Math.floor(w * 0.489);
-            const backLeftX = Math.floor(w * 0.511);
-            const cardH = Math.max(Math.floor(h * 0.17), bottomBorderY - topCutY - Math.max(6, Math.floor(h * 0.003)));
+            let frontRightX = Math.floor(w * 0.489);
+            for (let x = Math.floor(w * 0.498); x >= Math.floor(w * 0.46); x--) {
+                if (colDarkRatio(x, vy1, vy2, 4) > 0.70) {
+                    while (x - 1 >= Math.floor(w * 0.46) && colDarkRatio(x - 1, vy1, vy2, 4) > 0.70) x--;
+                    frontRightX = x - xPad;
+                    break;
+                }
+            }
+
+            let backLeftX = Math.floor(w * 0.511);
+            for (let x = Math.floor(w * 0.502); x <= Math.floor(w * 0.54); x++) {
+                if (colDarkRatio(x, vy1, vy2, 4) > 0.70) {
+                    while (x + 1 <= Math.floor(w * 0.54) && colDarkRatio(x + 1, vy1, vy2, 4) > 0.70) x++;
+                    backLeftX = x + xPad;
+                    break;
+                }
+            }
+
+            // 3. Compute expected card height from actual card width using CR80 aspect ratio (85.6 / 53.98 = 1.5858)
+            const cardW = Math.max(100, frontRightX - leftBorderX);
+            const expectedCardH = Math.round(cardW / 1.5858);
+            let topCutY = bottomBorderY - expectedCardH;
+
+            // Refine topCutY by looking for the horizontal dashed scissors line within +/- 1.2% of page height
+            const searchMin = Math.max(Math.floor(h * 0.60), topCutY - Math.floor(h * 0.012));
+            const searchMax = Math.min(bottomBorderY - Math.floor(h * 0.14), topCutY + Math.floor(h * 0.012));
+            for (let y = searchMin; y <= searchMax; y++) {
+                let darkCnt = 0, total = 0;
+                for (let x = xScanStart; x <= xScanEnd; x += 3) {
+                    total++;
+                    const idx = (y * w + x) * 4;
+                    if (imgData[idx] < 120 && imgData[idx + 1] < 120 && imgData[idx + 2] < 120) darkCnt++;
+                }
+                const ratio = total > 0 ? darkCnt / total : 0;
+                if (ratio > 0.14 && ratio < 0.65) {
+                    topCutY = y + Math.max(2, Math.floor(h * 0.0025));
+                    break;
+                }
+            }
+
+            const bottomPad = Math.max(2, Math.floor(h * 0.0015));
+            const cardH = Math.max(Math.floor(h * 0.15), (bottomBorderY - bottomPad) - topCutY);
 
             return {
                 frontBox: { x: leftBorderX, y: topCutY, w: frontRightX - leftBorderX, h: cardH },
@@ -4863,7 +4897,7 @@
             ctx.imageSmoothingQuality = 'high';
             ctx.drawImage(baseCanvas, 0, 0, dims.w, dims.h);
 
-            // Relocate dates to match official PVC Aadhaar layout:
+            // Relocate dates to match official PVC Aadhaar layout (only when Issue Date is on Front right & Back left is empty):
             // - Move Issue Date (Front right) -> Front left (replacing Download Date)
             // - Move Download Date (Front left) -> Back left margin
             if (isFront) {
@@ -4872,35 +4906,60 @@
                 const issueW = Math.floor(dims.w * 0.036);
                 const issueH = Math.floor(dims.h * 0.400);
 
-                const issueStrip = document.createElement('canvas');
-                issueStrip.width = issueW;
-                issueStrip.height = issueH;
-                issueStrip.getContext('2d').drawImage(canvas, issueX, issueY, issueW, issueH, 0, 0, issueW, issueH);
+                // Check upper portion (y: 26.5%..45%) above any red box to confirm vertical Issue Date actually exists
+                const checkH = Math.max(4, Math.floor(dims.h * 0.185));
+                const checkData = ctx.getImageData(issueX, issueY, issueW, checkH).data;
+                let issueDark = 0;
+                for (let k = 0; k < checkData.length; k += 4) {
+                    if (checkData[k] < 160 && checkData[k + 1] < 160 && checkData[k + 2] < 160) issueDark++;
+                }
+                const hasRightIssueDate = (issueDark / (issueW * checkH)) > 0.015;
 
-                // Clear original Download Date (left) & Issue Date (right)
-                ctx.fillStyle = '#ffffff';
-                ctx.fillRect(Math.floor(dims.w * 0.015), Math.floor(dims.h * 0.205), Math.floor(dims.w * 0.032), Math.floor(dims.h * 0.500));
-                ctx.fillRect(issueX - 2, issueY - 2, issueW + 4, issueH + 4);
+                if (hasRightIssueDate) {
+                    const issueStrip = document.createElement('canvas');
+                    issueStrip.width = issueW;
+                    issueStrip.height = issueH;
+                    issueStrip.getContext('2d').drawImage(canvas, issueX, issueY, issueW, issueH, 0, 0, issueW, issueH);
 
-                // Paste Issue Date on Front left next to main photo
-                ctx.drawImage(issueStrip, Math.floor(dims.w * 0.018), Math.floor(dims.h * 0.215));
+                    // Clear original Download Date (left) & Issue Date (right)
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(Math.floor(dims.w * 0.015), Math.floor(dims.h * 0.205), Math.floor(dims.w * 0.032), Math.floor(dims.h * 0.500));
+                    ctx.fillRect(issueX - 2, issueY - 2, issueW + 4, issueH + 4);
+
+                    // Paste Issue Date on Front left next to main photo
+                    ctx.drawImage(issueStrip, Math.floor(dims.w * 0.018), Math.floor(dims.h * 0.215));
+                }
             } else if (typeof baseFrontCanvas !== 'undefined' && baseFrontCanvas) {
-                // Draw Download Date from Front left onto Back far-left margin (x: 0.2%..1.8%)
-                const dlX = Math.floor(baseFrontCanvas.width * 0.018);
-                const dlY = Math.floor(baseFrontCanvas.height * 0.210);
-                const dlW = Math.floor(baseFrontCanvas.width * 0.024);
-                const dlH = Math.floor(baseFrontCanvas.height * 0.485);
-                ctx.drawImage(
-                    baseFrontCanvas,
-                    dlX, dlY, dlW, dlH,
-                    Math.floor(dims.w * 0.002), Math.floor(dims.h * 0.220),
-                    Math.floor(dims.w * 0.013), Math.floor(dims.h * 0.390)
-                );
+                // Only draw Download Date from Front left onto Back far-left if Back left doesn't already have "Details as on:" text
+                const blX = Math.floor(dims.w * 0.005);
+                const blY = Math.floor(dims.h * 0.220);
+                const blW = Math.floor(dims.w * 0.030);
+                const blH = Math.floor(dims.h * 0.430);
+                const blData = ctx.getImageData(blX, blY, blW, blH).data;
+                let blDark = 0;
+                for (let k = 0; k < blData.length; k += 4) {
+                    if (blData[k] < 160 && blData[k + 1] < 160 && blData[k + 2] < 160) blDark++;
+                }
+                const hasBackLeftDate = (blDark / (blW * blH)) > 0.010;
+
+                if (!hasBackLeftDate) {
+                    // Draw Download Date from Front left onto Back far-left margin (x: 0.2%..1.8%)
+                    const dlX = Math.floor(baseFrontCanvas.width * 0.018);
+                    const dlY = Math.floor(baseFrontCanvas.height * 0.210);
+                    const dlW = Math.floor(baseFrontCanvas.width * 0.024);
+                    const dlH = Math.floor(baseFrontCanvas.height * 0.485);
+                    ctx.drawImage(
+                        baseFrontCanvas,
+                        dlX, dlY, dlW, dlH,
+                        Math.floor(dims.w * 0.002), Math.floor(dims.h * 0.220),
+                        Math.floor(dims.w * 0.013), Math.floor(dims.h * 0.390)
+                    );
+                }
 
                 // First shift BOTH Marathi पत्ता and English Address slightly down (+2.0%)
-                const bothX = Math.floor(dims.w * 0.016);
+                const bothX = Math.floor(dims.w * 0.035);
                 const bothY = Math.floor(dims.h * 0.172);
-                const bothW = Math.floor(dims.w * 0.560);
+                const bothW = Math.floor(dims.w * 0.541);
                 const bothH = Math.floor(dims.h * 0.380);
                 const bothShiftY = Math.floor(dims.h * 0.020);
                 const bothStrip = document.createElement('canvas');
@@ -4912,9 +4971,9 @@
                 ctx.drawImage(bothStrip, bothX, bothY + bothShiftY);
 
                 // Keep the exact same gap between Marathi पत्ता and English Address
-                const addrX = Math.floor(dims.w * 0.016);
+                const addrX = Math.floor(dims.w * 0.035);
                 const addrY = Math.floor(dims.h * 0.335) + bothShiftY;
-                const addrW = Math.floor(dims.w * 0.560);
+                const addrW = Math.floor(dims.w * 0.541);
                 const addrH = Math.floor(dims.h * 0.215);
                 const addrShiftY = Math.floor(dims.h * 0.032);
                 const addrStrip = document.createElement('canvas');
@@ -4985,26 +5044,40 @@
                 }
             }
 
-            // Dynamically detect exact QR Code box on Back (x: 58%..98%, y: 18%..80%) + symmetrical white border
+            // Dynamically detect exact QR Code box on Back (x: 58%..98%, y: 18%..77%) + symmetrical white border on all 4 sides
             let qxMin = Math.floor(dims.w * 0.645), qxMax = Math.floor(dims.w * 0.965);
             let qyMin = Math.floor(dims.h * 0.200), qyMax = Math.floor(dims.h * 0.775);
             if (!isFront) {
-                let qMinX = dims.w, qMaxX = 0, qMinY = dims.h, qMaxY = 0;
                 const sx1 = Math.floor(dims.w * 0.580), sx2 = Math.floor(dims.w * 0.985);
-                const sy1 = Math.floor(dims.h * 0.185), sy2 = Math.floor(dims.h * 0.790);
-                for (let y = sy1; y <= sy2; y += 2) {
-                    for (let x = sx1; x <= sx2; x += 2) {
+                const sy1 = Math.floor(dims.h * 0.185), sy2 = Math.floor(dims.h * 0.770);
+                const colCounts = new Int32Array(sx2 - sx1 + 1);
+                const rowCounts = new Int32Array(sy2 - sy1 + 1);
+                for (let y = sy1; y <= sy2; y++) {
+                    for (let x = sx1; x <= sx2; x++) {
                         const idx = (y * dims.w + x) * 4;
                         if (d[idx] < 100 && d[idx + 1] < 100 && d[idx + 2] < 100) {
-                            if (x < qMinX) qMinX = x;
-                            if (x > qMaxX) qMaxX = x;
-                            if (y < qMinY) qMinY = y;
-                            if (y > qMaxY) qMaxY = y;
+                            colCounts[x - sx1]++;
+                            rowCounts[y - sy1]++;
                         }
                     }
                 }
+                const minColH = Math.floor((sy2 - sy1) * 0.12);
+                const minRowW = Math.floor((sx2 - sx1) * 0.12);
+                let qMinX = sx2, qMaxX = sx1, qMinY = sy2, qMaxY = sy1;
+                for (let x = sx1; x <= sx2; x++) {
+                    if (colCounts[x - sx1] >= minColH) {
+                        if (x < qMinX) qMinX = x;
+                        if (x > qMaxX) qMaxX = x;
+                    }
+                }
+                for (let y = sy1; y <= sy2; y++) {
+                    if (rowCounts[y - sy1] >= minRowW) {
+                        if (y < qMinY) qMinY = y;
+                        if (y > qMaxY) qMaxY = y;
+                    }
+                }
                 if (qMaxX - qMinX > dims.w * 0.12 && qMaxY - qMinY > dims.h * 0.25) {
-                    const pad = Math.max(12, Math.floor(dims.w * 0.014));
+                    const pad = Math.max(10, Math.floor(dims.w * 0.012));
                     qxMin = Math.max(0, qMinX - pad);
                     qxMax = Math.min(dims.w - 1, qMaxX + pad);
                     qyMin = Math.max(0, qMinY - pad);
