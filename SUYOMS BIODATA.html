@@ -79,6 +79,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700;800&amp;family=Rozha+One&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <style>
     .material-symbols-outlined {
       display: inline-block;
@@ -151,29 +153,50 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       background-image: radial-gradient(circle at 8px 8px, rgba(110, 16, 24, 0.16) 2px, transparent 2.5px);
       background-size: 16px 16px;
     }
-  </style>
-
-
-  <script>
-  // राईट क्लिक डिसेबल करणे
-  document.addEventListener('contextmenu', function(e) {
-    e.preventDefault();
-    alert('या वेबसाईटवर राईट क्लिक करण्याची परवानगी नाही!'); // हवं असल्यास हा मेसेज काढू शकता
-  });
-
-  // डेव्हलपर टूल्स आणि शॉर्टकट कीज ब्लॉक करणे (F12, Ctrl+U, Ctrl+Shift+I, इत्यादी)
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'F12' || 
-        (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) || 
-        (e.ctrlKey && e.key === 'U')) {
-      e.preventDefault();
-      return false;
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 8mm;
+      }
+      html, body {
+        background: #FFFFFF !important;
+        background-image: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body > header,
+      body > footer,
+      main > section:not(#biodata-editor),
+      #biodata-editor > div:first-child,
+      #editor-form-panel,
+      #editor-preview-panel > div:first-child,
+      .lg\:hidden {
+        display: none !important;
+      }
+      main,
+      #biodata-editor {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      #biodata-editor > .grid {
+        display: block !important;
+      }
+      #editor-preview-panel {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      #biodata-preview-outer {
+        box-shadow: none !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
     }
-  });
-</script>
-
-
-  
+  </style>
 </head>
 <body class="min-h-[884px] bg-light-background text-light-on-surface dark:bg-dark-background dark:text-dark-on-surface transition-colors duration-fast" data-stitch-vh="min-h-[884px]===min-h-screen">
   <!-- Sticky Header -->
@@ -1201,12 +1224,125 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         document.getElementById("theme-icon").textContent = isDark ? "light_mode" : "dark_mode";
       });
 
-      // Action Toast
+      // Export (PDF, PNG, JPG) & Print
+      function getExportFileName(ext) {
+        const rawName = (state.name || "marathi-biodata").trim();
+        const safeName = rawName.replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, "-") || "marathi-biodata";
+        return `${safeName}-biodata.${ext}`;
+      }
+
+      async function captureBiodataCanvas() {
+        if (typeof window.html2canvas !== "function") {
+          throw new Error("html2canvas library not loaded");
+        }
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+        const source = document.getElementById("biodata-preview-outer");
+        const wrapper = document.createElement("div");
+        wrapper.style.position = "fixed";
+        wrapper.style.left = "-9999px";
+        wrapper.style.top = "0";
+        wrapper.style.width = "794px";
+        wrapper.style.zIndex = "-1";
+        wrapper.style.background = "#FFFFFF";
+        const clone = source.cloneNode(true);
+        clone.style.width = "794px";
+        clone.style.margin = "0";
+        const imgPromises = [];
+        clone.querySelectorAll("img").forEach((img) => {
+          const src = img.getAttribute("src") || "";
+          if (src && !src.startsWith("data:")) {
+            img.setAttribute("crossorigin", "anonymous");
+          }
+          if (!img.complete) {
+            imgPromises.push(new Promise((res) => {
+              img.addEventListener("load", res, { once: true });
+              img.addEventListener("error", res, { once: true });
+              setTimeout(res, 3000);
+            }));
+          }
+        });
+        wrapper.appendChild(clone);
+        document.body.appendChild(wrapper);
+        try {
+          if (imgPromises.length) {
+            await Promise.all(imgPromises);
+          }
+          const tpl = TEMPLATES.find((t) => t.id === state.templateId) || TEMPLATES[0];
+          const canvas = await window.html2canvas(clone, {
+            scale: 2,
+            useCORS: true,
+            allowTaint: false,
+            backgroundColor: tpl.bg || "#FFFFFF",
+            logging: false
+          });
+          return canvas;
+        } finally {
+          document.body.removeChild(wrapper);
+        }
+      }
+
+      function triggerDownload(dataUrl, filename) {
+        const link = document.createElement("a");
+        link.href = dataUrl;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+
       document.querySelectorAll(".action-toast-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
+        btn.addEventListener("click", async () => {
+          const action = btn.getAttribute("data-action");
           const banner = document.getElementById("action-status-banner");
-          banner.textContent = "तुमचा बायोडाटा प्रिव्ह्यू तयार आहे! एक्सपोर्ट किंवा डाउनलोड करण्यासाठी वरील Stitch टूलबारमधील Download / Export पर्याय वापरा.";
-          banner.classList.remove("hidden");
+          const showBanner = (msg) => {
+            banner.textContent = msg;
+            banner.classList.remove("hidden");
+          };
+
+          if (action === "print") {
+            showBanner("प्रिंट संवाद (Print Dialog) उघडत आहे...");
+            window.print();
+            return;
+          }
+
+          showBanner(`${action.toUpperCase()} फाईल तयार होत आहे, कृपया थोडा वेळ थांबा...`);
+          try {
+            const canvas = await captureBiodataCanvas();
+            if (action === "png") {
+              const dataUrl = canvas.toDataURL("image/png");
+              triggerDownload(dataUrl, getExportFileName("png"));
+              showBanner("PNG फाईल यशस्वीरित्या डाउनलोड झाली आहे!");
+            } else if (action === "jpg") {
+              const dataUrl = canvas.toDataURL("image/jpeg", 0.95);
+              triggerDownload(dataUrl, getExportFileName("jpg"));
+              showBanner("JPG फाईल यशस्वीरित्या डाउनलोड झाली आहे!");
+            } else if (action === "pdf") {
+              if (!window.jspdf || !window.jspdf.jsPDF) {
+                throw new Error("jsPDF library not loaded");
+              }
+              const { jsPDF } = window.jspdf;
+              const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+              const pageW = pdf.internal.pageSize.getWidth();
+              const pageH = pdf.internal.pageSize.getHeight();
+              const margin = 8;
+              const maxW = pageW - margin * 2;
+              const maxH = pageH - margin * 2;
+              const ratio = Math.min(maxW / canvas.width, maxH / canvas.height);
+              const imgW = canvas.width * ratio;
+              const imgH = canvas.height * ratio;
+              const x = (pageW - imgW) / 2;
+              const y = margin;
+              const imgData = canvas.toDataURL("image/jpeg", 0.95);
+              pdf.addImage(imgData, "JPEG", x, y, imgW, imgH);
+              pdf.save(getExportFileName("pdf"));
+              showBanner("PDF फाईल यशस्वीरित्या डाउनलोड झाली आहे!");
+            }
+          } catch (err) {
+            console.error("Export error:", err);
+            showBanner("फाईल डाउनलोड करताना अडचण आली. कृपया इंटरनेट कनेक्शन तपासा किंवा PRINT -> Save as PDF पर्याय वापरा.");
+          }
         });
       });
 
