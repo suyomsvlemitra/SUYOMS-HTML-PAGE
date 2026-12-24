@@ -1,4 +1,25 @@
-<!DOCTYPE html><html lang="mr"><head></head><body><div class="separator" style="clear: both; display: none;">
+<!DOCTYPE html><html lang="mr"><head>
+
+  <script>
+  // राईट क्लिक डिसेबल करणे
+  document.addEventListener('contextmenu', function(e) {
+    e.preventDefault();
+    alert('या वेबसाईटवर राईट क्लिक करण्याची परवानगी नाही!'); // हवं असल्यास हा मेसेज काढू शकता
+  });
+
+  // डेव्हलपर टूल्स आणि शॉर्टकट कीज ब्लॉक करणे (F12, Ctrl+U, Ctrl+Shift+I, इत्यादी)
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'F12' || 
+        (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) || 
+        (e.ctrlKey && e.key === 'U')) {
+      e.preventDefault();
+      return false;
+    }
+  });
+</script>
+
+  
+</head><body><div class="separator" style="clear: both; display: none;">
   <a href="https://www.suyoms.com/p/subscribe-plan.html" style="display: block; padding: 1em 0; text-align: center;">
     <img alt border="0" width="320" data-original-height="871" data-original-width="1040" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhF5kmnwmh7UgGY9l_NXcxz0l2enaGaRtwKPzyU05Vc9iKLyLD3u2deb2D5QuPZPo_DTFMyRXVUP23rei17p9Dwa4VRay4r9A22qTVlkFXyQ2x-Y7sqzfQ3Swdn7KBvLfdlcKCrjgUuD9tp-9hgJWlb27zYKY4NEUFNfoKzTz8e4znfZhj51wiL1cDFFj_x/s1600/android-chrome-512x512.png">
   </a>
