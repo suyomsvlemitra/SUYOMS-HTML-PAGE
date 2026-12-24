@@ -529,7 +529,40 @@
         .suyoms-sub-qr-scope .qr-subtitle {
             font-size: 13px;
             color: var(--text-muted);
-            margin-bottom: 22px;
+            margin-bottom: 16px;
+        }
+
+        .suyoms-sub-qr-scope .qr-plan-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .suyoms-sub-qr-scope .qr-plan-tab {
+            background: #FFF9EC;
+            color: #6E1018;
+            border: 1.5px solid #E2B86B;
+            border-radius: 50px;
+            padding: 7px 16px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .suyoms-sub-qr-scope .qr-plan-tab:hover {
+            transform: translateY(-1px);
+            border-color: #6E1018;
+        }
+
+        .suyoms-sub-qr-scope .qr-plan-tab.active-qr-tab {
+            background: linear-gradient(135deg, #4E0A10, #6E1018);
+            color: #FFD426;
+            border-color: #E2B86B;
+            box-shadow: 0 4px 12px rgba(78, 10, 16, 0.22);
         }
 
         .suyoms-sub-qr-scope .qr-grid-3col {
@@ -1107,7 +1140,7 @@
             <div class="plans-grid-3col">
 
                 <!-- प्लॅन १: डेमो प्लॅन -->
-                <div class="plan-card" id="planCard-demo" onmouseenter="previewPlan('demo', 199)" onclick="event.stopPropagation(); selectPlan('demo', 199)">
+                <div class="plan-card" id="planCard-demo" onclick="event.stopPropagation(); selectPlan('demo', 199)">
                     <div>
                         <span class="plan-ribbon">सुरुवातीसाठी उत्तम</span>
                         <h2 class="plan-name">डेमो प्लॅन</h2>
@@ -1131,7 +1164,7 @@
                 </div>
 
                 <!-- प्लॅन २: बेस्ट प्लॅन -->
-                <div class="plan-card popular-plan selected-plan-card" id="planCard-best" onmouseenter="previewPlan('best', 999)" onclick="event.stopPropagation(); selectPlan('best', 999)">
+                <div class="plan-card popular-plan selected-plan-card" id="planCard-best" onclick="event.stopPropagation(); selectPlan('best', 999)">
                     <div>
                         <span class="plan-ribbon"><i class="fa-solid fa-fire"></i> सर्वाधिक लोकप्रिय निवड</span>
                         <h2 class="plan-name">बेस्ट प्लॅन</h2>
@@ -1155,7 +1188,7 @@
                 </div>
 
                 <!-- प्लॅन ३: बचत प्लॅन -->
-                <div class="plan-card" id="planCard-bachat" onmouseenter="previewPlan('bachat', 1499)" onclick="event.stopPropagation(); selectPlan('bachat', 1499)">
+                <div class="plan-card" id="planCard-bachat" onclick="event.stopPropagation(); selectPlan('bachat', 1499)">
                     <div>
                         <span class="plan-ribbon">जास्तीत जास्त बचत</span>
                         <h2 class="plan-name">बचत प्लॅन</h2>
@@ -1181,7 +1214,7 @@
             </div>
 
             <!-- १ वर्ष अपडेट (रिनिव्ह) प्लॅन ₹९९९/- विशेष पट्टी -->
-            <div class="renewal-callout-strip" onmouseenter="previewPlan('renew', 999)">
+            <div class="renewal-callout-strip" id="planCard-renew" onclick="selectPlan('renew', 999)">
                 <div class="renewal-info">
                     <div class="renewal-icon">
                         <i class="fa-solid fa-arrows-rotate"></i>
@@ -1260,6 +1293,13 @@
             <span class="qr-badge-step"><i class="fa-solid fa-wallet"></i> पायरी १: प्लॅननुसार पेमेंट करा</span>
             <h2 class="qr-title">आपल्या प्लॅनचा QR कोड स्कॅन करून पेमेंट करा</h2>
             <p class="qr-subtitle">गुगल पे, फोन पे, पेटीएम, भीम किंवा कोणत्याही UPI ॲपवरून स्कॅन करून सुरक्षित पेमेंट करा</p>
+
+            <!-- QR प्लॅन निवड टॅब्स -->
+            <div class="qr-plan-tabs">
+                <button type="button" class="qr-plan-tab" id="qrTab-199" onclick="switchQrPlan('demo', 199)">डेमो प्लॅन (₹१९९)</button>
+                <button type="button" class="qr-plan-tab active-qr-tab" id="qrTab-999" onclick="switchQrPlan('best', 999)">बेस्ट / रिनिव्ह (₹९९९)</button>
+                <button type="button" class="qr-plan-tab" id="qrTab-1499" onclick="switchQrPlan('bachat', 1499)">बचत प्लॅन (₹१,४९९)</button>
+            </div>
 
             <!-- ३ QR कोड्स ग्रिड -->
             <div class="qr-grid-3col">
@@ -1527,17 +1567,32 @@
         };
 
         function highlightQrCard(amount) {
+            var amtStr = String(amount);
             var ids = ["qrCard-199", "qrCard-999", "qrCard-1499"];
             ids.forEach(function (id) {
                 var el = document.getElementById(id);
-                if (el) el.classList.remove("active-qr");
+                if (el) {
+                    el.classList.remove("active-qr");
+                    el.style.display = "none";
+                }
             });
-            var activeEl = document.getElementById("qrCard-" + amount);
-            if (activeEl) activeEl.classList.add("active-qr");
+            var activeEl = document.getElementById("qrCard-" + amtStr);
+            if (activeEl) {
+                activeEl.classList.add("active-qr");
+                activeEl.style.display = "flex";
+            }
+
+            var tabIds = ["qrTab-199", "qrTab-999", "qrTab-1499"];
+            tabIds.forEach(function (id) {
+                var tab = document.getElementById(id);
+                if (tab) tab.classList.remove("active-qr-tab");
+            });
+            var activeTab = document.getElementById("qrTab-" + amtStr);
+            if (activeTab) activeTab.classList.add("active-qr-tab");
         }
 
         function highlightPlanCard(key) {
-            var cardIds = ["planCard-demo", "planCard-best", "planCard-bachat"];
+            var cardIds = ["planCard-demo", "planCard-best", "planCard-bachat", "planCard-renew"];
             cardIds.forEach(function (id) {
                 var el = document.getElementById(id);
                 if (el) el.classList.remove("selected-plan-card");
@@ -1563,6 +1618,11 @@
             updateScreenshotLabel(amount);
         }
 
+        function switchQrPlan(key, amount) {
+            previewPlan(key, amount);
+            showToast((planMap[key] ? planMap[key].label : "प्लॅन") + " निवडला!");
+        }
+
         function selectPlan(key, amount) {
             previewPlan(key, amount);
             showToast((planMap[key] ? planMap[key].label : "प्लॅन") + " निवडला!");
@@ -1583,6 +1643,11 @@
             highlightQrCard(amount);
             updateScreenshotLabel(amount);
         }
+
+        window.previewPlan = previewPlan;
+        window.switchQrPlan = switchQrPlan;
+        window.selectPlan = selectPlan;
+        window.syncPlanFromSelect = syncPlanFromSelect;
 
         // UPI ID Copy Functionality
         function copyUPI() {
