@@ -1,0 +1,1286 @@
+<!DOCTYPE html><html lang="mr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>वारस म्हणून नाव दाखल करून घेण्यासाठी अॅफिडेव्हिट जनरेटर</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#6E1018',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9E141C',
+        'light-on-primary-container': '#FFD426',
+        'light-secondary': '#8F1520',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F5E6C8',
+        'light-on-secondary-container': '#4E0A10',
+        'light-tertiary': '#C81018',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-surface': '#FBF0D9',
+        'light-surface-dim': '#EAD9B8',
+        'light-surface-bright': '#FFFDF7',
+        'light-surface-container-lowest': '#FFFDF7',
+        'light-surface-container-low': '#FFF9EC',
+        'light-surface-container': '#F5E6C8',
+        'light-surface-container-high': '#EFE0BE',
+        'light-surface-container-highest': '#E6D2A8',
+        'light-on-surface': '#2D0C0F',
+        'light-on-surface-variant': '#5C4043',
+        'light-outline': '#B8893A',
+        'light-outline-variant': '#E2B86B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'title': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'body': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'label': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+        'document-body': ['14px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'panel-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Noto+Serif+Devanagari:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <style>
+    body {
+      background-color: #FBF0D9 !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 6 L58 32 L32 58 L6 32 Z' fill='none' stroke='%236E1018' stroke-width='1.1' stroke-opacity='0.06'/%3E%3Ccircle cx='32' cy='32' r='2.5' fill='%23C81018' fill-opacity='0.06'/%3E%3C/svg%3E") !important;
+    }
+    header.bg-light-primary {
+      background: linear-gradient(135deg, #4E0A10 0%, #6E1018 55%, #8F1520 100%) !important;
+      border-bottom: 2px solid #E2B86B !important;
+      position: relative;
+    }
+    header.bg-light-primary::before {
+      content: "";
+      display: block;
+      height: 10px;
+      background-color: #4E0A10;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='10' viewBox='0 0 22 10'%3E%3Cpolygon points='11,1 21,9 1,9' fill='%23FFD426'/%3E%3Ccircle cx='11' cy='6.5' r='1.2' fill='%234E0A10'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      border-bottom: 1.5px solid #E2B86B;
+    }
+    header.bg-light-primary p.text-light-secondary-container {
+      color: #FFD426 !important;
+    }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    #print-area,
+    #print-area * {
+      font-family: 'Noto Serif Devanagari', 'Noto Sans Devanagari', serif;
+    }
+
+    #print-area {
+      transform-origin: top center;
+      transition: transform 0.2s ease;
+      color: #000000;
+      border: 2px solid #000000;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 8mm;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      header,
+      #form-panel,
+      #preview-toolbar,
+      #toast-banner {
+        display: none !important;
+      }
+      main,
+      #workspace-grid,
+      #preview-panel,
+      #preview-scroll-stage {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+      }
+      #print-area {
+        position: relative !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 0 !important;
+        box-sizing: border-box !important;
+        border: 2px solid #000000 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        padding: 20px 24px !important;
+        margin: 0 auto !important;
+        transform: none !important;
+        font-size: 12.5px !important;
+        line-height: 1.75 !important;
+        color: #000000 !important;
+        background: #ffffff !important;
+      }
+      #stamp-preview-zone.hidden {
+        display: none !important;
+        height: 0 !important;
+      }
+      #stamp-preview-zone:not(.hidden) {
+        display: block !important;
+        height: 190px !important;
+        min-height: 190px !important;
+        max-height: 190px !important;
+        background: transparent !important;
+        border: none !important;
+        margin-bottom: 6px !important;
+      }
+      #stamp-visual {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- TOP HEADER -->
+  <header class="bg-light-primary text-light-on-primary border-b border-light-primary-container shadow-sm">
+    <div class="max-w-[1440px] mx-auto px-gutter-md lg:px-gutter-lg py-gutter-md flex flex-col lg:flex-row lg:items-center lg:justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-12 h-12 rounded-md bg-light-primary-container border border-light-secondary-container/40 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[26px] text-light-on-primary-container" aria-hidden="true">gavel</span>
+        </div>
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-primary text-balance">
+            वारस म्हणून नाव दाखल करून घेण्यासाठी अॅफिडेव्हिट
+          </h1>
+          <p data-design-text-token="body-sm" class="text-body-sm text-light-secondary-container">
+            स्मार्ट मराठी न्यायालयीन वारस अॅफिडेव्हिट जनरेटर • थेट प्रिंट, PDF आणि Word (.docx) सपोर्टसह
+          </p>
+        </div>
+      </div>
+
+      <!-- ACTION TOOLBAR -->
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="triggerPrint()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-secondary-container hover:text-light-on-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary transition-colors duration-state-change ease-state-change shadow-sm cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">print</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">प्रिंट करा</span>
+        </button>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="triggerPDFDownload()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-secondary-container hover:text-light-on-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary transition-colors duration-state-change ease-state-change shadow-sm cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">picture_as_pdf</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">PDF डाउनलोड</span>
+        </button>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="exportToWord()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-secondary-container hover:text-light-on-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary transition-colors duration-state-change ease-state-change shadow-sm cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">article</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Word डाउनलोड</span>
+        </button>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="saveFormData()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-secondary-container hover:text-light-on-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary transition-colors duration-state-change ease-state-change shadow-sm cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">सेव्ह करा</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto p-gutter-md lg:p-gutter-lg pb-24">
+    <div id="workspace-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- LEFT COLUMN: CONTROLS & MARATHI FORM -->
+      <section id="form-panel" class="lg:col-span-5 flex flex-col gap-gutter-md">
+
+        <!-- STAMP & TOP MARGIN CARD -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">verified</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">स्टॅम्प पेपर प्रिव्ह्यू निवडा</h2>
+            </div>
+            <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">प्रिंटमध्ये मोकळी जागा राहील</span>
+          </header>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+            <button type="button" onclick="changeStamp(&#39;10&#39;, this)" class="stamp-btn py-gutter-sm px-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-sm transition-colors duration-state-change ease-state-change cursor-pointer text-center">
+              ₹१० स्टॅम्प
+            </button>
+            <button type="button" onclick="changeStamp(&#39;20&#39;, this)" class="stamp-btn py-gutter-sm px-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-sm transition-colors duration-state-change ease-state-change cursor-pointer text-center">
+              ₹२० स्टॅम्प
+            </button>
+            <button type="button" onclick="changeStamp(&#39;50&#39;, this)" class="stamp-btn py-gutter-sm px-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-sm transition-colors duration-state-change ease-state-change cursor-pointer text-center">
+              ₹५० स्टॅम्प
+            </button>
+            <button type="button" onclick="changeStamp(&#39;100&#39;, this)" class="stamp-btn py-gutter-sm px-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-secondary-container hover:text-light-on-secondary-container font-label text-label-sm transition-colors duration-state-change ease-state-change cursor-pointer text-center">
+              ₹१०० स्टॅम्प
+            </button>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+            <button type="button" onclick="changeStamp(&#39;none&#39;, null)" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-sm transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">layers_clear</span>
+              <span>कोरा कागद (स्टॅम्पशिवाय)</span>
+            </button>
+
+            <div class="flex items-center gap-gutter-sm flex-1 sm:max-w-[230px]">
+              <span class="material-symbols-outlined text-[18px] text-light-primary shrink-0" aria-hidden="true">vertical_align_top</span>
+              <label for="input-top-space" class="text-label-sm font-label text-light-on-surface-variant shrink-0">वरील जागा:</label>
+              <input type="range" id="input-top-space" min="0" max="240" value="0" class="w-full accent-light-primary cursor-pointer">
+              <span id="space-val" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums shrink-0">0 px</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- COURT & CASE DETAILS FORM CARD -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+            <div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">कोर्ट व दाव्याची माहिती</h2>
+              <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">इंग्रजीत टाईप करून Space दाबल्यास मराठीत रूपांतर होईल</p>
+            </div>
+            <label class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container cursor-pointer shrink-0">
+              <input type="checkbox" id="toggle-phonetic" checked class="rounded text-light-primary focus:ring-light-primary">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">translate</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">मराठी टायपिंग</span>
+            </label>
+          </header>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">कोर्टाचे ठिकाण</span>
+              <input type="text" id="input-court-place" value placeholder="उदा. श्रीगोंदा" class="marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">रे. दि. मु. नंबर</span>
+              <input type="text" id="input-case-no" value placeholder="उदा. १२३/२०२४" class="marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">वादीचे नाव (श्री.)</span>
+              <input type="text" id="input-plaintiff" value placeholder="उदा. रामचंद्र हरी पाटील" class="marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">प्रतिवादीचे नाव (श्री.)</span>
+              <input type="text" id="input-defendant" value placeholder="उदा. शामराव हरी पाटील" class="marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+            </label>
+          </div>
+
+          <div class="pt-gutter-xs border-t border-light-outline-variant space-y-gutter-sm">
+            <h3 class="font-title text-label-lg text-light-primary">अॅफिडेव्हिट करणारा (अॅफियंट)</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-sm">
+              <label class="sm:col-span-4 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">आदरार्थी</span>
+                <select id="input-affiant-title" class="w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+                  <option value="श्री.">श्री.</option>
+                  <option value="श्रीमती.">श्रीमती.</option>
+                  <option value="श्री/श्रीमती.">श्री/श्रीमती.</option>
+                </select>
+              </label>
+
+              <label class="sm:col-span-8 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">पूर्ण नाव</span>
+                <input type="text" id="input-affiant-name" value placeholder="उदा. सुरेश लक्ष्मण मोरे" class="marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">वय (वर्षे)</span>
+                <input type="text" id="input-affiant-age" value placeholder="उदा. ३८" class="marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">व्यवसाय</span>
+                <input type="text" id="input-affiant-occ" value placeholder="उदा. शेती" class="marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">राहणार (रा.)</span>
+                <input type="text" id="input-affiant-addr" value placeholder="उदा. कोळगाव" class="marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+              </label>
+            </div>
+          </div>
+
+          <div class="pt-gutter-xs border-t border-light-outline-variant space-y-gutter-sm">
+            <h3 class="font-title text-label-lg text-light-primary">मयत वादी नं. २ व तडजोड तपशील</h3>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">मयत वादी नं. २ चे पूर्ण नाव</span>
+              <input type="text" id="input-deceased-name" value placeholder="उदा. जनाबाई लक्ष्मण मोरे" class="marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+            </label>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">मयत झाल्याचा दिनांक</span>
+                <input type="text" id="input-death-date" value placeholder="उदा. १२/०५/२०२३" class="marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">तडजोड समजलेला दिनांक</span>
+                <input type="text" id="input-compromise-date" value placeholder="उदा. १०/११/२०२६" class="marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+              </label>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">विलंब (महिने)</span>
+                <input type="text" id="input-delay-months" value placeholder="उदा. १८" class="marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">विलंब (दिवस)</span>
+                <input type="text" id="input-delay-days" value placeholder="उदा. १५" class="marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+              </label>
+            </div>
+          </div>
+
+          <!-- DYNAMIC HEIRS SECTION -->
+          <div class="pt-gutter-xs border-t border-light-outline-variant space-y-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-title text-label-lg text-light-primary">वारसांची यादी</h3>
+              <button type="button" onclick="addHeirRow()" class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant hover:bg-light-surface-container-high text-label-sm cursor-pointer">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">person_add</span>
+                <span>वारस जोडा</span>
+              </button>
+            </div>
+            <div id="heirs-form-list" class="space-y-gutter-sm"></div>
+          </div>
+
+          <div class="pt-gutter-xs border-t border-light-outline-variant grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">सहीचे ठिकाण / मुक्काम</span>
+              <input type="text" id="input-place" value placeholder="उदा. श्रीगोंदा" class="marathi-input w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs sm:col-span-2">
+              <span class="font-label text-label-sm text-light-on-surface-variant">दिनांक</span>
+              <input type="text" id="input-date" value placeholder="उदा. २५/१२/२०२६" class="marathi-digits w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+            </label>
+          </div>
+
+          <footer class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="saveFormData()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change shadow-sm cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">माहिती सेव्ह करा</span>
+            </button>
+
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="resetFormFields()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">restart_alt</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">रीसेट करा</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- RIGHT COLUMN: LIVE A4 PREVIEW -->
+      <section id="preview-panel" class="lg:col-span-7 bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+        <div id="preview-toolbar" class="flex items-center justify-between gap-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded px-gutter-md py-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">preview</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">थेट A4 प्रिव्ह्यू</h2>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs">
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="zoomOut()" aria-label="झूम कमी करा" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-secondary-container hover:text-light-on-secondary-container transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+            </button>
+            <span id="zoom-text" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums px-gutter-sm">100%</span>
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="zoomIn()" aria-label="झूम वाढवा" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-secondary-container hover:text-light-on-secondary-container transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- PAPER STAGE -->
+        <div id="preview-scroll-stage" class="bg-light-surface-container-high rounded p-gutter-md overflow-auto flex justify-center items-start min-h-[780px] border border-light-outline-variant">
+          <div id="print-area" class="w-[595px] min-h-[842px] bg-white p-7 shadow-lg text-[12px] leading-[1.7] text-black flex flex-col justify-between shrink-0">
+            <div class="space-y-2.5">
+              <!-- INDIAN E-STAMP PAPER PREVIEW (HIDDEN ON PRINT/EXPORT) -->
+              <div id="stamp-preview-zone" class="mb-3 hidden rounded border border-dashed border-slate-400 bg-slate-50 h-[190px] overflow-hidden">
+                <div id="stamp-visual" class="w-full h-full flex flex-col justify-between p-4 bg-gradient-to-br from-emerald-50 via-white to-amber-50 text-slate-800">
+                  <div class="flex items-center justify-between border-b border-slate-300 pb-2">
+                    <div class="flex items-center gap-2">
+                      <div class="w-9 h-9 rounded-full border-2 border-emerald-700 flex items-center justify-center font-bold text-emerald-800 text-xs">
+                        सत्यमेव
+                      </div>
+                      <div>
+                        <p class="text-[11px] font-bold tracking-wide text-emerald-900">महाराष्ट्र शासन • भारतीय मुद्रांक शुल्क</p>
+                        <p class="text-[10px] text-slate-600">INDIA NON JUDICIAL • GOVERNMENT OF MAHARASHTRA</p>
+                      </div>
+                    </div>
+                    <div class="px-3 py-1 rounded bg-emerald-700 text-white font-bold text-sm" id="stamp-amount-badge">
+                      ₹१०
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between text-[11px] text-slate-600 py-2">
+                    <span>ई-स्टॅम्प नमुना प्रिव्ह्यू (फक्त स्क्रीनवर दिसण्यासाठी)</span>
+                    <span class="font-semibold text-emerald-800">गैर-न्यायिक मुद्रांक</span>
+                  </div>
+                  <div class="border-t border-slate-300 pt-2 text-center text-[10px] text-slate-500">
+                    प्रिंट किंवा PDF काढताना ही जागा कोरी राहील जेणेकरून मूळ स्टॅम्प पेपरवर थेट प्रिंट करता येईल.
+                  </div>
+                </div>
+              </div>
+
+              <div id="dynamic-space-holder" style="height: 0px;"></div>
+
+              <div class="text-center space-y-1">
+                <p class="font-bold text-[12.5px]">
+                  <span id="view-court-place">---------------</span> येथील मे. सि. जज्ज सो. ज्यू. डी. यांच्या कोर्टात
+                </p>
+                <p class="font-semibold text-[12px]">
+                  रे. दि. मु. नंबर. <span id="view-case-no">---------------</span>
+                </p>
+              </div>
+
+              <div class="space-y-0.5 text-[12px] pt-1">
+                <div class="flex justify-between">
+                  <span>श्री. <span id="view-plaintiff" class="font-semibold">---------------------------------------------</span></span>
+                  <span class="font-bold">वादी</span>
+                </div>
+                <div class="text-center font-semibold">विरुद्ध</div>
+                <div class="flex justify-between">
+                  <span>श्री. <span id="view-defendant" class="font-semibold">---------------------------------------------</span></span>
+                  <span class="font-bold">प्रतिवादी</span>
+                </div>
+              </div>
+
+              <h2 class="text-center text-[14.5px] font-bold underline underline-offset-4 pt-1">अॅफिडेव्हिट</h2>
+
+              <div class="text-justify space-y-2 text-[12px] leading-[1.75]">
+                <p class="indent-6">
+                  मी, <span id="view-affiant-title" class="font-semibold">श्री/श्रीमती.</span> <span id="view-affiant-name" class="font-bold">---------------------------------------------</span> वय. <span id="view-affiant-age" class="font-bold">---------------</span> वर्षे, व्यवसाय. <span id="view-affiant-occ" class="font-bold">---------------</span> रा. <span id="view-affiant-addr" class="font-bold">---------------</span> सत्यप्रतिज्ञेवर कथन करतो ते खालीलप्रमाणे.
+                </p>
+
+                <p class="indent-6">
+                  या कामातील वादी नं. २ हि दिनांक. <span id="view-death-date" class="font-bold">---------------</span> रोजी मयत झाली असून तिचे वारस या दाव्याचे कामी दाखल होणे गरजेचे आहे.
+                </p>
+
+                <p class="indent-6">
+                  वादी नं. २ हिचा दावा या कोर्टात न्यायप्रविष्ट असल्याचे तिचे वारसांना माहित नव्हते. त्यामुळे, सदर वारसांना याकामी वादी नं. २ मयत झाल्यानंतर मुदतीत वारस म्हणून सामील होता आले नाही. अलीकडेच म्हणजे दिनांक. <span id="view-compromise-date" class="font-bold">---------------</span> रोजी याकामातील वादी नं. १ व प्रतिवादी नं. १ ते ५ यांची याकामात कोर्टाबाहेर तडजोड झाल्याचे वादी नं. २ च्या वारसांना समजले. त्यावरून सदराचा दावा न्यायप्रविष्ट असलेचे वादी नं. २ चे वारसांना समजले.
+                </p>
+
+                <p class="indent-6">वादी नं. २ यास खालील प्रमाणे वारस आहेत.</p>
+              </div>
+
+              <table class="w-full border-collapse border border-black text-[11.5px] my-2">
+                <thead>
+                  <tr class="bg-slate-50">
+                    <th class="border border-black px-2 py-1 text-center w-[55px]">अनु. क्र.</th>
+                    <th class="border border-black px-2 py-1 text-left">वारसाचे नाव</th>
+                    <th class="border border-black px-2 py-1 text-center w-[110px]">मयताशी नाते</th>
+                  </tr>
+                </thead>
+                <tbody id="view-heirs-tbody"></tbody>
+              </table>
+
+              <div class="text-justify space-y-2 text-[12px] leading-[1.75]">
+                <p class="indent-6">
+                  वरील प्रमाणे वादी नं. २ यांचे वारस असून हे <span id="view-heirs-word-count" class="font-semibold">तिन्ही</span> वारस आज रोजी मे. कोर्टात हजर होत आहेत.
+                </p>
+
+                <p class="indent-6">
+                  तरी, मे. कोर्टाने वादी नं. २ च्या वारसांना याकामी हजर होण्यास झालेला <span id="view-delay-months" class="font-bold">---------------</span> महिने व <span id="view-delay-days" class="font-bold">---------------</span> दिवसांचा विलंब माफ करून मयत वादी नं. २ <span id="view-deceased-name" class="font-bold">---------------------------------------------</span> हिचे नाव कमी करून त्या जागी मयत वारस म्हणून वरील <span id="view-heirs-num-count" class="font-bold">३</span> वारसांची नावे वादी नं. २ चे जागी समाविष्ट करण्याची परवानगी द्यावी.
+                </p>
+
+                <p class="indent-6">येणे प्रमाणे अॅफिडेव्हिट केले असे.</p>
+              </div>
+
+              <div class="flex justify-between items-end pt-2 pb-3 text-[12px] border-b border-dashed border-slate-400">
+                <div class="space-y-1">
+                  <p><strong>ठिकाण :</strong> <span id="view-place-1" class="font-bold">----------------</span></p>
+                  <p><strong>दिनांक :</strong> <span id="view-date-1" class="font-bold">----------------</span></p>
+                </div>
+                <div class="font-bold pr-8">वादी</div>
+              </div>
+
+              <!-- VERIFICATION / PRATIDNYALEKH -->
+              <div class="pt-2 space-y-2 text-[12px] leading-[1.75]">
+                <h3 class="text-center text-[13.5px] font-bold underline underline-offset-4">प्रतीज्ञालेख</h3>
+                <p class="indent-6 text-justify">
+                  मी, <span id="view-verif-title" class="font-semibold">श्री/श्रीमती.</span> <span id="view-verif-name" class="font-bold">---------------------------------------------</span> वय. <span id="view-verif-age" class="font-bold">---------------</span> वर्षे, व्यवसाय. <span id="view-verif-occ" class="font-bold">---------------</span> रा. <span id="view-verif-addr" class="font-bold">---------------</span> सत्यप्रतिज्ञेवर कथन करतो की वर अॅफिडेव्हिट मधील संपूर्ण मजकूर खरा व बरोबर असून त्याच्या सत्यतेसाठी मी याखाली <span id="view-verif-place" class="font-bold">---------------</span> मुक्कामी सही केली.
+                </p>
+                <div class="flex justify-between items-end pt-2">
+                  <div class="space-y-1">
+                    <p><strong>ठिकाण :</strong> <span id="view-place-2" class="font-bold">----------------</span></p>
+                    <p><strong>दिनांक :</strong> <span id="view-date-2" class="font-bold">----------------</span></p>
+                  </div>
+                  <div class="text-right space-y-1">
+                    <p class="font-bold pr-6">अॅफियंट</p>
+                    <p class="text-[11px]">मी अॅफियंट यास ओळखतो.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-banner" role="status" aria-live="polite" class="hidden fixed bottom-6 right-6 z-50 bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm rounded-md shadow-lg border border-light-secondary-container/40 flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+    <span id="toast-message" data-design-text-token="label-lg" class="font-label text-label-lg"></span>
+  </div>
+
+  <script>
+    let currentZoom = 100;
+    const printAreaEl = document.getElementById('print-area');
+    const zoomTextEl = document.getElementById('zoom-text');
+
+    function zoomIn() { if (currentZoom < 150) { currentZoom += 10; applyZoom(); } }
+    function zoomOut() { if (currentZoom > 50) { currentZoom -= 10; applyZoom(); } }
+    function applyZoom() {
+      printAreaEl.style.transform = `scale(${currentZoom / 100})`;
+      zoomTextEl.textContent = currentZoom + '%';
+    }
+
+    const inputTopSpace = document.getElementById('input-top-space');
+    const spaceVal = document.getElementById('space-val');
+    const dynamicSpaceHolder = document.getElementById('dynamic-space-holder');
+    const stampPreviewZone = document.getElementById('stamp-preview-zone');
+    const stampAmountBadge = document.getElementById('stamp-amount-badge');
+
+    inputTopSpace.addEventListener('input', function() {
+      const val = this.value + 'px';
+      spaceVal.textContent = val;
+      dynamicSpaceHolder.style.height = val;
+    });
+
+    function toMarathiDigits(str) {
+      const map = { '0':'०','1':'१','2':'२','3':'३','4':'४','5':'५','6':'६','7':'७','8':'८','9':'९' };
+      return String(str).replace(/[0-9]/g, d => map[d]);
+    }
+
+    function changeStamp(stampType, clickedBtn) {
+      document.querySelectorAll('.stamp-btn').forEach(btn => {
+        btn.classList.remove('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+        btn.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant');
+      });
+
+      if (stampType === 'none') {
+        stampPreviewZone.classList.add('hidden');
+        return;
+      }
+
+      stampPreviewZone.classList.remove('hidden');
+      stampAmountBadge.textContent = '₹' + toMarathiDigits(stampType);
+
+      if (clickedBtn) {
+        clickedBtn.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant');
+        clickedBtn.classList.add('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+      }
+    }
+
+    const inputCourtPlace = document.getElementById('input-court-place');
+    const inputCaseNo = document.getElementById('input-case-no');
+    const inputPlaintiff = document.getElementById('input-plaintiff');
+    const inputDefendant = document.getElementById('input-defendant');
+    const inputAffiantTitle = document.getElementById('input-affiant-title');
+    const inputAffiantName = document.getElementById('input-affiant-name');
+    const inputAffiantAge = document.getElementById('input-affiant-age');
+    const inputAffiantOcc = document.getElementById('input-affiant-occ');
+    const inputAffiantAddr = document.getElementById('input-affiant-addr');
+    const inputDeceasedName = document.getElementById('input-deceased-name');
+    const inputDeathDate = document.getElementById('input-death-date');
+    const inputCompromiseDate = document.getElementById('input-compromise-date');
+    const inputDelayMonths = document.getElementById('input-delay-months');
+    const inputDelayDays = document.getElementById('input-delay-days');
+    const inputPlace = document.getElementById('input-place');
+    const inputDate = document.getElementById('input-date');
+    const togglePhonetic = document.getElementById('toggle-phonetic');
+
+    let heirsData = [
+      { title: 'श्री.', name: '', age: '', occ: '', addr: '', relation: 'मुलगा' },
+      { title: '', name: '', age: '', occ: '', addr: '', relation: 'मुलगी' },
+      { title: 'श्री.', name: '', age: '', occ: '', addr: '', relation: 'मुलगा' }
+    ];
+
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function renderHeirsForm() {
+      const container = document.getElementById('heirs-form-list');
+      container.innerHTML = '';
+      heirsData.forEach((heir, idx) => {
+        const card = document.createElement('div');
+        card.className = 'rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm space-y-gutter-xs';
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-light-primary">वारस क्र. ${toMarathiDigits(idx + 1)}</span>
+            ${heirsData.length > 1 ? `<button type="button" onclick="removeHeirRow(${idx})" class="text-label-sm text-light-error hover:underline cursor-pointer">काढा</button>` : ''}
+          </div>
+          <div class="grid grid-cols-12 gap-gutter-xs">
+            <select data-heir-idx="${idx}" data-heir-key="title" class="col-span-3 rounded bg-light-surface-container-lowest border border-light-outline-variant px-2 py-1.5 text-body-sm">
+              <option value="श्री." ${heir.title === 'श्री.' ? 'selected' : ''}>श्री.</option>
+              <option value="श्रीम." ${heir.title === 'श्रीम.' ? 'selected' : ''}>श्रीम.</option>
+              <option value="सौ." ${heir.title === 'सौ.' ? 'selected' : ''}>सौ.</option>
+              <option value="" ${heir.title === '' ? 'selected' : ''}>-</option>
+            </select>
+            <input type="text" data-heir-idx="${idx}" data-heir-key="name" value="${escapeHtml(heir.name)}" placeholder="वारसाचे नाव" class="marathi-input col-span-6 rounded bg-light-surface-container-lowest border border-light-outline-variant px-2 py-1.5 text-body-sm">
+            <input type="text" data-heir-idx="${idx}" data-heir-key="relation" value="${escapeHtml(heir.relation)}" placeholder="नाते" class="marathi-input col-span-3 rounded bg-light-surface-container-lowest border border-light-outline-variant px-2 py-1.5 text-body-sm">
+          </div>
+          <div class="grid grid-cols-3 gap-gutter-xs">
+            <input type="text" data-heir-idx="${idx}" data-heir-key="age" value="${escapeHtml(heir.age)}" placeholder="वय" class="marathi-digits rounded bg-light-surface-container-lowest border border-light-outline-variant px-2 py-1.5 text-body-sm">
+            <input type="text" data-heir-idx="${idx}" data-heir-key="occ" value="${escapeHtml(heir.occ)}" placeholder="व्यवसाय" class="marathi-input rounded bg-light-surface-container-lowest border border-light-outline-variant px-2 py-1.5 text-body-sm">
+            <input type="text" data-heir-idx="${idx}" data-heir-key="addr" value="${escapeHtml(heir.addr)}" placeholder="रा." class="marathi-input rounded bg-light-surface-container-lowest border border-light-outline-variant px-2 py-1.5 text-body-sm">
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll('input, select').forEach(el => {
+        const idx = parseInt(el.getAttribute('data-heir-idx'), 10);
+        const key = el.getAttribute('data-heir-key');
+        el.addEventListener('input', function() {
+          if (el.classList.contains('marathi-digits') && togglePhonetic.checked) {
+            this.value = toMarathiDigits(this.value);
+          }
+          heirsData[idx][key] = this.value;
+          updatePreview();
+        });
+        el.addEventListener('change', function() {
+          heirsData[idx][key] = this.value;
+          updatePreview();
+        });
+        if (el.classList.contains('marathi-input')) {
+          attachPhoneticHandlers(el, function(val) {
+            heirsData[idx][key] = val;
+            updatePreview();
+          });
+        }
+      });
+    }
+
+    function addHeirRow() {
+      heirsData.push({ title: 'श्री.', name: '', age: '', occ: '', addr: '', relation: 'मुलगा' });
+      renderHeirsForm();
+      updatePreview();
+    }
+
+    function removeHeirRow(idx) {
+      if (heirsData.length <= 1) return;
+      heirsData.splice(idx, 1);
+      renderHeirsForm();
+      updatePreview();
+    }
+
+    function getHeirCountWord(n) {
+      if (n === 1) return 'एक';
+      if (n === 2) return 'दोन्ही';
+      if (n === 3) return 'तिन्ही';
+      if (n === 4) return 'चारही';
+      return toMarathiDigits(n);
+    }
+
+    function updatePreview() {
+      document.getElementById('view-court-place').textContent = inputCourtPlace.value.trim() || '---------------';
+      document.getElementById('view-case-no').textContent = inputCaseNo.value.trim() || '---------------';
+      document.getElementById('view-plaintiff').textContent = inputPlaintiff.value.trim() || '---------------------------------------------';
+      document.getElementById('view-defendant').textContent = inputDefendant.value.trim() || '---------------------------------------------';
+
+      const affTitle = inputAffiantTitle.value;
+      const affName = inputAffiantName.value.trim() || '---------------------------------------------';
+      const affAge = inputAffiantAge.value.trim() || '---------------';
+      const affOcc = inputAffiantOcc.value.trim() || '---------------';
+      const affAddr = inputAffiantAddr.value.trim() || '---------------';
+
+      document.getElementById('view-affiant-title').textContent = affTitle;
+      document.getElementById('view-affiant-name').textContent = affName;
+      document.getElementById('view-affiant-age').textContent = affAge;
+      document.getElementById('view-affiant-occ').textContent = affOcc;
+      document.getElementById('view-affiant-addr').textContent = affAddr;
+
+      document.getElementById('view-verif-title').textContent = affTitle;
+      document.getElementById('view-verif-name').textContent = affName;
+      document.getElementById('view-verif-age').textContent = affAge;
+      document.getElementById('view-verif-occ').textContent = affOcc;
+      document.getElementById('view-verif-addr').textContent = affAddr;
+
+      document.getElementById('view-death-date').textContent = inputDeathDate.value.trim() || '---------------';
+      document.getElementById('view-compromise-date').textContent = inputCompromiseDate.value.trim() || '---------------';
+      document.getElementById('view-delay-months').textContent = inputDelayMonths.value.trim() || '---------------';
+      document.getElementById('view-delay-days').textContent = inputDelayDays.value.trim() || '---------------';
+      document.getElementById('view-deceased-name').textContent = inputDeceasedName.value.trim() || '---------------------------------------------';
+
+      const placeVal = inputPlace.value.trim() || '----------------';
+      const dateVal = inputDate.value.trim() || '----------------';
+      document.getElementById('view-place-1').textContent = placeVal;
+      document.getElementById('view-date-1').textContent = dateVal;
+      document.getElementById('view-place-2').textContent = placeVal;
+      document.getElementById('view-date-2').textContent = dateVal;
+      document.getElementById('view-verif-place').textContent = inputPlace.value.trim() || '---------------';
+
+      const tbody = document.getElementById('view-heirs-tbody');
+      tbody.innerHTML = '';
+      heirsData.forEach((h, i) => {
+        const tr = document.createElement('tr');
+        const hTitle = h.title ? h.title + ' ' : '';
+        const hName = h.name.trim() || '--------------------------------------';
+        const hAge = h.age.trim() || '---------------';
+        const hOcc = h.occ.trim() || '---------------';
+        const hAddr = h.addr.trim() || '---------------';
+        const hRel = h.relation.trim() || 'वारस';
+        tr.innerHTML = `
+          <td class="border border-black px-2 py-1 text-center align-top">${toMarathiDigits(i + 1)}.</td>
+          <td class="border border-black px-2 py-1 leading-[1.6]">
+            ${escapeHtml(hTitle)}<span class="font-semibold">${escapeHtml(hName)}</span><br>
+            वय. <span class="font-semibold">${escapeHtml(hAge)}</span> वर्षे, व्यवसाय <span class="font-semibold">${escapeHtml(hOcc)}</span><br>
+            रा. <span class="font-semibold">${escapeHtml(hAddr)}</span>
+          </td>
+          <td class="border border-black px-2 py-1 text-center align-middle font-semibold">${escapeHtml(hRel)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('view-heirs-word-count').textContent = getHeirCountWord(heirsData.length);
+      document.getElementById('view-heirs-num-count').textContent = toMarathiDigits(heirsData.length);
+    }
+
+    /* सुधारित मराठी ध्वन्यात्मक (Phonetic) शब्द रूपांतरण */
+    const unicodeMap = {
+      'shrigonda': 'श्रीगोंदा', 'ahilyanagar': 'अहिल्यानगर', 'ahmednagar': 'अहमदनगर',
+      'kolgaon': 'कोळगाव', 'sheti': 'शेती', 'majuri': 'मजुरी', 'maharashtra': 'महाराष्ट्र',
+      'pune': 'पुणे', 'mumbai': 'मुंबई', 'nashik': 'नाशिक', 'nagpur': 'नागपूर',
+      'solapur': 'सोलापूर', 'satara': 'सातारा', 'kolhapur': 'कोल्हापूर', 'sangli': 'सांगली',
+      'ram': 'राम', 'sham': 'शाम', 'ganesh': 'गणेश', 'suresh': 'सुरेश',
+      'ramesh': 'रमेश', 'mahesh': 'महेश', 'rajesh': 'राजेश', 'patil': 'पाटील',
+      'deshmukh': 'देशमुख', 'kulkarni': 'कुलकर्णी', 'joshi': 'जोशी', 'pawar': 'पवार',
+      'shinde': 'शिंदे', 'jadhav': 'जाधव', 'more': 'मोरे', 'kadam': 'कदम',
+      'mulga': 'मुलगा', 'mulgi': 'मुलगी', 'patni': 'पत्नी'
+    };
+
+    const consonants = [
+      ['ksh', 'क्ष'], ['dny', 'ज्ञ'], ['gny', 'ज्ञ'], ['chh', 'छ'],
+      ['kh', 'ख'], ['gh', 'घ'], ['ch', 'च'], ['jh', 'झ'], ['th', 'थ'],
+      ['dh', 'ध'], ['ph', 'फ'], ['bh', 'भ'], ['sh', 'श'], ['jn', 'ज्ञ'],
+      ['k', 'क'], ['g', 'ग'], ['j', 'ज'], ['t', 'त'], ['d', 'द'],
+      ['n', 'न'], ['p', 'प'], ['f', 'फ'], ['b', 'ब'], ['m', 'म'],
+      ['y', 'य'], ['r', 'र'], ['l', 'ल'], ['v', 'व'], ['w', 'व'],
+      ['s', 'स'], ['h', 'ह'], ['L', 'ळ'], ['c', 'क']
+    ];
+
+    const vowels = [
+      ['aa', 'अ', 'आ', 'ा'],
+      ['ee', 'इ', 'ई', 'ी'],
+      ['oo', 'उ', 'ऊ', 'ू'],
+      ['ai', 'ए', 'ऐ', 'ै'],
+      ['au', 'ओ', 'औ', 'ौ'],
+      ['ou', 'ओ', 'औ', 'ौ'],
+      ['a',  'अ', 'अ', ''],
+      ['i',  'इ', 'इ', 'ि'],
+      ['u',  'उ', 'उ', 'ु'],
+      ['e',  'ए', 'ए', 'े'],
+      ['o',  'ओ', 'ओ', 'ो']
+    ];
+
+    function convertPhonetic(word) {
+      if (!word || /[\u0900-\u097F]/.test(word)) return word;
+      const lower = word.toLowerCase().trim();
+      if (unicodeMap[lower]) return unicodeMap[lower];
+
+      let out = '';
+      let i = 0;
+      const len = lower.length;
+
+      while (i < len) {
+        let matchedC = null;
+        for (const [eng, mar] of consonants) {
+          if (lower.startsWith(eng, i)) {
+            matchedC = [eng, mar];
+            break;
+          }
+        }
+
+        if (matchedC) {
+          out += matchedC[1];
+          i += matchedC[0].length;
+
+          let matchedV = null;
+          for (const v of vowels) {
+            if (lower.startsWith(v[0], i)) {
+              matchedV = v;
+              break;
+            }
+          }
+          if (matchedV) {
+            out += matchedV[3];
+            i += matchedV[0].length;
+          } else if (i < len) {
+            const nextChar = lower[i];
+            const isNextConsonant = consonants.some(([eng]) => lower.startsWith(eng, i));
+            if (isNextConsonant && nextChar !== 'y') {
+              out += '्';
+            }
+          }
+        } else {
+          let matchedV = null;
+          for (const v of vowels) {
+            if (lower.startsWith(v[0], i)) {
+              matchedV = v;
+              break;
+            }
+          }
+          if (matchedV) {
+            out += matchedV[1];
+            i += matchedV[0].length;
+          } else {
+            out += lower[i];
+            i++;
+          }
+        }
+      }
+
+      return out;
+    }
+
+    function attachPhoneticHandlers(input, onAfterConvert) {
+      input.addEventListener('keydown', function(e) {
+        if (!togglePhonetic.checked) return;
+        if (e.key === ' ' || e.keyCode === 32) {
+          const words = this.value.split(' ');
+          const lastWord = words[words.length - 1];
+          if (lastWord && !/[\u0900-\u097F]/.test(lastWord)) {
+            words[words.length - 1] = convertPhonetic(lastWord);
+            this.value = words.join(' ');
+            if (onAfterConvert) onAfterConvert(this.value);
+            else updatePreview();
+          }
+        }
+      });
+      input.addEventListener('blur', function() {
+        if (togglePhonetic.checked) {
+          const words = this.value.split(' ');
+          let changed = false;
+          const mapped = words.map(w => {
+            if (w && /[a-zA-Z]/.test(w) && !/[\u0900-\u097F]/.test(w)) {
+              changed = true;
+              return convertPhonetic(w);
+            }
+            return w;
+          });
+          if (changed) {
+            this.value = mapped.join(' ');
+            if (onAfterConvert) onAfterConvert(this.value);
+          }
+        }
+        updatePreview();
+      });
+    }
+
+    document.querySelectorAll('.marathi-input').forEach(input => {
+      attachPhoneticHandlers(input);
+      input.addEventListener('input', updatePreview);
+    });
+
+    document.querySelectorAll('.marathi-digits').forEach(input => {
+      input.addEventListener('input', function() {
+        if (togglePhonetic.checked) {
+          this.value = toMarathiDigits(this.value);
+        }
+        updatePreview();
+      });
+    });
+
+    /* PDF डाउनलोड */
+    function triggerPDFDownload() {
+      const printArea = document.getElementById('print-area');
+      if (!printArea) return;
+
+      const affiant = (inputAffiantName.value || 'वारस_अॅफिडेव्हिट').trim().replace(/[/\\?%*:|"<>]/g, '_');
+      const filename = 'वारस_अॅफिडेव्हिट_' + affiant + '.pdf';
+
+      const clone = printArea.cloneNode(true);
+      clone.id = 'pdf-render-clone';
+      clone.style.width = '100%';
+      clone.style.maxWidth = '100%';
+      clone.style.boxSizing = 'border-box';
+      clone.style.padding = '22px 26px';
+      clone.style.margin = '0';
+      clone.style.border = '2px solid #000000';
+      clone.style.borderRadius = '0';
+      clone.style.boxShadow = 'none';
+      clone.style.transform = 'none';
+      clone.style.background = '#ffffff';
+      clone.style.color = '#000000';
+      clone.style.fontFamily = "'Noto Serif Devanagari', 'Noto Sans Devanagari', serif";
+
+      const cloneStampZone = clone.querySelector('#stamp-preview-zone');
+      const cloneStampVisual = clone.querySelector('#stamp-visual');
+      const isStampActive = !stampPreviewZone.classList.contains('hidden');
+      if (cloneStampZone) {
+        if (isStampActive) {
+          cloneStampZone.classList.remove('hidden');
+          cloneStampZone.style.display = 'block';
+          cloneStampZone.style.height = '190px';
+          cloneStampZone.style.border = 'none';
+          cloneStampZone.style.background = 'transparent';
+          if (cloneStampVisual) cloneStampVisual.remove();
+        } else {
+          cloneStampZone.remove();
+        }
+      }
+
+      const wrapper = document.createElement('div');
+      wrapper.style.position = 'fixed';
+      wrapper.style.left = '0';
+      wrapper.style.top = '0';
+      wrapper.style.width = '794px';
+      wrapper.style.padding = '20px';
+      wrapper.style.boxSizing = 'border-box';
+      wrapper.style.zIndex = '99999';
+      wrapper.style.background = '#ffffff';
+      wrapper.appendChild(clone);
+      document.body.appendChild(wrapper);
+
+      const opt = {
+        margin: [0, 0, 0, 0],
+        filename: filename,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: {
+          scale: 2,
+          useCORS: true,
+          x: 0,
+          y: 0,
+          width: 794,
+          windowWidth: 794,
+          scrollX: 0,
+          scrollY: 0,
+          logging: false
+        },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+
+      if (window.html2pdf) {
+        window.html2pdf().set(opt).from(wrapper).save().then(() => {
+          wrapper.remove();
+          showToast('PDF फाईल यशस्वीरित्या डाउनलोड झाली!');
+        }).catch(() => {
+          wrapper.remove();
+          triggerPrint();
+        });
+      } else {
+        wrapper.remove();
+        triggerPrint();
+      }
+    }
+
+    /* Word (.docx) डाउनलोड */
+    function exportToWord() {
+      const affiant = (inputAffiantName.value || 'वारस_अॅफिडेव्हिट').trim().replace(/[/\\?%*:|"<>]/g, '_');
+      const filename = 'वारस_अॅफिडेव्हिट_' + affiant + '.docx';
+      const isStampActive = !stampPreviewZone.classList.contains('hidden');
+      const topSpaceVal = parseInt(inputTopSpace.value, 10) || 0;
+
+      const data = {
+        courtPlace: inputCourtPlace.value.trim() || '---------------',
+        caseNo: inputCaseNo.value.trim() || '---------------',
+        plaintiff: inputPlaintiff.value.trim() || '---------------------------------------------',
+        defendant: inputDefendant.value.trim() || '---------------------------------------------',
+        affiantTitle: inputAffiantTitle.value || 'श्री/श्रीमती.',
+        affiantName: inputAffiantName.value.trim() || '---------------------------------------------',
+        affiantAge: inputAffiantAge.value.trim() || '---------------',
+        affiantOcc: inputAffiantOcc.value.trim() || '---------------',
+        affiantAddr: inputAffiantAddr.value.trim() || '---------------',
+        deathDate: inputDeathDate.value.trim() || '---------------',
+        compromiseDate: inputCompromiseDate.value.trim() || '---------------',
+        delayMonths: inputDelayMonths.value.trim() || '---------------',
+        delayDays: inputDelayDays.value.trim() || '---------------',
+        deceasedName: inputDeceasedName.value.trim() || '---------------------------------------------',
+        place: inputPlace.value.trim() || '----------------',
+        verifPlace: inputPlace.value.trim() || '---------------',
+        date: inputDate.value.trim() || '----------------',
+        heirs: heirsData,
+        stampSpace: isStampActive ? 2800 : 0,
+        sliderSpace: Math.round(topSpaceVal * 15)
+      };
+
+      if (window.JSZip) {
+        generateDocx(data, filename);
+        showToast('Word (.docx) फाईल तयार झाली!');
+      } else {
+        showToast('Word डाउनलोड लायब्ररी लोड होऊ शकली नाही.');
+      }
+    }
+
+    function generateDocx(data, filename) {
+      const contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">\n  <Default Extension="rels" ContentType="application/vnd.openxmlformats-officedocument.relationships+xml"/>\n  <Default Extension="xml" ContentType="application/xml"/>\n  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>\n</Types>';
+      const rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">\n  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>\n</Relationships>';
+
+      function escXml(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+      }
+
+      const totalBlankSpace = (data.stampSpace || 0) + (data.sliderSpace || 0);
+      const blankSpaceXml = totalBlankSpace > 0 ? `    <w:p><w:pPr><w:spacing w:before="${totalBlankSpace}" w:after="0"/></w:pPr></w:p>\n` : '';
+
+      const heirsRowsXml = data.heirs.map((h, i) => {
+        const hTitle = h.title ? h.title + ' ' : '';
+        const hName = h.name.trim() || '--------------------------------------';
+        const hAge = h.age.trim() || '---------------';
+        const hOcc = h.occ.trim() || '---------------';
+        const hAddr = h.addr.trim() || '---------------';
+        const hRel = h.relation.trim() || 'वारस';
+        return `<w:tr>
+          <w:tc><w:tcPr><w:tcW w:w="900" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:sz w:val="20"/></w:rPr><w:t>${toMarathiDigits(i + 1)}.</w:t></w:r></w:p></w:tc>
+          <w:tc><w:tcPr><w:tcW w:w="7200" w:type="dxa"/></w:tcPr><w:p><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:sz w:val="20"/></w:rPr><w:t xml:space="preserve">${escXml(hTitle)}${escXml(hName)}</w:t><w:br/><w:t xml:space="preserve">वय. ${escXml(hAge)} वर्षे, व्यवसाय ${escXml(hOcc)}</w:t><w:br/><w:t xml:space="preserve">रा. ${escXml(hAddr)}</w:t></w:r></w:p></w:tc>
+          <w:tc><w:tcPr><w:tcW w:w="2200" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:sz w:val="20"/></w:rPr><w:t>${escXml(hRel)}</w:t></w:r></w:p></w:tc>
+        </w:tr>`;
+      }).join('\n');
+
+      const docXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">\n' +
+'  <w:body>\n' +
+blankSpaceXml +
+`    <w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="60"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:b/><w:sz w:val="22"/></w:rPr><w:t>${escXml(data.courtPlace)} येथील मे. सि. जज्ज सो. ज्यू. डी. यांच्या कोर्टात</w:t></w:r></w:p>\n` +
+`    <w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="120"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:sz w:val="21"/></w:rPr><w:t>रे. दि. मु. नंबर. ${escXml(data.caseNo)}</w:t></w:r></w:p>\n` +
+`    <w:p><w:pPr><w:tabs><w:tab w:val="right" w:pos="9800"/></w:tabs><w:spacing w:after="40"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:sz w:val="21"/></w:rPr><w:t>श्री. ${escXml(data.plaintiff)}</w:t><w:tab/><w:t>वादी</w:t></w:r></w:p>\n` +
+'    <w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="40"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:sz w:val="21"/></w:rPr><w:t>विरुद्ध</w:t></w:r></w:p>\n' +
+`    <w:p><w:pPr><w:tabs><w:tab w:val="right" w:pos="9800"/></w:tabs><w:spacing w:after="120"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:sz w:val="21"/></w:rPr><w:t>श्री. ${escXml(data.defendant)}</w:t><w:tab/><w:t>प्रतिवादी</w:t></w:r></w:p>\n` +
+'    <w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="80" w:after="140"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:b/><w:u w:val="single"/><w:sz w:val="26"/></w:rPr><w:t>अॅफिडेव्हिट</w:t></w:r></w:p>\n' +
+`    <w:p><w:pPr><w:jc w:val="both"/><w:ind w:firstLine="360"/><w:spacing w:after="100" w:line="300" w:lineRule="auto"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:sz w:val="21"/></w:rPr><w:t xml:space="preserve">मी, ${escXml(data.affiantTitle)} ${escXml(data.affiantName)} वय. ${escXml(data.affiantAge)} वर्षे, व्यवसाय. ${escXml(data.affiantOcc)} रा. ${escXml(data.affiantAddr)} सत्यप्रतिज्ञेवर कथन करतो ते खालीलप्रमाणे.</w:t></w:r></w:p>\n` +
+`    <w:p><w:pPr><w:jc w:val="both"/><w:ind w:firstLine="360"/><w:spacing w:after="100" w:line="300" w:lineRule="auto"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:sz w:val="21"/></w:rPr><w:t xml:space="preserve">या कामातील वादी नं. २ हि दिनांक. ${escXml(data.deathDate)} रोजी मयत झाली असून तिचे वारस या दाव्याचे कामी दाखल होणे गरजेचे आहे.</w:t></w:r></w:p>\n` +
+`    <w:p><w:pPr><w:jc w:val="both"/><w:ind w:firstLine="360"/><w:spacing w:after="100" w:line="300" w:lineRule="auto"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:sz w:val="21"/></w:rPr><w:t xml:space="preserve">वादी नं. २ हिचा दावा या कोर्टात न्यायप्रविष्ट असल्याचे तिचे वारसांना माहित नव्हते. त्यामुळे, सदर वारसांना याकामी वादी नं. २ मयत झाल्यानंतर मुदतीत वारस म्हणून सामील होता आले नाही. अलीकडेच म्हणजे दिनांक. ${escXml(data.compromiseDate)} रोजी याकामातील वादी नं. १ व प्रतिवादी नं. १ ते ५ यांची याकामात कोर्टाबाहेर तडजोड झाल्याचे वादी नं. २ च्या वारसांना समजले. त्यावरून सदराचा दावा न्यायप्रविष्ट असलेचे वादी नं. २ चे वारसांना समजले.</w:t></w:r></w:p>\n` +
+'    <w:p><w:pPr><w:ind w:firstLine="360"/><w:spacing w:after="100"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:sz w:val="21"/></w:rPr><w:t>वादी नं. २ यास खालील प्रमाणे वारस आहेत.</w:t></w:r></w:p>\n' +
+'    <w:tbl><w:tblPr><w:tblW w:w="10300" w:type="dxa"/><w:tblBorders><w:top w:val="single" w:sz="6" w:color="000000"/><w:left w:val="single" w:sz="6" w:color="000000"/><w:bottom w:val="single" w:sz="6" w:color="000000"/><w:right w:val="single" w:sz="6" w:color="000000"/><w:insideH w:val="single" w:sz="6" w:color="000000"/><w:insideV w:val="single" w:sz="6" w:color="000000"/></w:tblBorders></w:tblPr>' +
+'<w:tr><w:tc><w:tcPr><w:tcW w:w="900" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:b/><w:sz w:val="20"/></w:rPr><w:t>अनु. क्र.</w:t></w:r></w:p></w:tc><w:tc><w:tcPr><w:tcW w:w="7200" w:type="dxa"/></w:tcPr><w:p><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:b/><w:sz w:val="20"/></w:rPr><w:t>वारसाचे नाव</w:t></w:r></w:p></w:tc><w:tc><w:tcPr><w:tcW w:w="2200" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:b/><w:sz w:val="20"/></w:rPr><w:t>मयताशी नाते</w:t></w:r></w:p></w:tc></w:tr>' +
+heirsRowsXml + '</w:tbl>\n' +
+`    <w:p><w:pPr><w:jc w:val="both"/><w:ind w:firstLine="360"/><w:spacing w:before="120" w:after="100" w:line="300" w:lineRule="auto"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:sz w:val="21"/></w:rPr><w:t xml:space="preserve">वरील प्रमाणे वादी नं. २ यांचे वारस असून हे ${escXml(getHeirCountWord(data.heirs.length))} वारस आज रोजी मे. कोर्टात हजर होत आहेत.</w:t></w:r></w:p>\n` +
+`    <w:p><w:pPr><w:jc w:val="both"/><w:ind w:firstLine="360"/><w:spacing w:after="100" w:line="300" w:lineRule="auto"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:sz w:val="21"/></w:rPr><w:t xml:space="preserve">तरी, मे. कोर्टाने वादी नं. २ च्या वारसांना याकामी हजर होण्यास झालेला ${escXml(data.delayMonths)} महिने व ${escXml(data.delayDays)} दिवसांचा विलंब माफ करून मयत वादी नं. २ ${escXml(data.deceasedName)} हिचे नाव कमी करून त्या जागी मयत वारस म्हणून वरील ${toMarathiDigits(data.heirs.length)} वारसांची नावे वादी नं. २ चे जागी समाविष्ट करण्याची परवानगी द्यावी.</w:t></w:r></w:p>\n` +
+'    <w:p><w:pPr><w:ind w:firstLine="360"/><w:spacing w:after="120"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:sz w:val="21"/></w:rPr><w:t>येणे प्रमाणे अॅफिडेव्हिट केले असे.</w:t></w:r></w:p>\n' +
+`    <w:p><w:pPr><w:spacing w:after="60"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:b/><w:sz w:val="21"/></w:rPr><w:t>ठिकाण : ${escXml(data.place)}</w:t></w:r></w:p>\n` +
+`    <w:p><w:pPr><w:tabs><w:tab w:val="right" w:pos="9600"/></w:tabs><w:spacing w:after="180"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:b/><w:sz w:val="21"/></w:rPr><w:t>दिनांक : ${escXml(data.date)}</w:t><w:tab/><w:t>वादी</w:t></w:r></w:p>\n` +
+'    <w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="140" w:after="120"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:b/><w:u w:val="single"/><w:sz w:val="24"/></w:rPr><w:t>प्रतीज्ञालेख</w:t></w:r></w:p>\n' +
+`    <w:p><w:pPr><w:jc w:val="both"/><w:ind w:firstLine="360"/><w:spacing w:after="140" w:line="300" w:lineRule="auto"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:sz w:val="21"/></w:rPr><w:t xml:space="preserve">मी, ${escXml(data.affiantTitle)} ${escXml(data.affiantName)} वय. ${escXml(data.affiantAge)} वर्षे, व्यवसाय. ${escXml(data.affiantOcc)} रा. ${escXml(data.affiantAddr)} सत्यप्रतिज्ञेवर कथन करतो की वर अॅफिडेव्हिट मधील संपूर्ण मजकूर खरा व बरोबर असून त्याच्या सत्यतेसाठी मी याखाली ${escXml(data.verifPlace)} मुक्कामी सही केली.</w:t></w:r></w:p>\n` +
+`    <w:p><w:pPr><w:spacing w:after="60"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:b/><w:sz w:val="21"/></w:rPr><w:t>ठिकाण : ${escXml(data.place)}</w:t></w:r></w:p>\n` +
+`    <w:p><w:pPr><w:tabs><w:tab w:val="right" w:pos="9600"/></w:tabs><w:spacing w:after="80"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:b/><w:sz w:val="21"/></w:rPr><w:t>दिनांक : ${escXml(data.date)}</w:t><w:tab/><w:t>अॅफियंट</w:t></w:r></w:p>\n` +
+'    <w:p><w:pPr><w:jc w:val="right"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Noto Serif Devanagari" w:hAnsi="Noto Serif Devanagari" w:cs="Mangal"/><w:sz w:val="20"/></w:rPr><w:t>मी अॅफियंट यास ओळखतो.</w:t></w:r></w:p>\n' +
+'    <w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="720" w:right="800" w:bottom="720" w:left="800"/><w:pgBorders w:offsetFrom="page"><w:top w:val="single" w:sz="12" w:space="20" w:color="000000"/><w:left w:val="single" w:sz="12" w:space="20" w:color="000000"/><w:bottom w:val="single" w:sz="12" w:space="20" w:color="000000"/><w:right w:val="single" w:sz="12" w:space="20" w:color="000000"/></w:pgBorders></w:sectPr>\n' +
+'  </w:body>\n</w:document>';
+
+      const zip = new window.JSZip();
+      zip.file('[Content_Types].xml', contentTypes);
+      zip.file('_rels/.rels', rels);
+      zip.file('word/document.xml', docXml);
+
+      zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' })
+        .then(function(blob) {
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(blob);
+          link.download = filename;
+          document.body.appendChild(link);
+          link.click();
+          setTimeout(() => {
+            document.body.removeChild(link);
+            URL.revokeObjectURL(link.href);
+          }, 500);
+        });
+    }
+
+    function triggerPrint() {
+      window.print();
+    }
+
+    function saveFormData() {
+      const formData = {
+        courtPlace: inputCourtPlace.value,
+        caseNo: inputCaseNo.value,
+        plaintiff: inputPlaintiff.value,
+        defendant: inputDefendant.value,
+        affiantTitle: inputAffiantTitle.value,
+        affiantName: inputAffiantName.value,
+        affiantAge: inputAffiantAge.value,
+        affiantOcc: inputAffiantOcc.value,
+        affiantAddr: inputAffiantAddr.value,
+        deceasedName: inputDeceasedName.value,
+        deathDate: inputDeathDate.value,
+        compromiseDate: inputCompromiseDate.value,
+        delayMonths: inputDelayMonths.value,
+        delayDays: inputDelayDays.value,
+        place: inputPlace.value,
+        date: inputDate.value,
+        topSpace: inputTopSpace.value,
+        heirs: heirsData
+      };
+      try {
+        localStorage.setItem('vle_heir_affidavit_data', JSON.stringify(formData));
+      } catch (e) {}
+      showToast('माहिती सुरक्षितपणे सेव्ह झाली!');
+    }
+
+    function loadSavedData() {
+      try {
+        const raw = localStorage.getItem('vle_heir_affidavit_data');
+        if (!raw) return false;
+        const data = JSON.parse(raw);
+        if (data.courtPlace !== undefined) inputCourtPlace.value = data.courtPlace;
+        if (data.caseNo !== undefined) inputCaseNo.value = data.caseNo;
+        if (data.plaintiff !== undefined) inputPlaintiff.value = data.plaintiff;
+        if (data.defendant !== undefined) inputDefendant.value = data.defendant;
+        if (data.affiantTitle !== undefined) inputAffiantTitle.value = data.affiantTitle;
+        if (data.affiantName !== undefined) inputAffiantName.value = data.affiantName;
+        if (data.affiantAge !== undefined) inputAffiantAge.value = data.affiantAge;
+        if (data.affiantOcc !== undefined) inputAffiantOcc.value = data.affiantOcc;
+        if (data.affiantAddr !== undefined) inputAffiantAddr.value = data.affiantAddr;
+        if (data.deceasedName !== undefined) inputDeceasedName.value = data.deceasedName;
+        if (data.deathDate !== undefined) inputDeathDate.value = data.deathDate;
+        if (data.compromiseDate !== undefined) inputCompromiseDate.value = data.compromiseDate;
+        if (data.delayMonths !== undefined) inputDelayMonths.value = data.delayMonths;
+        if (data.delayDays !== undefined) inputDelayDays.value = data.delayDays;
+        if (data.place !== undefined) inputPlace.value = data.place;
+        if (data.date !== undefined) inputDate.value = data.date;
+        if (Array.isArray(data.heirs) && data.heirs.length > 0) heirsData = data.heirs;
+        if (data.topSpace) {
+          inputTopSpace.value = data.topSpace;
+          spaceVal.textContent = data.topSpace + ' px';
+          dynamicSpaceHolder.style.height = data.topSpace + 'px';
+        }
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function resetFormFields() {
+      try { localStorage.removeItem('vle_heir_affidavit_data'); } catch (e) {}
+      inputCourtPlace.value = '';
+      inputCaseNo.value = '';
+      inputPlaintiff.value = '';
+      inputDefendant.value = '';
+      inputAffiantTitle.value = 'श्री.';
+      inputAffiantName.value = '';
+      inputAffiantAge.value = '';
+      inputAffiantOcc.value = '';
+      inputAffiantAddr.value = '';
+      inputDeceasedName.value = '';
+      inputDeathDate.value = '';
+      inputCompromiseDate.value = '';
+      inputDelayMonths.value = '';
+      inputDelayDays.value = '';
+      inputPlace.value = '';
+      inputDate.value = '';
+      inputTopSpace.value = 0;
+      spaceVal.textContent = '0 px';
+      dynamicSpaceHolder.style.height = '0px';
+      heirsData = [
+        { title: 'श्री.', name: '', age: '', occ: '', addr: '', relation: 'मुलगा' },
+        { title: '', name: '', age: '', occ: '', addr: '', relation: 'मुलगी' },
+        { title: 'श्री.', name: '', age: '', occ: '', addr: '', relation: 'मुलगा' }
+      ];
+      renderHeirsForm();
+      changeStamp('none', null);
+      currentZoom = 100;
+      applyZoom();
+      updatePreview();
+      showToast('सर्व माहिती मूळ स्थितीवर रीसेट केली!');
+    }
+
+    window.addEventListener('load', function() {
+      loadSavedData();
+      renderHeirsForm();
+      updatePreview();
+    });
+
+    [
+      inputCourtPlace, inputCaseNo, inputPlaintiff, inputDefendant,
+      inputAffiantTitle, inputAffiantName, inputAffiantAge, inputAffiantOcc, inputAffiantAddr,
+      inputDeceasedName, inputDeathDate, inputCompromiseDate, inputDelayMonths, inputDelayDays,
+      inputPlace, inputDate
+    ].forEach(field => {
+      field.addEventListener('input', updatePreview);
+      field.addEventListener('change', updatePreview);
+    });
+  </script>
+
+</body></html>
