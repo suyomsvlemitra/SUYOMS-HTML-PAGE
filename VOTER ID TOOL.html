@@ -814,12 +814,87 @@ Download Date: ${downDate}`;
       return canvas;
     }
 
-    async function extractPDFTextLayer(page) {
+    function normalizeDevanagariVisualOrder(str) {
+      return String(str || "")
+        // Collapse duplicate anusvara
+        .replace(/[\u0902]{2,}/g, '\u0902')
+        // Fix visual-order short-i vowel sign (ि) placed before consonant cluster in pdf.js
+        .replace(/(^|[\s:,\-\/(])(\u093F[\u0902\u0901]?)([\u0915-\u0939\u0958-\u095F](?:\u094D[\u0915-\u0939\u0958-\u095F])*)/g, '$1$3$2')
+        .replace(/\u093F\u0902/g, '\u093F\u0902')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    async function extractPDFRegions(page) {
       try {
+        const viewport = page.getViewport({ scale: 1.0 });
         const content = await page.getTextContent();
-        return content.items.map(item => item.str).join('\n').trim();
+        const items = content.items
+          .filter(i => {
+            if (!i.str || !i.str.trim()) return false;
+            // Exclude rotated vertical text (e.g. vertical EPIC no. on right edge of Front Card)
+            if (Math.abs(i.transform[1]) > 0.05 || Math.abs(i.transform[2]) > 0.05) return false;
+            return true;
+          })
+          .map(i => {
+            const x = i.transform[4];
+            const yTop = viewport.height - i.transform[5];
+            return {
+              str: i.str,
+              xFrac: x / viewport.width,
+              yFrac: yTop / viewport.height,
+              x,
+              w: Math.max(0, i.width || 0),
+              yTop
+            };
+          });
+
+        const groupLines = (list) => {
+          const sorted = [...list].sort((a, b) => a.yTop - b.yTop || a.x - b.x);
+          const lines = [];
+          for (const item of sorted) {
+            const last = lines[lines.length - 1];
+            if (last && Math.abs(item.yTop - last.yTop) <= 4.5) {
+              last.items.push(item);
+            } else {
+              lines.push({ yTop: item.yTop, items: [item] });
+            }
+          }
+          return lines.map(l => {
+            l.items.sort((a, b) => a.x - b.x);
+            let lineStr = "";
+            let prevEnd = null;
+            for (const it of l.items) {
+              const s = it.str;
+              if (prevEnd === null) {
+                lineStr = s;
+              } else {
+                const gap = it.x - prevEnd;
+                // Only insert a space when there is a real word gap (> 1.8 pts)
+                if (gap > 1.8 && !lineStr.endsWith(' ') && !s.startsWith(' ')) {
+                  lineStr += ' ' + s;
+                } else {
+                  lineStr += s;
+                }
+              }
+              prevEnd = it.x + it.w;
+            }
+            return normalizeDevanagariVisualOrder(lineStr);
+          }).filter(Boolean);
+        };
+
+        const frontItems = items.filter(i => i.xFrac < 0.48 && i.yFrac >= 0.09 && i.yFrac <= 0.31);
+        const backItems  = items.filter(i => i.xFrac >= 0.52 && i.yFrac >= 0.09 && i.yFrac <= 0.31);
+        const lowerItems = items.filter(i => i.yFrac > 0.31 && i.xFrac >= 0.30);
+
+        return {
+          frontText: groupLines(frontItems).join('\n'),
+          backText:  groupLines(backItems).join('\n'),
+          lowerText: groupLines(lowerItems).join('\n'),
+          allText:   groupLines(items).join('\n')
+        };
       } catch (e) {
-        return "";
+        return { frontText: "", backText: "", lowerText: "", allText: "" };
       }
     }
 
@@ -852,98 +927,109 @@ Download Date: ${downDate}`;
       }
     }
 
-    function parseEPICText(rawText) {
-      const text = String(rawText || "").replace(/\r/g, "").replace(/\u00a0/g, " ");
-      const lines = text.split('\n').map(l => l.replace(/\s+/g, ' ').trim()).filter(Boolean);
-      const flat = lines.join('\n');
-      const data = {};
+    function parseEPICRegions(regions) {
+      const front = String(regions.frontText || "").replace(/\r/g, "");
+      const back  = String(regions.backText || "").replace(/\r/g, "");
+      const lower = String(regions.lowerText || "").replace(/\r/g, "");
+      const flat  = String(regions.allText || (front + "\n" + back + "\n" + lower)).replace(/\r/g, "");
+      const data  = {};
 
-      // EPIC Number (e.g. NQW5547997 - 3 letters + 7 digits)
+      // 1. EPIC Number
       const epicMatch =
+        front.match(/\b([A-Z]{2,4}\d{6,8})\b/) ||
         flat.match(/(?:Epic\s*no\.?\s*[:\-]?\s*)([A-Z]{2,4}\d{6,8})/i) ||
         flat.match(/\b([A-Z]{3}\d{7})\b/);
       if (epicMatch) data.epic = epicMatch[1].toUpperCase();
 
-      // Name Marathi & English
-      const nameMrMatch = flat.match(/नाव\s*[:\-]\s*(.+)/);
-      if (nameMrMatch) data.nameMr = nameMrMatch[1].trim();
+      // 2. Front Card Fields
+      const frontSrc = front || flat;
+      const nameMrMatch = frontSrc.match(/(?:नाव|नाम)\s*[:\-]\s*([^\n]+)/);
+      if (nameMrMatch) data.nameMr = nameMrMatch[1].replace(/\b[A-Z]{2,4}\d{6,8}\b/g, '').trim();
 
-      const nameEnMatch = flat.match(/Name\s*[:\-]\s*([A-Za-z][A-Za-z\s.'-]+)/);
+      const nameEnMatch = frontSrc.match(/(?:^|\n)\s*Name\s*[:\-]\s*([A-Za-z][A-Za-z\s.'-]+)/i);
       if (nameEnMatch) data.nameEn = nameEnMatch[1].trim();
 
-      // Relation Type & Father/Husband/Mother Name
-      if (/पतीचे\s*नाव|Husband['’]?s?\s*Name/i.test(flat)) {
+      if (/पतीचे\s*नाव|पति\s*का\s*नाम|Husband['’]?s?\s*Name/i.test(frontSrc)) {
         data.relationType = 'husband';
-      } else if (/आईचे\s*नाव|Mother['’]?s?\s*Name/i.test(flat)) {
+      } else if (/आईचे\s*नाव|माता\s*का\s*नाम|Mother['’]?s?\s*Name/i.test(frontSrc)) {
         data.relationType = 'mother';
       } else {
         data.relationType = 'father';
       }
 
-      const relMrMatch = flat.match(/(?:वडिलांचे\s*नाव|पतीचे\s*नाव|आईचे\s*नाव)\s*[:\-]\s*(.+)/);
-      if (relMrMatch) data.relMr = relMrMatch[1].trim();
+      const relMrMatch = frontSrc.match(/(?:वडिलांचे\s*नाव|पतीचे\s*नाव|आईचे\s*नाव|पिता\s*का\s*नाम|पति\s*का\s*नाम|माता\s*का\s*नाम)\s*[:\-]\s*([^\n]+)/);
+      if (relMrMatch) {
+        data.relMr = relMrMatch[1].trim();
+      } else {
+        // Positional fallback: line between Name: ... and Father's/Husband's/Mother's Name:
+        const betweenRel = frontSrc.match(/Name\s*[:\-][^\n]+\n([^\n]+)\n(?:Father|Husband|Mother)/i);
+        if (betweenRel && betweenRel[1].includes(':')) {
+          data.relMr = betweenRel[1].split(':').slice(1).join(':').trim();
+        }
+      }
 
-      const relEnMatch = flat.match(/(?:Father['’]?s?\s*Name|Husband['’]?s?\s*Name|Mother['’]?s?\s*Name)\s*[:\-]\s*([A-Za-z][A-Za-z\s.'-]+)/i);
+      const relEnMatch = frontSrc.match(/(?:Father['’]?s?\s*Name|Husband['’]?s?\s*Name|Mother['’]?s?\s*Name)\s*[:\-]\s*([A-Za-z][A-Za-z\s.'-]+)/i);
       if (relEnMatch) data.relEn = relEnMatch[1].trim();
 
-      // Gender
-      const genderMatch = flat.match(/लिंग\s*\/\s*Gender\s*[:\-]\s*(.+)/i);
+      const genderMatch = frontSrc.match(/(?:लिंग|लिंंग|Gender)[^\n]*[:\-]\s*([^\n]+)/i);
       if (genderMatch) {
         const g = genderMatch[1].trim();
         if (/female|स्त्री|महिला/i.test(g)) data.gender = 'स्त्री / Female';
-        else if (/other|इतर/i.test(g)) data.gender = 'इतर / Other';
+        else if (/other|इतर|अन्य/i.test(g)) data.gender = 'इतर / Other';
         else data.gender = 'पुरुष / Male';
       }
 
-      // Date of Birth / Age
-      const dobAgeMatch = flat.match(/Date\s*of\s*Birth\s*\/\s*Age\s*[:\-]\s*([^\n]+)/i);
+      const dobAgeMatch = frontSrc.match(/Date\s*of\s*Birth\s*\/\s*Age\s*[:\-]\s*([^\n]+)/i);
       if (dobAgeMatch) data.dobAge = dobAgeMatch[1].trim();
 
-      // Download Date
-      const downDateMatch = flat.match(/Download\s*Date\s*[:\-]\s*(\d{2}[-\/]\d{2}[-\/]\d{4})/i);
-      if (downDateMatch) data.downloadDate = downDateMatch[1].trim();
-
-      // Marathi Address (between पत्ता: and Address:)
-      const addrMrMatch = flat.match(/पत्ता\s*[:\-]\s*([\s\S]*?)(?=\n\s*Address\s*[:\-])/i);
+      // 3. Back Card Fields
+      const backSrc = back || flat;
+      const addrMrMatch = backSrc.match(/(?:पत्ता|पता)\s*[:\-]\s*([\s\S]*?)(?=\n\s*Address\s*[:\-])/i)
+        || (back ? back.match(/^[^:\n]+[:\-]\s*([\s\S]*?)(?=\n\s*Address\s*[:\-])/i) : null);
       if (addrMrMatch) {
         data.addrMr = addrMrMatch[1].replace(/\s+/g, ' ').trim();
       }
 
-      // English Address (between Address: and EPIC No / निर्वाचक / Electoral)
-      const addrEnMatch = flat.match(/Address\s*[:\-]\s*([\s\S]*?)(?=\n\s*(?:[A-Z]{3}\d{7}|निर्वाचक|Electoral\s+Registration|Download\s+Date))/i);
+      const addrEnMatch = backSrc.match(/Address\s*[:\-]\s*([\s\S]*?)(?=\n\s*(?:[A-Z]{2,4}\d{6,8}|[^\x00-\x7F]|निर्वाचक|निर्वाचन|Electoral\s+Registration|Download\s+Date))/i);
       if (addrEnMatch) {
         data.addrEn = addrEnMatch[1].replace(/\s+/g, ' ').trim();
       }
 
-      // ERO / Assembly Constituency
-      const eroMrMatch = flat.match(/निर्वाचक\s*रजिस्ट्रीकरण\s*अधिकारी\s*,\s*([^\n]+)/);
-      if (eroMrMatch) data.acMr = eroMrMatch[1].trim();
+      const eroMrMatch = backSrc.match(/(?:निर्वाचक|निर्वाचन)\s*रजिस्ट्रीकरण\s*अधिकारी\s*,\s*([^\n]+)/)
+        || backSrc.match(/\n([^\n]*,\s*\d+\s*-\s*[^\x00-\x7F\n]+)\nElectoral\s+Registration/i);
+      if (eroMrMatch) {
+        const rawAcMr = eroMrMatch[1].includes(',') ? eroMrMatch[1].split(',').slice(1).join(',') : eroMrMatch[1];
+        data.acMr = rawAcMr.trim();
+      }
 
-      const eroEnMatch = flat.match(/Electoral\s*Registration\s*Officer\s*,\s*([\s\S]*?)(?=\n\s*Download\s*Date)/i);
+      const eroEnMatch = backSrc.match(/Electoral\s*Registration\s*Officer\s*,\s*([\s\S]*?)(?=\n\s*Download\s+Date)/i);
       if (eroEnMatch) data.acEn = eroEnMatch[1].replace(/\s+/g, ' ').trim();
 
-      // Fallback from lower table if ERO wasn't matched cleanly
+      const downDateMatch = (backSrc + "\n" + flat).match(/Download\s*Date\s*[:\-]\s*(\d{2}[-\/]\d{2}[-\/]\d{4})/i);
+      if (downDateMatch) data.downloadDate = downDateMatch[1].trim();
+
+      const urlMatch = (backSrc + "\n" + flat).match(/(https?:\/\/[^\s]*ceo[^\s]*)/i);
+      if (urlMatch) data.portalUrl = urlMatch[1].trim();
+
+      // 4. Lower Slip / Polling Details
+      const lowerSrc = lower || flat;
       if (!data.acMr) {
-        const acMrTable = flat.match(/विधानसभा\s*मतदारसंघ\s*क्रमांक\s*आणि\s*नाव\s*[:\-]?\s*\n?\s*([^\n]+)/);
+        const acMrTable = lowerSrc.match(/विधानसभा\s*मतदारसंघ\s*क्रमांक\s*आणि\s*नाव\s*[:\-]?\s*\n?\s*([^\n]+)/);
         if (acMrTable) data.acMr = acMrTable[1].replace('-', ' - ').trim();
       }
       if (!data.acEn) {
-        const acEnTable = flat.match(/Assembly\s*Constituency\s*No\.?\s*and\s*Name\s*[:\-]?\s*\n?\s*([^\n]+)/i);
+        const acEnTable = lowerSrc.match(/Assembly\s*Constituency\s*No\.?\s*and\s*Name\s*[:\-]?\s*\n?\s*([^\n]+)/i);
         if (acEnTable) data.acEn = acEnTable[1].replace('-', ' - ').trim();
       }
 
-      // Serial No, Part, Polling Station, Portal URL
-      const serialMatch = flat.match(/Serial\s*No\.?\s*[:\-]?\s*\n?\s*(\d+)/i);
+      const serialMatch = lowerSrc.match(/Serial\s*No\.?\s*[:\-]?\s*\n?\s*(\d+)/i);
       if (serialMatch) data.serialNo = serialMatch[1].trim();
 
-      const partMatch = flat.match(/Part\s*No\.?\s*and\s*Name\s*[:\-]?\s*\n?\s*([^\n]+)/i);
+      const partMatch = lowerSrc.match(/Part\s*No\.?\s*and\s*Name\s*[:\-]?\s*\n?\s*([^\n]+)/i);
       if (partMatch) data.part = partMatch[1].trim();
 
-      const psMatch = flat.match(/Polling\s*Station\s*Address\s*[:\-]?\s*\n?\s*([\s\S]*?)(?=\n\s*कृपया\s*नोंद\s*घ्यावी)/i);
+      const psMatch = lowerSrc.match(/Polling\s*Station\s*Address\s*[:\-]?\s*\n?\s*([\s\S]*?)(?=\n\s*(?:कृपया\s*नोंद\s*घ्यावी|Kindly\s*note))/i);
       if (psMatch) data.pollingStation = psMatch[1].replace(/\s+/g, ' ').trim();
-
-      const urlMatch = flat.match(/(https?:\/\/[^\s]*ceo[^\s]*)/i);
-      if (urlMatch) data.portalUrl = urlMatch[1].trim();
 
       return data;
     }
@@ -995,11 +1081,10 @@ Download Date: ${downDate}`;
 
       try {
         if (!window.pdfjsLib) throw new Error("PDF.js load झालेले नाही.");
-        pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
         setPDFStatus("e-EPIC PDF वाचत आहे...", 10);
         const buffer = await file.arrayBuffer();
-        const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
+        const pdf = await pdfjsLib.getDocument({ data: buffer, disableWorker: true }).promise;
         const page = await pdf.getPage(1);
 
         // Render page 1 at high res to crop Voter Photo and ERO Signature
@@ -1025,13 +1110,13 @@ Download Date: ${downDate}`;
           renderCards();
         });
 
-        // Try native text layer first
+        // Try native text layer first (region-aware)
         setPDFStatus("माहिती तपासत आहे...", 55);
-        let text = await extractPDFTextLayer(page);
-        let parsed = parseEPICText(text);
+        const regions = await extractPDFRegions(page);
+        let parsed = parseEPICRegions(regions);
 
         // Fallback to Tesseract OCR if scanned PDF
-        if (!text || text.length < 100 || !(parsed.epic && parsed.nameEn)) {
+        if (!regions.allText || regions.allText.length < 100 || !(parsed.epic && parsed.nameEn)) {
           if (window.Tesseract) {
             setPDFStatus("Scanned PDF आढळला — OCR चालू आहे...", 65);
             const worker = await Tesseract.createWorker("eng+mar", 1, {
@@ -1044,8 +1129,7 @@ Download Date: ${downDate}`;
             try {
               const res = await worker.recognize(firstCanvas);
               if (res && res.data && res.data.text) {
-                text = res.data.text;
-                parsed = parseEPICText(text);
+                parsed = parseEPICRegions({ allText: res.data.text });
               }
             } finally {
               await worker.terminate();
