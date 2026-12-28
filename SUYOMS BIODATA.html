@@ -626,9 +626,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="material-symbols-outlined text-sm">print</span>
                 <span>PRINT</span>
               </button>
+              <button type="button" id="save-biodata-btn" class="inline-flex items-center gap-1 px-3 h-8 rounded-md bg-secondary text-on-secondary text-label-md font-semibold hover:opacity-95">
+                <span class="material-symbols-outlined text-sm">save</span>
+                <span>सेव्ह करा</span>
+              </button>
             </div>
           </div>
           <div id="action-status-banner" class="hidden p-2.5 rounded-md bg-light-surface-container dark:bg-dark-surface-container text-label-md text-primary dark:text-secondary"></div>
+
+          <!-- Saved Biodatas List -->
+          <div id="saved-biodatas-section" class="pt-3 border-t border-light-outline dark:border-dark-outline space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-label-md text-light-on-surface dark:text-dark-on-surface flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-base text-primary dark:text-secondary">folder_special</span>
+                <span>सेव्ह केलेल्या फाईल्स (<span id="saved-count">0</span>)</span>
+              </span>
+              <button type="button" id="download-all-saved-btn" class="hidden inline-flex items-center gap-1 px-2.5 h-7 rounded-md bg-primary text-on-primary text-label-md hover:opacity-95">
+                <span class="material-symbols-outlined text-sm">download</span>
+                <span>सर्व PDF डाउनलोड</span>
+              </button>
+            </div>
+            <div id="saved-biodatas-list" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+          </div>
         </div>
 
         <!-- Right Column: Live Biodata Preview -->
@@ -1318,64 +1337,240 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         document.body.removeChild(link);
       }
 
-      document.querySelectorAll(".action-toast-btn").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const action = btn.getAttribute("data-action");
-          const banner = document.getElementById("action-status-banner");
-          const showBanner = (msg) => {
-            banner.textContent = msg;
-            banner.classList.remove("hidden");
-          };
+      async function exportCurrentBiodata(action) {
+        const banner = document.getElementById("action-status-banner");
+        const showBanner = (msg) => {
+          banner.textContent = msg;
+          banner.classList.remove("hidden");
+        };
 
-          if (action === "print") {
-            showBanner("प्रिंट संवाद (Print Dialog) उघडत आहे...");
-            window.print();
-            return;
-          }
+        if (action === "print") {
+          showBanner("प्रिंट संवाद (Print Dialog) उघडत आहे...");
+          window.print();
+          return;
+        }
 
-          showBanner(`${action.toUpperCase()} फाईल तयार होत आहे, कृपया थोडा वेळ थांबा...`);
-          try {
-            const canvas = await captureBiodataCanvas();
-            if (action === "png") {
-              const dataUrl = canvas.toDataURL("image/png");
-              triggerDownload(dataUrl, getExportFileName("png"));
-              showBanner("PNG फाईल यशस्वीरित्या डाउनलोड झाली आहे!");
-            } else if (action === "jpg") {
-              const dataUrl = canvas.toDataURL("image/jpeg", 0.95);
-              triggerDownload(dataUrl, getExportFileName("jpg"));
-              showBanner("JPG फाईल यशस्वीरित्या डाउनलोड झाली आहे!");
-            } else if (action === "pdf") {
-              if (!window.jspdf || !window.jspdf.jsPDF) {
-                throw new Error("jsPDF library not loaded");
-              }
-              const { jsPDF } = window.jspdf;
-              const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
-              const pageW = pdf.internal.pageSize.getWidth();
-              const pageH = pdf.internal.pageSize.getHeight();
-              const margin = 8;
-              const maxW = pageW - margin * 2;
-              const maxH = pageH - margin * 2;
-              const ratio = Math.min(maxW / canvas.width, maxH / canvas.height);
-              const imgW = canvas.width * ratio;
-              const imgH = canvas.height * ratio;
-              const x = (pageW - imgW) / 2;
-              const y = margin;
-              const imgData = canvas.toDataURL("image/jpeg", 0.95);
-              pdf.addImage(imgData, "JPEG", x, y, imgW, imgH);
-              pdf.save(getExportFileName("pdf"));
-              showBanner("PDF फाईल यशस्वीरित्या डाउनलोड झाली आहे!");
+        showBanner(`${action.toUpperCase()} फाईल तयार होत आहे, कृपया थोडा वेळ थांबा...`);
+        try {
+          const canvas = await captureBiodataCanvas();
+          if (action === "png") {
+            const dataUrl = canvas.toDataURL("image/png");
+            triggerDownload(dataUrl, getExportFileName("png"));
+            showBanner("PNG फाईल यशस्वीरित्या डाउनलोड झाली आहे!");
+          } else if (action === "jpg") {
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.95);
+            triggerDownload(dataUrl, getExportFileName("jpg"));
+            showBanner("JPG फाईल यशस्वीरित्या डाउनलोड झाली आहे!");
+          } else if (action === "pdf") {
+            if (!window.jspdf || !window.jspdf.jsPDF) {
+              throw new Error("jsPDF library not loaded");
             }
-          } catch (err) {
-            console.error("Export error:", err);
-            showBanner("फाईल डाउनलोड करताना अडचण आली. कृपया इंटरनेट कनेक्शन तपासा किंवा PRINT -> Save as PDF पर्याय वापरा.");
+            const { jsPDF } = window.jspdf;
+            const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+            const pageW = pdf.internal.pageSize.getWidth();
+            const pageH = pdf.internal.pageSize.getHeight();
+            const margin = 8;
+            const maxW = pageW - margin * 2;
+            const maxH = pageH - margin * 2;
+            const ratio = Math.min(maxW / canvas.width, maxH / canvas.height);
+            const imgW = canvas.width * ratio;
+            const imgH = canvas.height * ratio;
+            const x = (pageW - imgW) / 2;
+            const y = margin;
+            const imgData = canvas.toDataURL("image/jpeg", 0.95);
+            pdf.addImage(imgData, "JPEG", x, y, imgW, imgH);
+            pdf.save(getExportFileName("pdf"));
+            showBanner("PDF फाईल यशस्वीरित्या डाउनलोड झाली आहे!");
           }
+        } catch (err) {
+          console.error("Export error:", err);
+          showBanner("फाईल डाउनलोड करताना अडचण आली. कृपया इंटरनेट कनेक्शन तपासा किंवा PRINT -> Save as PDF पर्याय वापरा.");
+        }
+      }
+
+      document.querySelectorAll(".action-toast-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          exportCurrentBiodata(btn.getAttribute("data-action"));
         });
       });
 
+      // LocalStorage Auto-Save & Saved Biodatas Manager
+      const DRAFT_KEY = "suyoms_biodata_draft_v1";
+      const SAVED_LIST_KEY = "suyoms_biodata_saved_list_v1";
+
+      function showStatusBanner(msg) {
+        const banner = document.getElementById("action-status-banner");
+        banner.textContent = msg;
+        banner.classList.remove("hidden");
+      }
+
+      function saveDraftToStorage() {
+        try {
+          localStorage.setItem(DRAFT_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore quota errors on auto-draft
+        }
+      }
+
+      function loadDraftFromStorage() {
+        try {
+          const raw = localStorage.getItem(DRAFT_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            Object.assign(state, parsed);
+            if (!Array.isArray(state.members)) state.members = [];
+          }
+        } catch (e) {
+          // Ignore invalid JSON
+        }
+      }
+
+      function getSavedBiodatas() {
+        try {
+          const raw = localStorage.getItem(SAVED_LIST_KEY);
+          const list = raw ? JSON.parse(raw) : [];
+          return Array.isArray(list) ? list : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function setSavedBiodatas(list) {
+        try {
+          localStorage.setItem(SAVED_LIST_KEY, JSON.stringify(list));
+          return true;
+        } catch (e) {
+          showStatusBanner("ब्राउझरची सेव्ह मर्यादा पूर्ण झाली आहे. कृपया जुन्या फाईल्स हटवा किंवा लहान फोटो वापरा.");
+          return false;
+        }
+      }
+
+      function applyBiodataState(data) {
+        Object.assign(state, JSON.parse(JSON.stringify(data)));
+        if (!Array.isArray(state.members)) state.members = [];
+        syncInputsFromState();
+        renderTemplateGallery();
+        renderPreview();
+        const removeBtn = document.getElementById("remove-photo-btn");
+        if (removeBtn) {
+          removeBtn.classList.toggle("hidden", !state.photoDataUrl);
+        }
+      }
+
+      function renderSavedBiodatasList() {
+        const listEl = document.getElementById("saved-biodatas-list");
+        const countEl = document.getElementById("saved-count");
+        const dlAllBtn = document.getElementById("download-all-saved-btn");
+        const list = getSavedBiodatas();
+        countEl.textContent = String(list.length);
+        dlAllBtn.classList.toggle("hidden", list.length < 2);
+
+        if (list.length === 0) {
+          listEl.innerHTML = `<div class="text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant p-2.5 rounded-md bg-light-background dark:bg-dark-surface-container border border-dashed border-light-outline dark:border-dark-outline">अजून कोणतीही फाईल सेव्ह केलेली नाही. वरील 'सेव्ह करा' बटण दाबून बायोडाटा सेव्ह करा.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = list.map((item) => {
+          const tpl = TEMPLATES.find((t) => t.id === item.templateId) || TEMPLATES[0];
+          const safeTitle = (item.name || "नाव नाही").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+          return `
+            <div class="p-2.5 rounded-md border border-light-outline dark:border-dark-outline bg-light-background dark:bg-dark-surface-container flex flex-wrap items-center justify-between gap-2">
+              <div class="min-w-0 flex-1">
+                <div class="text-body-md font-semibold text-light-on-surface dark:text-dark-on-surface truncate">${safeTitle}</div>
+                <div class="text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant">${tpl.name} • ${item.savedAt || ""}</div>
+              </div>
+              <div class="flex flex-wrap items-center gap-1">
+                <button type="button" data-saved-action="load" data-saved-id="${item.id}" class="px-2 h-7 rounded border border-light-outline dark:border-dark-outline text-[11px] font-semibold hover:bg-light-surface-container">उघडा</button>
+                <button type="button" data-saved-action="pdf" data-saved-id="${item.id}" class="px-2 h-7 rounded bg-primary text-on-primary text-[11px] font-semibold">PDF</button>
+                <button type="button" data-saved-action="png" data-saved-id="${item.id}" class="px-2 h-7 rounded border border-light-outline dark:border-dark-outline text-[11px] font-semibold hover:bg-light-surface-container">PNG</button>
+                <button type="button" data-saved-action="jpg" data-saved-id="${item.id}" class="px-2 h-7 rounded border border-light-outline dark:border-dark-outline text-[11px] font-semibold hover:bg-light-surface-container">JPG</button>
+                <button type="button" data-saved-action="delete" data-saved-id="${item.id}" title="हटवा" class="px-1.5 h-7 rounded border border-light-outline dark:border-dark-outline text-primary dark:text-secondary hover:bg-light-surface-container">
+                  <span class="material-symbols-outlined text-sm">delete</span>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("save-biodata-btn").addEventListener("click", () => {
+        const list = getSavedBiodatas();
+        const now = new Date();
+        const timeLabel = now.toLocaleDateString("mr-IN") + " " + now.toLocaleTimeString("mr-IN", { hour: "2-digit", minute: "2-digit" });
+        const candidateName = (state.name || "नवीन बायोडाटा").trim();
+        const entry = {
+          id: "bio_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          name: candidateName,
+          templateId: state.templateId,
+          savedAt: timeLabel,
+          data: JSON.parse(JSON.stringify(state))
+        };
+        list.unshift(entry);
+        if (setSavedBiodatas(list)) {
+          renderSavedBiodatasList();
+          showStatusBanner(`"${candidateName}" चा बायोडाटा सेव्ह झाला आहे! खालील यादीतून कधीही डाउनलोड करू शकता.`);
+        }
+      });
+
+      document.getElementById("saved-biodatas-list").addEventListener("click", async (e) => {
+        const btn = e.target.closest("[data-saved-action]");
+        if (!btn) return;
+        const action = btn.getAttribute("data-saved-action");
+        const id = btn.getAttribute("data-saved-id");
+        const list = getSavedBiodatas();
+        const item = list.find((x) => x.id === id);
+        if (!item) return;
+
+        if (action === "delete") {
+          const updated = list.filter((x) => x.id !== id);
+          if (setSavedBiodatas(updated)) {
+            renderSavedBiodatasList();
+            showStatusBanner(`"${item.name}" ची फाईल हटवली आहे.`);
+          }
+          return;
+        }
+
+        applyBiodataState(item.data);
+        if (action === "load") {
+          showStatusBanner(`"${item.name}" चा बायोडाटा एडिटरमध्ये उघडला आहे.`);
+        } else if (action === "pdf" || action === "png" || action === "jpg") {
+          await exportCurrentBiodata(action);
+        }
+      });
+
+      document.getElementById("download-all-saved-btn").addEventListener("click", async () => {
+        const list = getSavedBiodatas();
+        if (!list.length) return;
+        showStatusBanner(`सर्व ${list.length} PDF फाईल्स डाउनलोड होत आहेत, कृपया थांबा...`);
+        const currentSnapshot = JSON.parse(JSON.stringify(state));
+        for (let i = 0; i < list.length; i++) {
+          applyBiodataState(list[i].data);
+          await new Promise((r) => setTimeout(r, 150));
+          await exportCurrentBiodata("pdf");
+          await new Promise((r) => setTimeout(r, 350));
+        }
+        applyBiodataState(currentSnapshot);
+        showStatusBanner(`सर्व ${list.length} सेव्ह केलेल्या PDF फाईल्स डाउनलोड झाल्या आहेत!`);
+      });
+
+      // Auto-save current draft whenever preview updates
+      const _origRenderPreview = renderPreview;
+      renderPreview = function () {
+        _origRenderPreview();
+        saveDraftToStorage();
+      };
+
       // Initial render
+      loadDraftFromStorage();
       syncInputsFromState();
       renderTemplateGallery();
       renderPreview();
+      if (state.photoDataUrl) {
+        const removeBtn = document.getElementById("remove-photo-btn");
+        if (removeBtn) removeBtn.classList.remove("hidden");
+      }
+      renderSavedBiodatasList();
     })();
   </script>
 
